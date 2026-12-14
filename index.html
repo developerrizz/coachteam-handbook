@@ -621,16 +621,17 @@ button.lv-card:hover { filter: brightness(.96); }
   .avlist li { flex-wrap: wrap; }
 }
 
+body.no-team .tabs [data-tab="routine"], body.no-team .tabs [data-tab="live"], body.no-team .box:has(#aR), body.no-team .box:has(#edRts) { display: none !important; }
 </style>
 </head>
 <body>
 <div class="gate" id="gate" hidden>
   <form id="gForm" autocomplete="off">
     <h1>업무 매뉴얼</h1>
-    <p>팀원만 볼 수 있는 페이지예요. 업무 위젯 자료 칸의 “업무 매뉴얼”을 누르면 팀 코드가 자동으로 들어가고, 한 번 들어오면 이 컴퓨터에서는 다음부터 바로 열려요.</p>
+    <p>이름만 고르면 바로 열려요. 고친 기록에 이 이름이 남아요.</p>
     <label class="lab">내 이름<select class="field" id="gName"><option value="">고르기</option><option>경은</option><option>연주</option><option>예은</option><option value="__etc">그 밖 (직접 입력)</option></select></label>
     <input class="field" id="gEtc" placeholder="이름" aria-label="이름 직접 입력" hidden>
-    <label class="lab">팀 코드<input class="field" id="gCode" type="password" autocomplete="off"></label>
+    <input type="hidden" id="gCode">
     <p class="hint bad" id="gErr" hidden></p>
     <button class="btn primary" id="gBtn" type="submit" style="justify-content:center;min-height:44px">들어가기</button>
   </form>
@@ -814,8 +815,10 @@ function applyItem(row){
 }
 async function loadAll(){
   var m = await fetchAll('manual', 'id,kind,data,deleted,updated_at');
-  if (!m.length) return 0; // not (or no longer) a team member: keep what is on screen
+  if (!m.length) return 0;
   var it = await fetchAll('items', 'id,kind,data,deleted', function(q){ return q.in('kind', ['routine', 'event']); });
+  // the manual opens for anyone with the link; 루틴·코치 라이브 (업무 위젯 data) only for people joined to the widget team
+  ui.team = it.length > 0; document.body.classList.toggle('no-team', !ui.team);
   // completion checks the 업무 위젯 keeps: this month, this week, and event-based ones
   var t = today(), rd = await fetchAll('items', 'id,kind,data,deleted', function(q){ return q.eq('kind', 'rdone').or('data->>date.like.' + t.slice(0, 7) + '#*,data->>date.gte.' + addDays(t, -7) + ',data->>date.like.ev:*'); });
   var lp = await fetchAll('live_plan', 'id,kind,data,deleted,updated_at').catch(function(){ return []; });
@@ -825,6 +828,7 @@ async function loadAll(){
   return m.length;
 }
 async function saveManual(rows){
+  if (!ui.me) { var nm = prompt('고친 기록에 남길 이름을 넣어 주세요 (경은, 연주, 예은 또는 새 이름)', ''); nm = nm && (matchPerson(nm) || nm.trim()); if (!nm) throw new Error('이름을 정해야 저장돼요'); ui.me = nm; localStorage.setItem(ME_KEY, nm); }
   rows.forEach(function(r){ r.data.editedBy = ui.me; r.data.editedAt = new Date().toISOString(); });
   var res = await SB.from('manual').upsert(rows.map(function(r){ return { id: r.id, kind: r.kind, data: r.data, deleted: !!r.deleted }; })).select('id,kind,data,deleted,updated_at');
   if (res.error) throw res.error;
@@ -934,6 +938,7 @@ function route(){
   else if (/^t\//.test(h)) { tab = h.slice(2); if (tab === 'home') { tab = 'work'; sel = 'home'; } if (!TABS.some(function(t){ return t[0] === tab; })) tab = 'work'; }
   else if (h && S.sections[h]) { sel = h; tab = tabOfSection(S.sections[h]); }
   else if (h && S.chapters[h]) { tab = tabOfChapter(h); var f = liveSections(h)[0]; sel = f && tab !== 'todo' ? f.id : null; }
+  if (!ui.team && (tab === 'routine' || tab === 'live')) tab = 'work';
   if (ui.editing && sel !== ui.editing) {
     if (!confirm('고치던 업무가 저장되지 않았어요. 저장하지 않고 다른 화면으로 갈까요?')) { ignoreHash = true; location.hash = '#w/' + ui.editing; return; }
     ui.editing = null; ED = null;
@@ -1846,9 +1851,11 @@ function showGate(err, info){
   $('gEtc').hidden = $('gName').value !== '__etc'; if (!$('gEtc').hidden) $('gEtc').value = ui.me;
   $('gErr').textContent = err || info || ''; $('gErr').hidden = !(err || info); $('gErr').className = err ? 'hint bad' : 'hint ok';
 }
+async function freshAnon(){ await SB.auth.signOut().catch(function(){}); var si = await SB.auth.signInAnonymously(); if (si.error) throw si.error; }
+async function ensureSession(){ var ses = (await SB.auth.getSession()).data.session; if (!ses) { var si = await SB.auth.signInAnonymously(); if (si.error) throw si.error; } }
 async function join(code, name){
-  var ses = (await SB.auth.getSession()).data.session;
-  if (!ses) { var si = await SB.auth.signInAnonymously(); if (si.error) throw si.error; }
+  await ensureSession();
+  if (!code) return true;
   var j = await SB.rpc('join_team', { code: code, display_name: name });
   if (j.error) {
     // the saved login may belong to a removed user: start a fresh one and try once more
@@ -1868,9 +1875,10 @@ async function enter(){
   var n = 0;
   try { n = await loadAll(); } catch (e) { setSync('bad'); $('detail').innerHTML = '<p class="loading">불러오지 못했어요. 새로고침해 주세요.</p>'; return; }
   if (!n && await rejoin()) { try { n = await loadAll(); } catch (e) {} }
-  if (!n) { await SB.auth.signOut().catch(function(){}); localStorage.removeItem(KEY_K); showGate('팀 연결이 끊겼어요. 업무 위젯 자료 칸의 “업무 매뉴얼”로 다시 들어오거나 팀 코드를 넣어 주세요.'); return; }
+  if (!n) { try { await freshAnon(); n = await loadAll(); } catch (e) {} }
+  if (!n) { setSync('bad'); $('detail').innerHTML = '<p class="loading">불러오지 못했어요. 새로고침해 주세요.</p>'; return; }
   setSync('live'); route();
-  ensureCollectTask().catch(function(){});
+  if (ui.team) ensureCollectTask().catch(function(){});
   var first = true;
   SB.channel('manual-live').on('postgres_changes', { event: '*', schema: 'public', table: 'manual' }, onRemoteManual)
     .on('postgres_changes', { event: '*', schema: 'public', table: 'items' }, onRemoteItem)
@@ -1901,7 +1909,6 @@ async function boot(){
     var name = $('gName').value === '__etc' ? $('gEtc').value.trim() : $('gName').value;
     var code = $('gCode').value.trim();
     if (!name) { showGate('이름을 골라 주세요'); return; }
-    if (!code) { showGate('팀 코드를 넣어 주세요'); return; }
     $('gBtn').disabled = true; $('gBtn').textContent = '확인하는 중';
     try { var ok = await join(code, name); if (!ok) throw new Error('code'); ui.me = name; localStorage.setItem(ME_KEY, name); history.replaceState(null, '', location.pathname + (/^#t\//.test(location.hash) ? location.hash : '')); await enter(); }
     catch (er) { showGate(er && er.message === 'code' ? '팀 코드가 맞지 않아요. 업무 위젯 자료 칸의 “업무 매뉴얼”로 들어오면 코드 없이 열려요.' : '연결하지 못했어요. 잠시 뒤 다시 눌러 주세요.'); }
@@ -1909,10 +1916,9 @@ async function boot(){
   });
   // code passed from the 업무 위젯 (#join=...) is used once and removed from the address bar
   var hm = location.hash.match(/join=([^&]+)/);
-  if (hm) { var code = decodeURIComponent(hm[1]), goTab = (location.hash.match(/[&?]t=(\w+)/) || [])[1]; history.replaceState(null, '', location.pathname + (goTab ? '#t/' + goTab : '')); $('gCode').value = code; if (ui.me) { try { if (await join(code, ui.me)) { await enter(); return; } } catch (e) {} } showGate('', ui.me ? '' : '팀 코드는 들어있어요. 이름만 고르고 들어가기를 누르세요'); return; }
-  var ses = (await SB.auth.getSession()).data.session;
-  if (ses && ui.me) { try { await enter(); return; } catch (e) {} }
-  showGate();
+  if (hm) { var code = decodeURIComponent(hm[1]), goTab = (location.hash.match(/[&?]t=(\w+)/) || [])[1]; history.replaceState(null, '', location.pathname + (goTab ? '#t/' + goTab : '')); $('gCode').value = code; if (ui.me) { try { if (await join(code, ui.me)) { await enter(); return; } } catch (e) {} } try { await join(code, ui.me || ''); } catch (e) {} await enter(); return; }
+  try { await ensureSession(); await enter(); return; } catch (e) {}
+  showGate('연결하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
 }
 boot();
 })();
