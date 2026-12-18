@@ -470,7 +470,7 @@ function renderLog(){
   });
   $('#logBox').innerHTML = lines.length ? lines.join('<br>') : '<span class="faint">아직 기록이 없어요</span>';
 }
-function sigOf(c, k){ const s = (c.signals||{})[k]; if (!s) return { v: null, t: '' }; if (typeof s === 'string') return { v: s, t: '' }; return { v: s.v || null, t: s.t || '' }; }
+function sigOf(c, k){ const s = (c.signals||{})[k]; if (!s) return { v: null, t: '' }; if (typeof s === 'string') return { v: s, t: '' }; return { v: s.v || null, t: s.t || '', by: s.by || '', at: s.at || '' }; }
 function renderBoard(){
   const list = S.coaches.filter(c => S.showHiddenCoach || !c.hidden);
   const score = c => { const v = SIGS.map(([k]) => sigOf(c,k).v); return (v.includes('r') ? 0 : 100) + (5 - v.filter(x => x === 'y').length) * 10; };
@@ -607,7 +607,7 @@ function openCoach(c){
   $('#dCoachTitle').textContent = c ? `${c.name} 코치님` : '코치 추가';
   f.name.value = d.name || ''; f.kind.value = d.kind || ''; f.next_contact.value = d.next_contact || ''; f.sort.value = d.sort ?? 50; f.note.value = d.note || '';
   const box = $('#sigBox');
-  box.innerHTML = SIGS.map(([k,l]) => { const s = sigOf(d,k); return `<div class="sig" data-k="${k}"><span class="m">${l}</span><div class="seg">${[['r','var(--r)'],['y','var(--y)'],['g','var(--g)'],['','var(--none)']].map(([v,col]) => `<button type="button" data-v="${v}" class="${(s.v||'')===v?'on':''}" title="${v ? LV[v] : '확인 전'}"><i style="background:${col}"></i></button>`).join('')}</div><input value="${esc(s.t)}" placeholder="근거 한 줄" maxlength="120"></div>`; }).join('');
+  box.innerHTML = SIGS.map(([k,l]) => { const s = sigOf(d,k); return `<div class="sig" data-k="${k}"><span class="m">${l}</span><div class="seg">${[['r','var(--r)'],['y','var(--y)'],['g','var(--g)'],['','var(--none)']].map(([v,col]) => `<button type="button" data-v="${v}" class="${(s.v||'')===v?'on':''}" title="${v ? LV[v] : '확인 전'}"><i style="background:${col}"></i></button>`).join('')}</div><input value="${esc(s.t)}" placeholder="근거 한 줄" maxlength="120" title="${s.by ? esc(s.by) + ' ' + esc(s.at) : ''}"></div>`; }).join('');
   box.onclick = e => { const b = e.target.closest('button[data-v]'); if (!b) return; [...b.parentElement.children].forEach(x => x.classList.toggle('on', x === b)); };
   const open = c ? S.open.filter(i => i.coach === c.id) : [];
   $('#coachItems').innerHTML = open.length ? open.map(i => `<span class="dot ${i.level}" style="display:inline-block;width:8px;height:8px;margin:0 4px 0 0"></span>${esc(i.title)} <span class="faint">· ${STS[i.status]} · ${esc(i.owner||'담당 없음')} · ${dLabel(i.day)}</span>`).join('<br>') : '<span class="faint">없음</span>';
@@ -621,7 +621,13 @@ $('#fCoach').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, d = S.editCoach;
   const signals = {};
-  document.querySelectorAll('#sigBox .sig').forEach(r => { const v = r.querySelector('button.on')?.dataset.v || null; const t = r.querySelector('input').value.trim(); if (v || t) signals[r.dataset.k] = { v, t }; });
+  document.querySelectorAll('#sigBox .sig').forEach(r => {
+    const k = r.dataset.k, v = r.querySelector('button.on')?.dataset.v || null, t = r.querySelector('input').value.trim();
+    const old = (d.signals || {})[k];
+    const same = old && (old.v || null) === v && (old.t || '') === t;
+    if (same) signals[k] = old;
+    else if (v || t) signals[k] = { v, t, by: myName(), at: kstToday() };
+  });
   const row = { name: f.name.value.trim(), kind: f.kind.value || null, next_contact: f.next_contact.value || null, sort: +f.sort.value || 0, note: f.note.value.trim() || null, signals };
   const r = d.id ? await sb.from('cc_coaches').update(row).eq('id', d.id) : await sb.from('cc_coaches').insert({ id: 'c' + Date.now().toString(36), ...row });
   if (r.error) return toast('저장 실패: ' + r.error.message);
