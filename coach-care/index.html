@@ -194,8 +194,9 @@ dialog::backdrop{background:rgba(20,20,26,.35)}
         <div class="panel hand">
           <h3>연차·자리 비울 때 넘기기</h3>
           <div class="m" id="handHint" style="margin-bottom:4px"></div>
-          <div id="handList"></div>
-          <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn" id="handOpen">넘길 일 고르기</button>
+          <div id="handList" class="hide"></div>
+          <div id="handBtns" class="hide" style="display:flex;gap:6px;margin-top:8px">
             <button class="btn p" id="handGo">넘기기</button>
             <button class="btn" id="handCopy">슬랙에 붙일 문구 복사</button>
           </div>
@@ -445,7 +446,8 @@ function renderHand(){
   const mine = S.items.filter(i => i.owner === me && i.status !== 'done' && !i.hidden);
   const others = S.members.filter(m => m.status === 'active' && m.name !== me).map(m => m.name);
   ['예은','연주'].forEach(n => { if (!others.includes(n) && n !== me) others.push(n); });
-  $('#handHint').textContent = mine.length ? `${me}님 담당 ${mine.length}건 · 받을 사람을 고르세요` : `${me}님 담당으로 남은 일이 없어요`;
+  $('#handHint').textContent = mine.length ? `${me}님 담당 ${mine.length}건 · 받을 사람을 고르면 담당이 바뀌고, 슬랙에 붙일 문구를 복사할 수 있어요` : `${me}님 담당으로 남은 일이 없어요`;
+  $('#handOpen').classList.toggle('hide', !mine.length);
   $('#handList').innerHTML = mine.map(i => `<div class="hr"><div class="grow">${esc(i.title)}<div class="m">${STS[i.status]}${i.next_action ? ' · 다음: ' + esc(i.next_action) : ''}</div></div><select data-id="${i.id}"><option value="">그대로</option>${others.map(n => `<option>${esc(n)}</option>`).join('')}</select></div>`).join('');
 }
 function renderLog(){
@@ -578,6 +580,7 @@ $('#itemHistBtn').onclick = async () => {
 };
 
 /* 넘기기 */
+$('#handOpen').onclick = () => { const on = $('#handList').classList.toggle('hide'); $('#handBtns').classList.toggle('hide', on); $('#handOpen').textContent = on ? '넘길 일 고르기' : '접기'; };
 $('#handGo').onclick = async () => {
   const sel = [...document.querySelectorAll('#handList select')].filter(s => s.value);
   if (!sel.length) return toast('받을 사람을 먼저 골라 주세요');
