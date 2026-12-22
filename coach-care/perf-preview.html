@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>[미리보기] 코치 케어 · 코치 성과</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
+<script>window.__errs=[];window.addEventListener('error',e=>window.__errs.push(e.message+' @'+e.lineno));</script>
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+:root{--bg:#eceef2;--card:#fff;--ink:#16181d;--t2:#5d6470;--t3:#9aa0ab;--line:#e8eaee;--fill:#f3f4f7;--fill2:#eef0f4;--dark:#3b3d42;--dark2:#4a4c52;--acc:#f59e0b;--acc-soft:#fff6e6;--acc-line:#f6c978;--red:#ef4444;--red-soft:#fdecec;--green:#22c55e;--green-soft:#e8f8ee;--blue:#3b82f6;--blue-soft:#eaf2ff;--violet:#8b5cf6;--violet-soft:#f1ecff;--r:22px;--sh:0 1px 2px rgba(20,24,32,.04),0 8px 24px rgba(20,24,32,.06)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 10% -10%,#f7f8fb 0,transparent 60%),radial-gradient(900px 500px at 100% 0,#e9ecf3 0,transparent 55%),var(--bg);min-height:100vh;font-size:14px;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hide{display:none!important}
+.t2{color:var(--t2)}.t3{color:var(--t3)}.small{font-size:12.5px}.cap{font-size:12px}.num{font-variant-numeric:tabular-nums}
+.btn{border:0;background:var(--fill);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--fill2)}
+.btn.p{background:var(--ink);color:#fff}.btn.p:hover{background:#2b2e35}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.sm{padding:5px 11px;font-size:12px}
+.btn.ghost{background:transparent}.btn.ghost:hover{background:var(--fill)}
+.btn.line{background:#fff;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.inp,select.inp,textarea.inp{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;outline:none;min-height:38px;width:100%}
+.inp:focus{border-color:#c9ced8;box-shadow:0 0 0 3px rgba(22,24,29,.06)}
+textarea.inp{min-height:90px;line-height:1.65;resize:vertical}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
+.dark{background:linear-gradient(160deg,var(--dark2),var(--dark));color:#fff}
+.dark .t2,.dark .t3{color:rgba(255,255,255,.62)}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:600;background:var(--fill);color:var(--t2);white-space:nowrap}
+.chip.acc{background:var(--acc-soft);color:#b45309}.chip.red{background:var(--red-soft);color:#b91c1c}.chip.green{background:var(--green-soft);color:#15803d}.chip.blue{background:var(--blue-soft);color:#1d4ed8}.chip.violet{background:var(--violet-soft);color:#6d28d9}.chip.dk{background:rgba(255,255,255,.14);color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#cfd3da;flex:none}
+.dot.r{background:var(--red)}.dot.y{background:var(--acc)}.dot.g{background:var(--green)}
+button.dot{border:0;width:18px;height:18px;padding:0;background-clip:content-box;border:5px solid transparent}
+.av{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;background:linear-gradient(160deg,#f6efe4,#efe3d0);display:grid;place-items:center;font-weight:700;color:#a16207;font-size:15px}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.s{width:26px;height:26px;font-size:11px}.av.m{width:32px;height:32px;font-size:12px}.av.l{width:64px;height:64px;font-size:22px}.av.xl{width:120px;height:120px;font-size:40px}
+.empty{padding:22px;text-align:center;color:var(--t3);font-size:13px}
+/* 맨 위 */
+.top{position:sticky;top:0;z-index:30;padding:14px 22px 0}
+.topin{display:flex;align-items:center;gap:10px;max-width:1500px;margin:0 auto;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:7px 8px 7px 18px;box-shadow:0 6px 24px rgba(20,24,32,.07)}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.03em;margin-right:6px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav button{border:0;background:transparent;border-radius:999px;padding:7px 13px;font-weight:600;font-size:13.5px;color:var(--t2);white-space:nowrap;position:relative}
+.nav button:hover{color:var(--ink)}
+.nav button.on{background:var(--ink);color:#fff}
+.badge{display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:10.5px;padding:0 5px;margin-left:4px;font-weight:700}
+.sp{flex:1}
+.search{position:relative;width:250px}
+.search input{width:100%;border:0;background:var(--fill);border-radius:999px;padding:8px 14px 8px 32px;outline:none;font-size:13px}
+.search:before{content:"⌕";position:absolute;left:12px;top:6px;color:var(--t3);font-size:15px}
+.sres{position:absolute;top:42px;right:0;width:380px;max-height:60vh;overflow:auto;padding:6px}
+.sres button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:12px}
+.sres button:hover{background:var(--fill)}
+.bell{position:relative;border:0;background:var(--fill);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.bell .badge{position:absolute;top:-3px;right:-4px;margin:0}
+.me{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--t2);padding:0 6px}
+.me img{width:26px;height:26px;border-radius:50%}
+.lnk{border:0;background:none;color:var(--t3);font-size:12px;text-decoration:underline;padding:0}
+main{max-width:1500px;margin:0 auto;padding:16px 22px 60px}
+.page{display:none}.page.on{display:block}
+/* 한눈에 (v5) */
+.g3{display:grid;grid-template-columns:1.05fr 1.3fr 1fr;gap:14px}
+.hero{padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-height:178px}
+.hero h2{margin:0;font-size:22px;line-height:1.38;font-weight:700;letter-spacing:-.03em}
+.hero h2 em{font-style:normal;color:#fbbf24}
+.hero .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px}
+.hd .sp{flex:1}.hd small{font-weight:500;color:var(--t3);font-size:12px}
+.dark .hd small{color:rgba(255,255,255,.55)}
+.week{padding:16px 18px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+.wk .d{text-align:center;min-width:0}
+.wk .d b{display:block;font-size:20px;font-weight:700}
+.wk .d i{font-style:normal;font-size:11px;color:var(--t3)}
+.wk .d.hol i,.wk .d.sun i{color:var(--red)}
+.wk .ev{margin-top:6px;border-radius:14px;padding:7px 4px;background:var(--fill);font-size:11px;line-height:1.35;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;width:100%;text-align:center;word-break:keep-all}
+.wk .ev.today{background:var(--ink);color:#fff}
+.wk .ev.warn{background:#fff;box-shadow:inset 0 0 0 1.5px var(--acc-line)}
+.wk .ev.hol{background:var(--red-soft);color:#b91c1c}
+.wk .more{font-size:10.5px;color:var(--t3);margin-top:3px}
+.waitc{padding:16px 18px}
+.waitc .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit;text-align:left}
+.waitc .row:first-of-type{border-top:0}
+.waitc .row .w{margin-left:auto;font-size:11.5px;color:rgba(255,255,255,.6);white-space:nowrap}
+.strip{margin-top:14px;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.cc{border:0;background:var(--fill);border-radius:18px;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;text-align:center;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc.watch{background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc-line)}
+.cc.red{background:#fff1f1;box-shadow:inset 0 0 0 2px #f8b4b4}
+.cc .av{width:66px;height:66px;font-size:22px}
+.cc .nm{font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px}
+.cc .ln{font-size:11.5px;color:var(--t2);line-height:1.35;word-break:keep-all;min-height:16px}
+.cc .fc{position:absolute;top:8px;right:9px;font-size:10.5px;color:var(--t3)}
+.cc.me .av{background:var(--blue-soft);color:var(--blue)}
+.g3b{display:grid;grid-template-columns:1.25fr 1.25fr 1fr;gap:14px;margin-top:14px}
+.tabs{display:flex;gap:4px;align-items:center}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-weight:600;color:var(--t2);font-size:13px}
+.tabs button.on{background:var(--ink);color:#fff}
+.tabs .n{opacity:.7;margin-left:4px;font-weight:500}
+.list{padding:14px 14px 10px}
+.it{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:14px;cursor:pointer}
+.it:hover{background:var(--fill)}
+.it.sel{background:#fff;box-shadow:0 2px 10px rgba(20,24,32,.08)}
+.it .ck{width:20px;height:20px;border-radius:50%;border:1.6px solid #c4c9d2;background:#fff;flex:none;padding:0}
+.it .ck:hover{border-color:var(--green);background:var(--green-soft)}
+.it.done .ck{background:var(--green);border-color:var(--green)}
+.it.done .tt{text-decoration:line-through;color:var(--t3)}
+.it .tt{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .wh{font-size:11.5px;color:var(--t3);white-space:nowrap}
+.it .wh.red{color:var(--red);font-weight:600}
+.grp-l{font-size:11.5px;color:var(--t3);padding:10px 10px 2px;font-weight:600}
+.detail{padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-height:330px}
+.detail h3{margin:0;font-size:16.5px}
+.detail .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.drop{border:1.6px dashed #cfd4dc;border-radius:16px;padding:14px;text-align:center;font-size:13px;color:var(--t2);transition:.15s}
+.drop b{display:block;color:var(--ink);font-size:13.5px}
+.drop.on{border-color:var(--acc);background:var(--acc-soft)}
+.mini{background:var(--fill);border-radius:16px;padding:13px 14px;font-size:12.5px;line-height:1.65}
+.mini b{font-size:13.5px}
+.rowlink{display:flex;align-items:center;justify-content:space-between;background:var(--fill);border:0;border-radius:14px;padding:11px 14px;font-weight:600;width:100%;font-size:13px}
+/* 오늘 할 일 표 */
+.dayrow{display:flex;align-items:center;gap:10px;margin:6px 0 12px;flex-wrap:wrap}
+.dayrow h1{font-size:24px;margin:0;letter-spacing:-.03em}
+.icon-btn{border:0;background:#fff;width:34px;height:34px;border-radius:50%;box-shadow:var(--sh);font-size:17px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sum>div{background:#fff;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:8px;box-shadow:var(--sh)}
+.sum b{font-size:20px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.pills button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--t2);display:inline-flex;gap:6px;align-items:center}
+.pills button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pills i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.wrapT{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.tbl .row{display:flex;gap:12px;align-items:flex-start;padding:13px 18px;border-top:1px solid var(--line)}
+.tbl .row:first-child{border-top:0}
+.tbl .row.done .ttl{text-decoration:line-through;color:var(--t3)}
+.tbl .grow{flex:1;min-width:0}
+.tbl .ttl{font-weight:600}
+.tbl .st{font-size:12.5px;color:var(--t2);margin-top:3px;line-height:1.55}
+.tbl .acts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:260px}
+.tag{display:inline-block;font-size:11px;border-radius:7px;padding:2px 7px;background:var(--fill);color:var(--t2);margin-left:3px;font-weight:600}
+.tag.me{background:var(--blue-soft);color:var(--blue)}.tag.no{background:var(--red-soft);color:#b91c1c}.tag.old{background:var(--acc-soft);color:#b45309}
+.addline{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.ph{display:flex;align-items:center;gap:8px;padding:15px 18px 6px}.ph h3{margin:0;font-size:14.5px}
+.log{padding:4px 18px 14px;font-size:12.5px;line-height:1.9;color:var(--t2);max-height:340px;overflow:auto}
+.hand{padding:4px 18px 16px}
+.hr{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.hr select{border:1px solid var(--line);border-radius:10px;padding:5px}
+.stu a{display:inline-block;font-size:12px;margin:4px 6px 0 0;color:var(--blue);text-decoration:none}
+/* CRM 한 주판 */
+.crmtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.crmtop h1{margin:0;font-size:24px;letter-spacing:-.03em}
+.wkbox{display:inline-flex;align-items:center;gap:4px;background:#fff;border-radius:999px;padding:4px;box-shadow:var(--sh);font-weight:700;font-size:13.5px}
+.wkbox button{border:0;background:none;width:28px;height:28px;border-radius:50%}
+.wkbox button:hover{background:var(--fill)}
+.stpill{border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;background:var(--acc-soft);color:#b45309}
+.stpill.ok{background:var(--green-soft);color:#15803d}.stpill.blue{background:var(--blue-soft);color:#1d4ed8}
+.salesbox{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:5px 6px 5px 14px;box-shadow:var(--sh);font-weight:600;font-size:13px}
+.salesbox select{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:5px 10px;font-weight:600;font-size:12.5px}
+.crmg{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start}
+.cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:12px}
+.col{border:1px solid var(--line);border-radius:16px;padding:10px 8px;min-height:330px;display:flex;flex-direction:column;gap:8px;background:#fcfcfd}
+.col.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.col .dh{display:flex;align-items:baseline;gap:5px;font-size:12px;color:var(--t3)}
+.col .dh b{font-size:19px;color:var(--ink)}
+.col .dh .hol{color:var(--red);font-weight:700}
+.slot{border:0;border-radius:14px;padding:10px 10px;text-align:left;display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.45;background:#fff;box-shadow:0 1px 3px rgba(20,24,32,.08);width:100%}
+.slot:hover{box-shadow:0 4px 14px rgba(20,24,32,.12)}
+.slot .k{font-weight:800;font-size:11.5px}
+.slot.coachnote{background:#fff8e8}.slot.coachnote .k{color:#b45309}
+.slot.motive{background:#eef5ff}.slot.motive .k{color:#1d4ed8}
+.slot.whosnext{background:#fdeff0}.slot.whosnext .k{color:#be123c}
+.slot.special{background:#f3edff}.slot.special .k{color:#6d28d9}
+.slot.rest{background:var(--fill)}.slot.rest .k{color:var(--t3)}
+.slot.etc{background:#f1f5f4}.slot.etc .k{color:#0f766e}
+.slot .tl{font-weight:700;font-size:12.5px;color:var(--ink);word-break:keep-all}
+.slot .cs{display:flex;flex-direction:column;gap:3px}
+.slot .cs span{display:flex;align-items:center;gap:6px;font-weight:600}
+.slot .warn{color:#b91c1c;font-weight:600;font-size:11.5px;background:rgba(239,68,68,.08);border-radius:8px;padding:5px 6px}
+.slot .ft{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.slot.mine{box-shadow:inset 0 0 0 2px var(--ink)}
+.addslot{border:1.5px dashed #d4d8df;background:none;border-radius:12px;padding:8px;color:var(--t3);font-size:12px;font-weight:600}
+.addslot:hover{border-color:var(--ink);color:var(--ink)}
+.origin{font-size:10.5px;color:var(--t3)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.flow>div{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:var(--sh);font-size:12px;line-height:1.55;color:var(--t2)}
+.flow>div b{display:block;color:var(--ink);font-size:13px;margin-bottom:3px}
+.flow>div.now{box-shadow:inset 0 0 0 2px var(--ink),var(--sh)}
+.flow>div.hot{background:#fff3f3}
+.side{display:flex;flex-direction:column;gap:14px}
+.sbox{padding:14px 16px}
+.srow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.srow:first-of-type{border-top:0}
+.srow .dd{font-weight:700;width:44px;flex:none;font-size:12.5px}
+.srow .g{flex:1;min-width:0}
+.srow .g small{display:block;color:var(--t3);font-size:11.5px}
+.rvw{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* 성과 */
+.ptab{padding:8px 0}
+.ptable{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13px}
+.ptable th{font-size:11.5px;color:var(--t3);font-weight:600;text-align:left;padding:4px 10px}
+.ptable td{background:var(--fill);padding:10px 10px;vertical-align:middle}
+.ptable tr td:first-child{border-radius:12px 0 0 12px}.ptable tr td:last-child{border-radius:0 12px 12px 0}
+.ptable tr.click{cursor:pointer}.ptable tr.click:hover td{background:var(--fill2)}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.legend span{background:var(--fill);border-radius:10px;padding:5px 10px;font-size:11.5px;color:var(--t2)}
+/* 자료함 */
+.fgrid{display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr));gap:6px;padding:14px;font-size:12.5px}
+.fgrid .h{font-size:11.5px;color:var(--t3);font-weight:600;padding:4px 6px}
+.fgrid .c{display:flex;align-items:center;gap:8px;font-weight:700;padding:6px;border:0;background:none;text-align:left}
+.fcell{border:0;background:var(--fill);border-radius:12px;padding:10px 8px;text-align:center;font-weight:700;font-size:15px}
+.fcell small{display:block;font-weight:500;font-size:10.5px;color:var(--t3)}
+.fcell.zero{background:#fafafb;color:#c7cbd2}
+.fcell.lot{background:var(--green-soft);color:#15803d}
+.fcell:hover{outline:2px solid var(--ink)}
+.flist .fr{display:flex;align-items:center;gap:10px;padding:9px 16px;border-top:1px solid var(--line);font-size:13px}
+.flist .fr a{flex:1;text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flist .fr a:hover{text-decoration:underline}
+/* 링크 */
+.lrow{display:grid;grid-template-columns:18px minmax(0,1.4fr) minmax(0,1.2fr) minmax(0,1.3fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);font-size:13px}
+.lrow code{font-size:11.5px;color:var(--t2);background:var(--fill);border-radius:6px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.sdot{width:10px;height:10px;border-radius:50%;background:#cfd3da}
+.sdot.ok{background:var(--green)}.sdot.warn{background:var(--acc)}.sdot.bad{background:var(--red)}.sdot.missing{background:#cfd3da;box-shadow:inset 0 0 0 2px #9aa0ab}
+/* 코치 페이지 */
+.cpage{position:fixed;inset:0;z-index:60;background:rgba(236,238,242,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;padding:22px;overflow:auto}
+.cpage.on{display:block}
+.cpin{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px;align-items:start}
+.cleft{padding:24px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:0}
+.cleft h2{margin:4px 0 0;font-size:21px}
+.cleft .box{width:100%;background:var(--fill);border-radius:14px;padding:10px 13px;font-size:12.5px;line-height:1.55}
+.cleft .box b{display:block;font-size:13px}
+.cright{padding:16px 20px 24px;min-height:70vh}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ctabs button{border:0;background:var(--fill);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px;color:var(--t2)}
+.ctabs button.on{background:var(--ink);color:#fff}
+.cx{position:fixed;top:18px;right:22px;z-index:61}
+.gauges{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.gauge{border:0;background:var(--fill);border-radius:14px;padding:12px 10px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.gauge.on{outline:2px solid var(--ink)}
+.gauge .gl{font-size:12px;color:var(--t2);font-weight:600}
+.gauge .gv{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.gauge .gt{font-size:11.5px;color:var(--t3);line-height:1.4}
+.sec{margin-top:18px}
+.sec h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+.sec h4 .sp{flex:1}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:13.5px}
+.kv dt{color:var(--t2);font-size:12.5px}.kv dd{margin:0;word-break:keep-all}
+.draft{display:flex;flex-direction:column;gap:8px}
+.draft textarea{min-height:170px}
+/* 서랍 */
+body.m-drawer main,body.m-pill main,body.m-drawer .top,body.m-pill .top{display:none}
+.drawer{display:none}
+body.m-drawer .drawer{display:block;position:fixed;inset:0;z-index:40;background:rgba(232,235,240,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto;padding:70px 20px 30px}
+.dwin{max-width:1060px;margin:0 auto;padding:20px 22px 16px}
+.dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dhead h2{margin:0;font-size:21px;letter-spacing:-.03em}
+.dstrip{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:thin}
+.dstrip .cc{min-width:96px;padding:10px 6px 9px;border-radius:16px}
+.dstrip .cc .av{width:48px;height:48px;font-size:17px}
+.dstrip .cc.sel{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.dbody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:8px}
+.qadd{display:flex;gap:8px;align-items:center;margin-top:12px;background:var(--fill);border-radius:16px;padding:6px 6px 6px 14px}
+.qadd input{flex:1;border:0;background:none;outline:none;padding:8px 0;font-size:13.5px}
+.qadd kbd{font-size:11px;color:var(--t3);background:#fff;border-radius:6px;padding:2px 6px}
+.qhint{font-size:11.5px;color:var(--t2);margin-top:6px;min-height:16px}
+/* 막대 */
+.pill{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:10px;background:#2c2e33;color:#fff;border-radius:999px;padding:6px 8px 6px 6px;box-shadow:0 10px 30px rgba(0,0,0,.18);border:0;font-weight:600;font-size:13.5px;max-width:92vw}
+body.m-pill .pill,body.m-drawer .pill{display:flex}
+.pill .rg{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:conic-gradient(var(--green) var(--p,0%),rgba(255,255,255,.16) 0)}
+.pill .rg span{width:23px;height:23px;border-radius:50%;background:#2c2e33;display:grid;place-items:center}
+.pill .nx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px}
+.pill .nx em{font-style:normal;color:#fbbf24}
+.pill .w{background:#fbbf24;color:#3b2a05;border-radius:999px;padding:3px 9px;font-size:12px}
+.peek{position:fixed;top:58px;left:50%;transform:translateX(-50%) translateY(-6px);width:min(440px,92vw);z-index:69;padding:14px;opacity:0;pointer-events:none;transition:.18s}
+.peek.on{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+body.m-pill{background:transparent}
+.pillnote{display:none}
+body.m-pill .pillnote{display:block;position:fixed;bottom:20px;left:0;right:0;text-align:center;font-size:12px;color:var(--t3)}
+/* 알림 */
+.npanel{position:fixed;top:66px;right:22px;width:380px;max-height:72vh;overflow:auto;z-index:80;padding:8px;display:none}
+.npanel.on{display:block}
+.nitem{display:flex;gap:10px;padding:10px 10px;border-radius:14px;cursor:pointer;align-items:flex-start}
+.nitem:hover{background:var(--fill)}
+.nitem .ic{width:30px;height:30px;border-radius:10px;background:var(--fill);display:grid;place-items:center;flex:none;font-size:14px}
+.nitem.unread .ic{background:var(--acc-soft)}
+.nitem b{font-size:13px}.nitem div{font-size:12px;color:var(--t2);line-height:1.5}
+/* 대화창 */
+dialog{border:0;padding:0;background:transparent;max-width:min(640px,94vw);width:100%}
+dialog::backdrop{background:rgba(20,24,32,.28);backdrop-filter:blur(3px)}
+.dlg{background:#fff;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.2);max-height:88vh;overflow:auto}
+.dlg h3{margin:0;font-size:18px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--t2);font-weight:600}
+.field>span{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlgfoot{display:flex;gap:8px;align-items:center;margin-top:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cpick{display:flex;flex-wrap:wrap;gap:6px}
+.cpick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px 4px 4px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.cpick button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cpick button small{font-weight:500;opacity:.7}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate .card{padding:36px 34px;text-align:center;max-width:400px;width:100%}
+.gate h1{margin:0 0 4px;font-size:26px;letter-spacing:-.03em}
+.gate p{line-height:1.7;color:var(--t2)}
+.slackbtn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px}
+.slackbtn svg{width:18px;height:18px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;opacity:0;transition:.2s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:1180px){.g3,.g3b{grid-template-columns:1fr 1fr}.waitc{grid-column:span 2}.crmg{grid-template-columns:1fr}.cols{overflow-x:auto;grid-template-columns:repeat(7,170px)}}
+@media(max-width:820px){.g3,.g3b,.wrapT,.cpin,.dbody{grid-template-columns:1fr}.waitc{grid-column:auto}.search{display:none}.fgrid{overflow-x:auto;grid-template-columns:120px repeat(6,90px)}.flow{grid-template-columns:1fr 1fr}.lrow{grid-template-columns:18px 1fr auto}.lrow .hm{display:none}.gauges{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
+.mhero{padding:22px 24px;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;margin-bottom:14px}
+.mring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;position:relative}
+.mring:after{content:'';position:absolute;inset:13px;border-radius:50%;background:var(--card)}
+.mring>div{position:relative;z-index:1;text-align:center}.mring b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em}
+.mtop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.mtop h2{margin:0;font-size:24px;letter-spacing:-.03em}.mtop h2 span{color:var(--t3);font-weight:600;font-size:17px}
+.mbar{position:relative;height:16px;border-radius:99px;background:var(--fill);margin:14px 0 8px}
+.mbar i{position:absolute;top:0;bottom:0;border-radius:99px}.mbar .a{left:0;background:var(--acc)}.mbar .u{background:repeating-linear-gradient(45deg,var(--acc-line) 0 6px,var(--acc-soft) 6px 12px)}
+.mbar .pace{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}.mbar .pace span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--t2);white-space:nowrap}
+.mfacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mfacts .chip{font-size:12.5px}
+.mwarn{background:var(--red-soft);color:var(--red)}.mgood{background:var(--green-soft);color:#15803d}
+.mtgt{display:inline-flex;gap:6px;align-items:center}.mtgt input{width:120px;border:1px solid var(--line);border-radius:10px;padding:5px 9px}
+.mlist{padding-bottom:6px}
+.mrow{display:grid;grid-template-columns:170px minmax(180px,1.6fr) 90px 92px 70px 60px 96px 80px;gap:12px;align-items:center;padding:11px 18px;border-top:1px solid var(--line);cursor:pointer}
+.mrow:hover{background:var(--fill)}.mrow.dim{opacity:.55}
+.mhead{cursor:default;font-size:11.5px;color:var(--t3);border-top:0;padding-top:4px;padding-bottom:6px}.mhead:hover{background:none}
+.mname{display:flex;align-items:center;gap:9px;font-weight:700}
+.cbar{position:relative;height:9px;border-radius:99px;background:var(--fill)}.cbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--acc)}.cbar .u{background:var(--acc-line)}.cbar .last{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--t3)}
+.cval{font-size:12px;color:var(--t2);margin-top:4px}.cval b{color:var(--ink);font-size:13px}
+.spk{display:inline-flex;gap:2px;align-items:end;height:16px;margin-right:6px;vertical-align:-2px}.spk i{width:5px;border-radius:2px;background:var(--blue)}
+.lo{color:var(--red);font-weight:700}.hi{color:#15803d;font-weight:700}
+.mst{font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--fill);white-space:nowrap;font-weight:600}
+.mcard{grid-column:1/-1;cursor:default;background:var(--fill);border-radius:16px;margin:2px 10px 10px;padding:16px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.mcard .k{background:var(--card);border-radius:12px;padding:10px 12px}.mcard .k b{display:block;font-size:18px;letter-spacing:-.02em}.mcard .k span{font-size:11.5px;color:var(--t2)}
+.mcard .note{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.msrc{margin:10px 6px 30px;line-height:1.7}
+@media (max-width:1100px){.mrow{grid-template-columns:150px 1fr 80px 80px}.mrow>.opt{display:none}.mcard{grid-template-columns:repeat(3,1fr)}.mhero{grid-template-columns:1fr}}
+</style></head><body class="m-full">
+<section id="gate" class="gate"><div class="card"><h1>코치 케어</h1><div class="t2 small">육성 코치팀 전용</div><div id="gateBody"><p>불러오는 중이에요</p></div></div></section>
+
+<div id="app" class="hide">
+<!-- 접힌 막대 -->
+<button class="pill" id="pill" aria-label="코치 케어 펼치기"><span class="rg" id="pillRing"><span id="pillN">0</span></span><span class="nx" id="pillTxt"></span><span class="w hide" id="pillW"></span></button>
+<div class="peek card" id="peek"></div>
+<div class="pillnote">작게 두는 모드예요. 막대에 마우스를 올리면 미리 보이고, 누르면 펼쳐져요.</div>
+
+<header class="top"><div class="topin">
+  <span class="brand">코치 케어</span>
+  <nav class="nav" id="nav">
+    <button data-p="money" class="on">코치 성과</button>
+    <button data-p="home">한눈에</button>
+    <button data-p="today">오늘 할 일</button>
+    <button data-p="crm">CRM 한 주판<span class="badge hide" id="crmBadge"></span></button>
+    <button data-p="perf">성과 기록</button>
+    <button data-p="files">자료함</button>
+    <button data-p="links">링크 모음<span class="badge hide" id="linkBadge"></span></button>
+    <button data-p="team" id="tabTeam" class="hide">팀원<span class="badge hide" id="pendBadge"></span></button>
+  </nav>
+  <span class="sp"></span>
+  <div class="search"><input id="q" placeholder="코치·할 일·파일·링크 찾기" autocomplete="off"><div class="sres card hide" id="sres"></div></div>
+  <button class="bell" id="bell" aria-label="알림">🔔<span class="badge hide" id="bellN"></span></button>
+  <button class="btn line sm" id="toDrawer" title="서랍으로 (Ctrl+Alt+K)">서랍으로 ⤡</button>
+  <span class="me"><img id="meImg" alt="" class="hide"><span id="meName"></span><button class="lnk" id="logout">로그아웃</button></span>
+</div></header>
+<div class="npanel card" id="npanel"></div>
+
+<main>
+  <!-- 한눈에 -->
+  <!-- 코치 성과 (매출·목표·코치별) -->
+  <section class="page on" id="p-money">
+    <div class="card mhero" id="mhero"></div>
+    <div class="card mlist">
+      <div class="ph"><h3>코치별</h3><span class="t3 cap" id="mlistCap"></span><span class="sp"></span><span class="t3 cap">줄을 누르면 성적표가 열려요</span></div>
+      <div id="mrows"></div>
+    </div>
+    <div class="t3 cap msrc" id="msrc"></div>
+  </section>
+  <section class="page" id="p-home">
+    <div class="g3">
+      <div class="card dark hero" id="hero"></div>
+      <div class="card week" id="week"></div>
+      <div class="card dark waitc" id="waitc"></div>
+    </div>
+    <div class="card strip" id="strip"></div>
+    <div class="g3b">
+      <div class="card">
+        <div class="ph"><div class="tabs" id="htabs"><button data-t="todo" class="on">할 일</button><button data-t="contact">최근 연락</button><button data-t="hist">지난 기록</button></div><span class="sp"></span><button class="btn ghost sm" data-go="today">전체</button></div>
+        <div class="list" id="hlist"></div>
+      </div>
+      <div class="card detail" id="hdetail"></div>
+      <div class="side">
+        <div class="card sbox">
+          <div class="drop" id="drop"><b>파일을 여기에 놓기</b>파일 이름으로 코치·종류를 찾아 그 드라이브 폴더를 열어 드려요</div>
+        </div>
+        <div class="card sbox" id="nextMeet"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오늘 할 일 -->
+  <section class="page" id="p-today">
+    <div class="dayrow"><button class="icon-btn" id="dPrev" aria-label="전날">‹</button><h1 id="dayTitle"></h1><button class="icon-btn" id="dNext" aria-label="다음 날">›</button><button class="btn sm line" id="dToday">오늘</button><span class="sp"></span><span class="t2 small" id="aiLine"></span></div>
+    <div class="sum" id="sum"></div>
+    <div class="pills" id="chips"></div>
+    <div class="wrapT">
+      <div><div class="card tbl" id="list"></div><div class="t3 cap" style="margin-top:8px">점을 누르면 급한 정도가 바뀌어요 · 지우기는 없고 숨기기만 있어요</div></div>
+      <div class="side">
+        <div class="card"><div class="ph"><h3>자리 비울 때 넘기기</h3></div><div class="hand"><div class="t2 small" id="handHint" style="margin-bottom:8px"></div><button class="btn" id="handOpen">넘길 일 고르기</button><div id="handList" class="hide"></div><div id="handBtns" class="hide" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn p" id="handGo">넘기기</button><button class="btn" id="handCopy">슬랙에 붙일 문구 복사</button></div></div></div>
+        <div class="card"><div class="ph"><h3>이날 처리 기록</h3></div><div class="log" id="logBox"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRM 한 주판 -->
+  <section class="page" id="p-crm">
+    <div class="crmtop">
+      <h1>CRM 한 주판</h1>
+      <span class="wkbox"><button id="wPrev" aria-label="지난주">‹</button><span id="wLabel"></span><button id="wNext" aria-label="다음 주">›</button></span>
+      <span class="stpill" id="wState"></span>
+      <span class="salesbox">이번 주 세일즈 코치 <select id="wSales"></select></span>
+      <span class="sp"></span>
+      <button class="btn line" id="wCopy">⧉ 지난주 복사</button>
+      <button class="btn p" id="wConfirm">편성 확정</button>
+      <button class="btn acc" id="wDeliver">CRM 완성본 전달</button>
+    </div>
+    <div class="crmg">
+      <div><div class="card">
+        <div class="ph"><h3>칸 편성</h3><span class="sp"></span><span class="t3 cap" id="wHint"></span></div>
+        <div class="cols" id="cols"></div>
+      </div><div class="flow" id="flow"></div></div>
+      <div class="side">
+        <div class="card sbox"><div class="hd">다가오는 일정·휴일<span class="sp"></span><small>강의플랫폼 캘린더·기록</small></div><div id="upEv" style="margin-top:6px"></div><button class="btn sm ghost" id="addEv" style="margin-top:6px">+ 일정 넣기</button></div>
+        <div class="card sbox"><div class="hd">코치 노트 오래 안 나간 순</div><div id="oldNote" style="margin-top:6px"></div></div>
+        <div class="card sbox"><div class="hd">링크 모음 상태<span class="sp"></span><button class="btn sm ghost" data-go="links">모두 보기</button></div><div id="linkState" style="margin-top:6px"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 성과 -->
+  <section class="page" id="p-perf">
+    <div class="dayrow"><h1>성과</h1><span class="t2 small">코치 본인 수익과 수강생 성과를 한곳에 모아요. 코치 페이지 "성과" 칸과 같은 내용이에요.</span><span class="sp"></span><button class="btn p" id="perfAdd">+ 성과 넣기</button></div>
+    <div class="card" style="padding:14px 18px" id="perfAll"></div>
+  </section>
+
+  <!-- 자료함 -->
+  <section class="page" id="p-files">
+    <div class="dayrow"><h1>코치 자료함</h1><span class="t2 small">드라이브 「RIZZ 코치 자료」의 코치별 폴더예요. 칸을 누르면 파일 목록이 열려요.</span><span class="sp"></span><a class="btn line" target="_blank" rel="noopener" href="https://drive.google.com/drive/u/1/folders/1UguzWO6ZNIX48UKwp29B6I59ON1Bkd1V">드라이브 열기 ↗</a></div>
+    <div class="card"><div class="fgrid" id="fgrid"></div></div>
+    <div class="card flist" style="margin-top:14px" id="flist"></div>
+  </section>
+
+  <!-- 링크 모음 -->
+  <section class="page" id="p-links">
+    <div class="dayrow"><h1>링크 모음</h1><span class="t2 small">CRM에 넣는 코치별 FAQ·테스트·신청 링크예요. 추적링크는 열면 클릭으로 집계돼서, 상태는 목적지 페이지 기준으로 적어요.</span><span class="sp"></span><button class="btn p" id="linkAdd">+ 링크 넣기</button></div>
+    <div class="pills" id="lchips"></div>
+    <div class="card" id="lbox"></div>
+  </section>
+
+  <!-- 팀원 -->
+  <section class="page" id="p-team">
+    <div class="dayrow"><h1>팀원</h1></div>
+    <div class="t2 small">슬랙으로 처음 들어온 사람은 여기서 승인해야 들어올 수 있어요. 승인된 팀원은 CRM 점검 칸에 자동으로 들어가요.</div>
+    <div class="card tbl" id="memList" style="margin-top:14px"></div>
+    <div class="two" style="margin-top:14px"><div class="card"><div class="ph"><h3>승인·막기 기록</h3></div><div class="log" id="memLog"></div></div><div class="card"><div class="ph"><h3>접속 기록</h3></div><div class="log" id="accLog"></div></div></div>
+  </section>
+</main>
+
+<!-- 서랍 -->
+<div class="drawer" id="drawer">
+  <div class="card dwin">
+    <div class="dhead"><h2 id="dDate"></h2><span class="t2 small" id="dStat"></span><span class="sp"></span><button class="btn line sm" id="dFull">전체 화면 ⤢</button><button class="btn sm" id="dFold">접기 Esc</button></div>
+    <div class="dstrip" id="dstrip"></div>
+    <div class="ph" style="padding:8px 0 0"><div class="tabs" id="dtabs"><button data-t="todo" class="on">오늘<span class="n" id="dtN"></span></button><button data-t="ev">일정<span class="n" id="deN"></span></button><button data-t="contact">기록</button><button data-t="file">파일</button></div></div>
+    <div class="dbody"><div class="list" id="dlist" style="padding:6px 0"></div><div class="card detail" id="ddetail" style="box-shadow:none;background:var(--fill)"></div></div>
+    <form class="qadd" id="qadd"><span>＋</span><input name="t" id="qaddIn" placeholder="한 줄로 넣기 · '15시 보고서', '쇼츠타이거 12/23 월미팅', '민우 답 받음'" autocomplete="off"><kbd>Ctrl+Alt+J</kbd><button class="btn p sm">넣기</button></form>
+    <div class="qhint" id="qhint"></div>
+  </div>
+</div>
+
+<!-- 코치 페이지 -->
+<section class="cpage" id="cpage" aria-hidden="true">
+  <button class="btn line cx" id="cpX">닫기 Esc</button>
+  <div class="cpin"><div class="card cleft" id="cleft"></div><div class="card cright"><div class="ctabs" id="ctabs"></div><div id="cbody"></div></div></div>
+</section>
+</div>
+
+<!-- 할 일 고치기 -->
+<dialog id="dItem"><form class="dlg" method="dialog" id="fItem">
+  <h3 id="dItemTitle">할 일</h3>
+  <label class="field"><span>무엇을</span><input class="inp" name="title" required maxlength="200"></label>
+  <label class="field"><span>자세히 (근거·현재 상태)</span><textarea class="inp" name="detail" maxlength="2000"></textarea></label>
+  <div class="field"><span>급한 정도</span><div class="seg" id="segLevel"></div></div>
+  <div class="two"><label class="field"><span>코치</span><select class="inp" name="coach"></select></label><label class="field"><span>담당</span><input class="inp" name="owner" list="ownerList" placeholder="비우면 담당 없음"></label></div>
+  <div class="field"><span>상태</span><div class="seg" id="segStatus"></div></div>
+  <div class="two"><label class="field"><span>누구를 기다리나</span><input class="inp" name="wait_who"></label><label class="field"><span>언제까지</span><input class="inp" name="wait_until" type="date"></label></div>
+  <label class="field"><span>다음에 할 것</span><input class="inp" name="next_action" maxlength="300"></label>
+  <label class="field"><span>관련 수강생 (한 줄에 한 명: 이름 회원번호)</span><textarea class="inp" name="students" style="min-height:60px"></textarea></label>
+  <label class="field"><span>날짜</span><input class="inp" name="day" type="date" required></label>
+  <div class="t3 cap" id="itemMeta"></div><div class="log hide" id="itemHist" style="padding:0"></div>
+  <div class="dlgfoot"><button class="btn" type="button" id="itemHide">숨기기</button><button class="btn" type="button" id="itemHistBtn">바뀐 기록</button><span class="sp"></span><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn p" value="save">저장</button></div>
+</form></dialog>
+
+<!-- 코치 기본 정보 -->
+<dialog id="dCoach"><form class="dlg" method="dialog" id="fCoach">
+  <h3 id="dCoachTitle">코치</h3>
+  <div class="two"><label class="field"><span>이름</span><input class="inp" name="name" required maxlength="40"></label><label class="field"><span>구분 (사내 코치는 "ㅇㅇ님")</span><select class="inp" name="kind"><option value="">-</option><option>외부 코치</option><option>사내 코치</option><option>새 코치</option></select></label></div>
+  <label class="field"><span>정규 라이브 (예: 수 19:30)</span><input class="inp" name="live" maxlength="120"></label>
+  <div class="two"><label class="field"><span>줌 계정</span><input class="inp" name="zoom" maxlength="80" placeholder="비밀번호는 적지 않아요"></label><label class="field"><span>주로 연락하는 곳</span><input class="inp" name="channel" maxlength="80"></label></div>
+  <div class="two"><label class="field"><span>합류한 날</span><input class="inp" name="joined" type="date"></label><label class="field"><span>다음 연락</span><input class="inp" name="next_contact" type="date"></label></div>
+  <div class="two"><label class="field"><span>주 담당</span><input class="inp" name="owner" list="ownerList"></label><label class="field"><span>순서 (작을수록 앞)</span><input class="inp" name="sort" type="number"></label></div>
+  <div class="two"><label class="field"><span>코치 노트 마지막 나간 날</span><input class="inp" name="last_note" type="date"></label><label class="field"><span>세일즈 한 줄 (CRM 참고)</span><input class="inp" name="usp" maxlength="120"></label></div>
+  <label class="field"><span>자주 여는 링크 (한 줄에 하나: 이름 주소)</span><textarea class="inp" name="links" style="min-height:60px"></textarea></label>
+  <div class="t3 cap" id="coachMeta"></div>
+  <div class="dlgfoot"><button class="btn" type="button" id="coachHide">숨기기</button><span class="sp"></span><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn p" value="save">저장</button></div>
+</form></dialog>
+
+<!-- 성과 -->
+<dialog id="dPerf"><form class="dlg" method="dialog" id="fPerf">
+  <h3 id="dPerfTitle">성과</h3>
+  <div class="two"><label class="field"><span>코치</span><select class="inp" name="coach" required></select></label><div class="field"><span>누구</span><div class="seg" id="segWho"></div></div></div>
+  <label class="field" id="stuF"><span>수강생 (홍보에 쓸 땐 이름을 가려요)</span><input class="inp" name="student" maxlength="60"></label>
+  <label class="field"><span>무엇 (예: 1차 수익창출 달성, 쇼핑 쇼츠 1편)</span><input class="inp" name="what" required maxlength="200"></label>
+  <div class="two"><label class="field"><span>언제 (예: 11월 화면, 12/1 기록)</span><input class="inp" name="when_txt" maxlength="60"></label><label class="field"><span>날짜</span><input class="inp" name="day" type="date"></label></div>
+  <div class="two"><label class="field"><span>숫자 종류</span><select class="inp" name="num_kind"><option value="">-</option><option>매출</option><option>순수익</option><option>예상</option><option>조회수</option><option>조회수·예상</option><option>협찬</option><option>없음</option></select></label><label class="field"><span>숫자 (그대로 적기)</span><input class="inp" name="amount" maxlength="120"></label></div>
+  <div class="field"><span>공개 조건</span><div class="seg" id="segPub"></div></div>
+  <label class="field"><span>조건부라면 조건</span><input class="inp" name="publish_cond" maxlength="200"></label>
+  <div class="field"><span>확인 단계</span><div class="seg" id="segStage"></div></div>
+  <label class="field"><span>캡처·자료 주소</span><input class="inp" name="file_url" maxlength="500"></label>
+  <label class="field"><span>사용한 곳 (한 줄에 하나: 날짜 어디에)</span><textarea class="inp" name="used" style="min-height:60px" placeholder="2026-12-21 CRM 코치 노트"></textarea></label>
+  <label class="field"><span>메모</span><input class="inp" name="note" maxlength="300"></label>
+  <div class="t3 cap" id="perfMeta"></div>
+  <div class="dlgfoot"><button class="btn" type="button" id="perfHide">숨기기</button><span class="sp"></span><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn p" value="save">저장</button></div>
+</form></dialog>
+
+<!-- CRM 칸 -->
+<dialog id="dSlot"><form class="dlg" method="dialog" id="fSlot" style="max-width:720px">
+  <h3 id="dSlotTitle">CRM 칸</h3>
+  <div class="field"><span>종류</span><div class="seg" id="segKind"></div></div>
+  <div class="two"><label class="field"><span>날짜</span><input class="inp" name="day" type="date" required></label><label class="field"><span>제목</span><input class="inp" name="title" maxlength="120"></label></div>
+  <div class="field"><span>코치 (코치 노트는 오래 안 나간 순)</span><div class="cpick" id="slotCoaches"></div></div>
+  <div class="two"><label class="field"><span>만드는 사람</span><input class="inp" name="owner" list="ownerList" placeholder="비우면 담당 없음"></label><div class="field"><span>상태</span><div class="seg" id="segSlotSt"></div></div></div>
+  <div id="slotWarn"></div>
+  <label class="field"><span>문구</span><textarea class="inp" name="body" style="min-height:150px"></textarea></label>
+  <div class="two"><label class="field"><span>링크</span><input class="inp" name="link" maxlength="500"></label><label class="field"><span>링크 모음에서 고르기</span><select class="inp" id="slotLinkPick"><option value="">-</option></select></label></div>
+  <label class="field" style="max-width:200px"><span>카드 사진 장수</span><input class="inp" name="photos" type="number" min="0" max="20"></label>
+  <div class="field"><span>다같이 점검 (나머지 팀원이 모두 "수정 없음"이면 최종 완성)</span><div class="rvw" id="slotReview"></div><input class="inp" id="slotFix" placeholder="수정할 곳이 있으면 한 줄 (적고 '수정 필요' 누르기)" maxlength="300"></div>
+  <div class="t3 cap" id="slotMeta"></div>
+  <div class="dlgfoot"><button class="btn" type="button" id="slotHide">빼기</button><button class="btn" type="button" id="slotCopy">문구 복사</button><span class="sp"></span><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn p" value="save">저장</button></div>
+</form></dialog>
+
+<!-- 전달 -->
+<dialog id="dDeliver"><div class="dlg">
+  <h3>CRM 완성본 전달 · 받는 사람 채령님</h3>
+  <div class="t2 small" id="delHint"></div>
+  <textarea class="inp" id="delTxt" style="min-height:220px"></textarea>
+  <div class="mini" id="delZip"></div>
+  <div class="dlgfoot"><span class="t3 cap">보내기는 슬랙에서 직접 해요. 보낸 뒤 "전달했어요"를 눌러 주세요.</span><span class="sp"></span><button class="btn" id="delClose">닫기</button><button class="btn" id="delCopy">문구 복사</button><a class="btn" id="delOpen" target="_blank" rel="noopener" href="https://app.slack.com/client/T0BCYP2S1E0/D0CBS0QBW1E">채령님 DM 열기 ↗</a><button class="btn p" id="delDone">전달했어요</button></div>
+</div></dialog>
+
+<!-- 일정 -->
+<dialog id="dEv"><form class="dlg" method="dialog" id="fEv">
+  <h3 id="dEvTitle">일정</h3>
+  <div class="two"><label class="field"><span>날짜</span><input class="inp" name="day" type="date" required></label><label class="field"><span>시간 (비워도 돼요)</span><input class="inp" name="time" maxlength="20" placeholder="19:30"></label></div>
+  <label class="field"><span>무엇</span><input class="inp" name="title" required maxlength="120"></label>
+  <div class="two"><label class="field"><span>코치</span><select class="inp" name="coach"></select></label><label class="field"><span>종류</span><select class="inp" name="kind"><option value="meet">미팅·대면</option><option value="live">라이브</option><option value="special">특강·공개</option><option value="holiday">휴일</option><option value="etc">기타</option></select></label></div>
+  <label class="field"><span>어디서 온 일정인지</span><input class="inp" name="source" maxlength="40" placeholder="강의플랫폼 캘린더 / 슬랙 / 기록"></label>
+  <div class="dlgfoot"><button class="btn" type="button" id="evHide">빼기</button><span class="sp"></span><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn p" value="save">저장</button></div>
+</form></dialog>
+
+<!-- 링크 -->
+<dialog id="dLink"><form class="dlg" method="dialog" id="fLink">
+  <h3 id="dLinkTitle">링크</h3>
+  <div class="two"><label class="field"><span>코치 (공통이면 비우기)</span><select class="inp" name="coach"></select></label><label class="field"><span>종류</span><select class="inp" name="kind"><option>FAQ</option><option>테스트</option><option>신청·상세</option><option>이벤트</option><option>기타</option></select></label></div>
+  <label class="field"><span>이름</span><input class="inp" name="label" required maxlength="120"></label>
+  <label class="field"><span>주소 (추적링크면 그대로)</span><input class="inp" name="url" maxlength="500"></label>
+  <label class="field"><span>목적지 (어디로 가는지)</span><input class="inp" name="dest" maxlength="200"></label>
+  <div class="field"><span>상태 (목적지 페이지 기준)</span><div class="seg" id="segLState"></div></div>
+  <label class="field"><span>상태 메모</span><input class="inp" name="state_note" maxlength="200"></label>
+  <div class="dlgfoot"><button class="btn" type="button" id="linkHide">빼기</button><span class="sp"></span><button class="btn" value="cancel" formnovalidate>닫기</button><button class="btn p" value="save">저장</button></div>
+</form></dialog>
+
+<datalist id="ownerList"></datalist>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SB_URL = 'https://vgkveugpjlgmlrenciuv.supabase.co';
+const SB_KEY = 'sb_publishable_TrsHyW1oCPCaCR-2j4obpA_A1zc-i2L';
+const TEAM_NAME = 'GLOWUP RIZZ Inc.';
+const sb = supabase.createClient(SB_URL, SB_KEY, { auth: { storageKey: 'coach-care-auth', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } });
+
+const LV = { r: '바로', y: '오늘 안에', g: '괜찮음' };
+const COL = { r: 'var(--red)', y: 'var(--acc)', g: 'var(--green)' };
+const LV_ORDER = { r: 0, y: 1, g: 2 };
+const STS = { todo: '할 일', doing: '하는 중', wait: '기다림', done: '끝' };
+const SIGS = [['contact','마지막 연락'],['ask','미해결 요청'],['live','라이브 변경'],['students','수강생 수'],['load','부담 신호']];
+const KINDS = ['슬랙','카톡','전화','줌','대면','월미팅','라이브','기타'];
+const WD = ['일','월','화','수','목','금','토'];
+const FKINDS = ['1_수익','2_영상','3_원래','4_프로필','5_기타','6_수강생 성과'];
+const FKL = { '1_수익':'수익', '2_영상':'영상', '3_원래':'원래 모습', '4_프로필':'프로필', '5_기타':'기타', '6_수강생 성과':'수강생 성과' };
+const SK = { coachnote: '코치 노트', motive: '동기부여', whosnext: "WHO's NEXT 공개", special: '특별편', rest: '쉬기', etc: '기타' };
+const SST = { todo: ['제작 전',''], fix: ['수정 필요','red'], final: ['최종 완성','green'] };
+const PUB = { ok: ['공개 가능','green'], cond: ['조건부','acc'], internal: ['내부만',''], unknown: ['미확인',''] };
+const STAGE = { applied: ['신청 단계 · 쓰면 안 됨','red'], achieved: ['달성 확인','green'], proof_wait: ['증빙 확인 전','acc'], proof: ['증빙 확인','green'] };
+const LST = { ok: '정상', warn: '확인 필요', bad: '문제 있음', missing: '없음', unknown: '확인 전' };
+const DEF_TEAM = ['경은','연주','예은'];
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const S = { me: null, uid: null, day: kstToday(), items: [], open: [], coaches: [], members: [], hist: [], contacts: [], brief: null, photos: {}, perf: [], links: [], files: [], events: [], weeks: [], slots: [], notes: [],
+  filter: 'all', showHiddenItems: false, page: 'home', htab: 'todo', hsel: null, dtab: 'todo', dcoach: null, dsel: null, cp: null, ctab: 'sum', sigKey: null, sigTmp: null, tpl: 'hello', tplFill: '', week: null, pfil: 'all', pcoach: '', fsel: null, lfil: 'all', editing: null, editCoach: null, editPerf: null, editSlot: null, editEv: null, editLink: null };
+
+function kstToday(){ return new Date(Date.now() + 9*3600e3).toISOString().slice(0,10); }
+function addDay(d, n){ const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0,10); }
+function wdOf(d){ return new Date(d + 'T00:00:00Z').getUTCDay(); }
+function md(d){ if(!d) return ''; const t = new Date(d + 'T00:00:00Z'); return `${t.getUTCMonth()+1}/${t.getUTCDate()}`; }
+function dLabel(d){ return d ? `${md(d)}(${WD[wdOf(d)]})` : ''; }
+function diffDays(d){ return Math.round((new Date(d + 'T00:00:00Z') - new Date(kstToday() + 'T00:00:00Z')) / 864e5); }
+function dday(d){ const n = diffDays(d); return n === 0 ? '오늘' : n === 1 ? '내일' : n > 0 ? `D-${n}` : `${-n}일 지남`; }
+function agoTxt(d){ const n = -diffDays(d); return n <= 0 ? '오늘' : n === 1 ? '어제' : `${n}일 전`; }
+function hm(ts){ return new Date(new Date(ts).getTime() + 9*3600e3).toISOString().slice(11,16); }
+function mdhm(ts){ const t = new Date(new Date(ts).getTime() + 9*3600e3); return `${t.getUTCMonth()+1}/${t.getUTCDate()} ${t.toISOString().slice(11,16)}`; }
+function weekStart(d){ const w = wdOf(d); return addDay(d, w === 0 ? -6 : 1 - w); }
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2300); }
+function shortName(n){ n = String(n||'').trim(); if (n.includes('_')) n = n.split('_').pop(); if (/^[가-힣]{3}$/.test(n)) n = n.slice(1); return n; }
+function myName(){ return S.me?.name || ''; }
+function coachOf(id){ return S.coaches.find(c => c.id === id); }
+function coachName(id){ return coachOf(id)?.name || id || ''; }
+function sigOf(c, k){ const s = (c?.signals||{})[k]; if (!s) return { v: null, t: '' }; if (typeof s === 'string') return { v: s, t: '' }; return { v: s.v || null, t: s.t || '', by: s.by || '', at: s.at || '' }; }
+function topSig(c){ const v = SIGS.map(([k]) => sigOf(c,k).v); return v.includes('r') ? 'r' : v.includes('y') ? 'y' : v.includes('g') ? 'g' : ''; }
+function sigLine(c){ const a = SIGS.map(([k,l]) => ({ l, ...sigOf(c,k) })); return a.find(s => s.t && s.v === 'r') || a.find(s => s.t && s.v === 'y'); }
+function tagOf(c){ return c.kind === '사내 코치' ? `@${c.name}님` : `@${c.name} 코치님`; }
+function callOf(c){ return c.kind === '사내 코치' ? `${c.name}님` : '코치님'; }
+function team(){ const s = new Set(DEF_TEAM); S.members.filter(m => m.status === 'active').forEach(m => s.add(m.name)); return [...s]; }
+function av(c, cls=''){ if (!c) return `<span class="av ${cls}">?</span>`; if (c === 'me') return `<span class="av ${cls}" style="background:var(--blue-soft);color:var(--blue)">나</span>`; const u = typeof c === 'object' ? S.photos[c.id] : null; const nm = typeof c === 'object' ? c.name : String(c); return `<span class="av ${cls}">${u ? `<img src="${esc(u)}" alt="">` : esc((nm||'?').slice(0,1))}</span>`; }
+function avOf(id, cls){ const c = coachOf(id); return c ? av(c, cls) : (id ? av(String(id), cls) : av('me', cls)); }
+function evOf(c){ return S.events.filter(e => !e.hidden && e.coach === c.id && e.day >= kstToday()).sort((a,b) => (a.day + (a.time||'')).localeCompare(b.day + (b.time||'')))[0]; }
+function filesOf(cid, kind){ return S.files.filter(f => !f.hidden && f.coach === cid && (!kind || f.kind === kind)); }
+function holidays(){ return new Set(S.events.filter(e => !e.hidden && e.kind === 'holiday').map(e => e.day)); }
+function isHol(d){ const w = wdOf(d); return w === 0 ? false : holidays().has(d) && !/이브/.test(S.events.find(e => e.day === d && e.kind === 'holiday')?.title || ''); }
+function deliverDayOf(ws){ let d = addDay(ws, -3); if (isHol(d)) d = addDay(d, -1); return d; }
+function lastNote(c){ const t = kstToday(); const fromSlots = S.slots.filter(s => !s.hidden && (s.kind === 'coachnote' || s.kind === 'whosnext') && (s.coaches||[]).includes(c.id)).map(s => s.day); const past = fromSlots.filter(d => d <= t).sort().pop(); const plan = fromSlots.filter(d => d > t).sort()[0]; const pl = c.profile?.last_note; const last = [past, pl].filter(Boolean).sort().pop() || null; return { last, plan }; }
+function faqOf(cid){ return S.links.find(l => !l.hidden && l.coach === cid && l.kind === 'FAQ'); }
+function readyIssues(cid){ const c = coachOf(cid); if (!c) return []; const out = []; const f = faqOf(cid); if (!f || f.state === 'missing' || !f.url) out.push('FAQ 없음'); else if (f.state === 'bad') out.push('FAQ 링크 문제'); if (!c.photo && !filesOf(cid, '4_프로필').length) out.push('사진 없음'); return out; }
+
+/* ---------- 들어오기 ---------- */
+const SLACK_SVG = '<svg viewBox="0 0 122.8 122.8"><path d="M25.8 77.6a12.9 12.9 0 1 1-12.9-12.9h12.9v12.9zm6.5 0a12.9 12.9 0 0 1 25.8 0v32.3a12.9 12.9 0 1 1-25.8 0V77.6z" fill="#e01e5a"/><path d="M45.2 25.8a12.9 12.9 0 1 1 12.9-12.9v12.9H45.2zm0 6.5a12.9 12.9 0 0 1 0 25.8H12.9a12.9 12.9 0 1 1 0-25.8h32.3z" fill="#36c5f0"/><path d="M97 45.2a12.9 12.9 0 1 1 12.9 12.9H97V45.2zm-6.5 0a12.9 12.9 0 0 1-25.8 0V12.9a12.9 12.9 0 1 1 25.8 0v32.3z" fill="#2eb67d"/><path d="M77.6 97a12.9 12.9 0 1 1-12.9 12.9V97h12.9zm0-6.5a12.9 12.9 0 0 1 0-25.8h32.3a12.9 12.9 0 1 1 0 25.8H77.6z" fill="#ecb22e"/></svg>';
+function gate(html){ $('#gate').classList.remove('hide'); $('#app').classList.add('hide'); $('#gateBody').innerHTML = html; }
+function gateLogin(msg){
+  gate(`<p>${msg || '회사 슬랙 계정으로 들어와 주세요'}</p><button class="slackbtn" id="loginBtn">${SLACK_SVG}Slack으로 로그인</button><div class="t3 cap" style="margin-top:14px">처음이면 경은님 승인 뒤에 쓸 수 있어요</div>`);
+  $('#loginBtn').onclick = async () => { const { error } = await sb.auth.signInWithOAuth({ provider: 'slack_oidc', options: { redirectTo: location.origin + location.pathname } }); if (error) toast('로그인을 시작하지 못했어요: ' + error.message); };
+}
+async function logout(){ await sb.auth.signOut(); S.me = null; gateLogin('로그아웃했어요'); }
+async function boot(){
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return gateLogin();
+  S.uid = session.user.id;
+  const { data, error } = await sb.rpc('cc_hello');
+  if (error) return gate(`<p>확인 중 문제가 생겼어요<br><span class="t3 small">${esc(error.message)}</span></p><button class="btn" onclick="location.reload()">다시 시도</button> <button class="btn" onclick="logout()">로그아웃</button>`);
+  if (data.status === 'wrong_team') return gate(`<p>${TEAM_NAME} 슬랙 계정이 아니에요.</p><button class="btn" onclick="logout()">다른 계정으로 들어가기</button>`);
+  if (data.status === 'pending') return gate(`<p><b>${esc(data.name)}</b>님, 경은님 승인을 기다리고 있어요.<br>승인되면 새로 고쳐 주세요.</p><button class="btn p" onclick="location.reload()">새로 고침</button> <button class="btn" onclick="logout()">로그아웃</button>`);
+  if (data.status === 'blocked') return gate(`<p>이 계정은 지금 들어올 수 없어요.</p><button class="btn" onclick="logout()">로그아웃</button>`);
+  if (data.status !== 'active') return gateLogin();
+  S.me = { name: data.name, role: data.role };
+  $('#gate').classList.add('hide'); $('#app').classList.remove('hide');
+  $('#meName').textContent = data.name + '님';
+  const pic = session.user.user_metadata?.picture; if (pic) { $('#meImg').src = pic; $('#meImg').classList.remove('hide'); }
+  if (data.role === 'admin') $('#tabTeam').classList.remove('hide');
+  const hash = location.hash.replace('#','');
+  showPage(['money','home','today','crm','perf','files','links','team'].includes(hash) ? hash : 'money');
+  setMode(localStorage.getItem('cc-mode') || 'full', true);
+  await loadAll();
+  live();
+}
+
+
+/* ---------- 코치 성과 (매출·목표·코치별) : 읽기는 표, 쓰기는 서버 동작 cc_do(money.*) ---------- */
+S.money = []; S.mopen = null;
+async function loadMoney(){ const r = await sb.from('cc_money').select('*').order('month', { ascending: false }).limit(400); S.money = r.data || []; }
+function manW(n){ if (n == null) return '—'; const v = Math.round(n / 1000) / 10; return (v < 0 ? '−' : '') + Math.abs(v).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '만'; }
+function pctOf(x){ return x && x.d ? Math.round(x.n / x.d * 100) : null; }
+function monthKey(){ return kstToday().slice(0,7); }
+function prevMonth(m){ const d = new Date(m + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 1); return d.toISOString().slice(0,7); }
+async function moneyDo(action, args){ const { data, error } = await sb.rpc('cc_do', { p_action: action, p_args: args, p_source: 'web' }); if (error) { toast('저장 실패: ' + error.message); return null; } await loadMoney(); renderMoney(); return data; }
+function renderMoney(){
+  const box = $('#mhero'); if (!box) return;
+  const m = monthKey(), pm = prevMonth(m);
+  const row = (mm, c) => S.money.find(x => x.month === mm && x.coach === c);
+  const all = row(m, '_all') || {}, last = row(pm, '_all') || {};
+  const net = all.net || 0, up = all.upcoming || 0, tgt = all.target || null;
+  const dim = new Date(Date.UTC(+m.slice(0,4), +m.slice(5,7), 0)).getUTCDate(), day = +kstToday().slice(8,10);
+  const pace = day / dim, rate = tgt ? net / tgt : null, ahead = tgt ? net - tgt * pace : null;
+  const ringP = rate == null ? 0 : Math.min(100, Math.round(rate * 100)), upP = tgt ? Math.min(100 - ringP, Math.round(up / tgt * 100)) : 0;
+  const lowTarget = tgt && last.net && tgt <= last.net;
+  const facts = [];
+  if (tgt) facts.push(ahead >= 0 ? '<span class="chip mgood">오늘 선보다 ' + manW(ahead) + ' 앞섬</span>' : '<span class="chip mwarn">오늘 선보다 ' + manW(-ahead) + ' 뒤처짐</span>');
+  if (up) facts.push('<span class="chip">이번 달 남은 예정 결제 ' + manW(up) + ' → 다 들어오면 ' + manW(net + up) + (tgt ? ' (' + Math.round((net + up) / tgt * 100) + '%)' : '') + '</span>');
+  if (tgt) facts.push('<span class="chip">목표까지 남은 금액 ' + manW(Math.max(0, tgt - net)) + (tgt - net - up > 0 ? ' · 예정 결제 빼고 ' + manW(tgt - net - up) + ' 더 필요' : '') + '</span>');
+  if (last.net != null) facts.push('<span class="chip">지난달(' + +pm.slice(5) + '월) ' + manW(last.net) + '</span>');
+  if (lowTarget) facts.push('<span class="chip mwarn">목표가 지난달 순매출보다 낮아요</span>');
+  box.innerHTML = '<div class="mring" style="background:conic-gradient(var(--acc) 0 ' + ringP + '%,var(--acc-line) ' + ringP + '% ' + (ringP + upP) + '%,var(--fill) 0)"><div><b class="num">' + (rate == null ? '—' : Math.round(rate * 100) + '%') + '</b><span class="t2 cap">' + +m.slice(5) + '월 달성률</span></div></div>'
+   + '<div><div class="mtop"><h2 class="num">코칭 순매출 ' + manW(net) + ' <span>/ 목표 ' + (tgt ? manW(tgt) : '미정') + '</span></h2><span class="sp"></span>'
+   + '<span class="mtgt"><input id="mtgtIn" inputmode="numeric" placeholder="목표(만 원)" value="' + (tgt ? Math.round(tgt / 10000) : '') + '"><button class="btn sm" id="mtgtSave">목표 저장</button></span></div>'
+   + '<div class="mbar">' + (tgt ? '<i class="a" style="width:' + ringP + '%"></i><i class="u" style="left:' + ringP + '%;width:' + upP + '%"></i><b class="pace" style="left:' + Math.round(pace * 100) + '%"><span>오늘 선 ' + Math.round(pace * 100) + '%</span></b>' : '') + '</div>'
+   + '<div class="t2 small">' + +m.slice(5) + '/' + day + ' · 한 달의 ' + Math.round(pace * 100) + '% 지남 · 진한 칸 = 들어온 순매출, 빗금 = 이번 달 남은 예정 결제</div>'
+   + '<div class="mfacts">' + facts.join('') + '</div></div>';
+  const coaches = visCoaches();
+  const items = coaches.map(c => ({ c, r: row(m, c.id) || {}, p: row(pm, c.id) || {} }));
+  items.sort((a, b) => ((b.r.net || 0) + (b.r.upcoming || 0)) - ((a.r.net || 0) + (a.r.upcoming || 0)));
+  const maxV = Math.max(1, ...items.map(x => Math.max((x.r.net || 0) + (x.r.upcoming || 0), x.p.net || 0)));
+  $('#mlistCap').textContent = '예정 결제까지 합친 순서';
+  const head = '<div class="mrow mhead"><div>코치</div><div>' + +m.slice(5) + '월 순매출 <span class="t3">(회색 선 = 지난달)</span></div><div>수강생</div><div>연장</div><div class="opt">신규</div><div class="opt">라이브</div><div class="opt">과제 제출</div><div class="opt">상태</div></div>';
+  $('#mrows').innerHTML = head + items.map(({ c, r, p }) => {
+    const st = r.stats || {}, has = st.students != null;
+    const live = pctOf(st.live), hw = pctOf(st.hw), ext = st.ext && st.ext[1] ? st.ext : null;
+    const v = r.net || 0, u = r.upcoming || 0;
+    const w = Math.max(0, v) / maxV * 100, wu = u / maxV * 100, lw = (p.net || 0) / maxV * 100;
+    const delta = p.net ? Math.round((v + u) / p.net * 100) : null;
+    const status = !has ? '<span class="mst">LMS 숫자 없음</span>' : delta == null ? '<span class="mst">지난달 없음</span>' : delta >= 100 ? '<span class="mst mgood">지난달 ' + delta + '%</span>' : '<span class="mst ' + (delta < 60 ? 'mwarn' : '') + '">지난달 ' + delta + '%</span>';
+    const tr = (st.trend || []), tm = Math.max(1, ...tr);
+    const spk = tr.length ? '<span class="spk">' + tr.map(n => '<i style="height:' + Math.max(8, n / tm * 100) + '%"></i>').join('') + '</span>' : '';
+    const cls = (x, lo) => x == null ? '' : x < lo ? 'lo' : '';
+    let html = '<div class="mrow' + (!has && !v && !p.net ? ' dim' : '') + '" data-mrow="' + c.id + '">'
+      + '<div class="mname">' + av(c) + esc(c.name) + '</div>'
+      + '<div><div class="cbar"><i style="width:' + w + '%"></i><i class="u" style="left:' + w + '%;width:' + wu + '%"></i>' + (p.net ? '<b class="last" style="left:' + lw + '%"></b>' : '') + '</div><div class="cval num"><b>' + manW(v) + '</b>' + (u ? ' + 예정 ' + manW(u) : '') + (p.net != null ? ' · 지난달 ' + manW(p.net) : '') + (r.refund ? ' · 환불 ' + manW(r.refund) : '') + '</div></div>'
+      + '<div class="num">' + (has ? spk + st.students + '명' : '—') + '</div>'
+      + '<div class="num ' + (ext && ext[0] / ext[1] < .8 ? 'lo' : '') + '">' + (ext ? ext[0] + '/' + ext[1] : '—') + '</div>'
+      + '<div class="num opt">' + (has ? st.neu : '—') + '</div>'
+      + '<div class="num opt ' + cls(live, 50) + '">' + (live == null ? '—' : live + '%') + '</div>'
+      + '<div class="num opt ' + cls(hw, 50) + '">' + (hw == null ? '—' : hw + '%') + (st.hw && st.hw.d ? ' <span class="t3 cap">' + st.hw.n + '/' + st.hw.d + '</span>' : '') + '</div>'
+      + '<div class="opt">' + status + '</div></div>';
+    if (S.mopen === c.id) {
+      const weak = [];
+      if (hw != null && hw < 50) weak.push('과제 제출 ' + hw + '%');
+      if (live != null && live < 50) weak.push('라이브 참석 ' + live + '%');
+      if (ext && ext[0] < ext[1]) weak.push('연장 안 한 ' + (ext[1] - ext[0]) + '명');
+      if (has && st.neu === 0) weak.push('이번 달 신규 0명');
+      const fb = pctOf(st.fb);
+      const k = (b, s, cl) => '<div class="k"><b class="num ' + (cl || '') + '">' + b + '</b><span>' + s + '</span></div>';
+      html += '<div class="mcard">'
+        + k(manW(v), '순매출 (판매 ' + manW(r.sale) + ' − 환불 ' + manW(r.refund) + ')')
+        + k(manW(u), '이번 달 남은 예정 결제')
+        + k(has ? tr.join(' → ') : '—', '수강생 ' + (tr.length ? '최근 ' + tr.length + '달' : ''))
+        + k(ext ? ext[0] + '/' + ext[1] : '—', '연장 (분모 함께)', ext && ext[0] / ext[1] < .8 ? 'lo' : '')
+        + k(live == null ? '—' : live + '%', '라이브 참석 ' + (st.live && st.live.d ? st.live.n + '/' + st.live.d + '번' : ''), cls(live, 50))
+        + k(fb == null ? '—' : fb + '%', '과제 피드백 ' + (st.fb && st.fb.d ? st.fb.n + '/' + st.fb.d : ''), cls(fb, 50))
+        + '<div class="note">' + (weak.length ? '<span class="chip mwarn">약한 곳: ' + weak.join(' · ') + '</span>' : has ? '<span class="chip mgood">50% 밑 지표 없음</span>' : '<span class="chip">LMS 코치별 목록에 없는 코치예요</span>')
+        + '<span class="sp"></span><button class="btn sm" data-mtodo="' + c.id + '" data-mweak="' + esc(weak.join(' · ')) + '">할 일로 넣기</button><button class="btn sm p" data-mcoach="' + c.id + '">코치 페이지 열기</button></div></div>';
+    }
+    return html;
+  }).join('');
+  const src = (row(m, '_all') || {}).source, at = (row(m, '_all') || {}).read_at;
+  $('#msrc').innerHTML = '매출: ' + esc(src || '아직 안 읽음') + (at ? ' (' + new Date(at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ')' : '')
+    + '<br>수업 숫자: LMS 코칭 운영 · 라이브·과제·피드백은 최근 30일 · 50% 밑은 빨강(LMS와 같은 기준) · 연장 80% 밑은 빨강'
+    + '<br>지금은 화면에서 읽어 넣는 방식이에요. 자동 연결은 개발팀 요청 뒤에 붙여요.';
+}
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#p-money')) return;
+  if (e.target.closest('#mtgtSave')) { const v = parseFloat(String($('#mtgtIn').value).replace(/[^0-9.]/g, '')); if (!v) return toast('목표를 만 원 단위 숫자로 넣어 주세요'); const r = await moneyDo('money.target', { month: monthKey(), amount: Math.round(v * 10000) }); if (r) toast('목표를 ' + manW(v * 10000) + '으로 저장했어요'); return; }
+  const oc = e.target.closest('[data-mcoach]'); if (oc) return openCoachPage(oc.dataset.mcoach);
+  const td = e.target.closest('[data-mtodo]'); if (td) { const c = S.coaches.find(x => x.id === td.dataset.mtodo); const { error } = await sb.rpc('cc_do', { p_action: 'item.add', p_args: { title: c.name + ' 코치 성과 점검' + (td.dataset.mweak ? ': ' + td.dataset.mweak : ''), coach: c.id, owner: '나' }, p_source: 'web' }); if (error) return toast('실패: ' + error.message); toast('오늘 할 일에 넣었어요'); return loadAll(); }
+  const rw = e.target.closest('[data-mrow]'); if (rw) { S.mopen = S.mopen === rw.dataset.mrow ? null : rw.dataset.mrow; renderMoney(); }
+});
+
+/* ---------- 읽기 ---------- */
+async function loadAll(){
+  await Promise.all([loadCoaches(), loadMembers(), loadContacts(), loadBrief(), loadExtra(), loadMoney()]);
+  await Promise.all([loadItems(), loadOpen(), loadPhotos()]);
+  await loadHist(); renderAll();
+}
+async function loadItems(){
+  let q = sb.from('cc_items').select('*').eq('day', S.day); if (!S.showHiddenItems) q = q.eq('hidden', false);
+  const a = await q; const b = await sb.from('cc_items').select('*').lt('day', S.day).neq('status','done').eq('hidden', false).gte('day', addDay(S.day, -21));
+  if (a.error) toast('불러오기 실패: ' + a.error.message);
+  S.items = [...(a.data||[]), ...(S.day === kstToday() ? (b.data||[]) : [])];
+}
+async function loadOpen(){ const r = await sb.from('cc_items').select('*').neq('status','done').eq('hidden', false).gte('day', addDay(kstToday(), -60)); S.open = r.data || []; }
+async function loadCoaches(){ const r = await sb.from('cc_coaches').select('*').order('sort').order('name'); S.coaches = r.data || []; }
+async function loadMembers(){ const r = await sb.from('cc_members').select('*').order('requested_at'); S.members = r.data || []; }
+async function loadContacts(){ const r = await sb.from('cc_contacts').select('*').eq('hidden', false).order('day', { ascending: false }).order('created_at', { ascending: false }).limit(600); S.contacts = r.data || []; }
+async function loadBrief(){ const r = await sb.from('cc_briefs').select('*').eq('day', kstToday()).order('updated_at', { ascending: false }).limit(1); S.brief = (r.data||[])[0] || null; }
+async function loadExtra(){
+  const t = kstToday();
+  const [p, l, f, e, w, s, n] = await Promise.all([
+    sb.from('cc_perf').select('*').eq('hidden', false).order('day', { ascending: false, nullsFirst: false }).limit(800),
+    sb.from('cc_links').select('*').eq('hidden', false).order('sort').limit(500),
+    sb.from('cc_files').select('*').eq('hidden', false).limit(3000),
+    sb.from('cc_events').select('*').eq('hidden', false).gte('day', addDay(t, -45)).order('day').limit(600),
+    sb.from('cc_crm_weeks').select('*').order('week_start').limit(200),
+    sb.from('cc_crm_slots').select('*').eq('hidden', false).gte('day', addDay(t, -120)).order('day').order('sort').limit(1500),
+    sb.from('cc_notes').select('*').eq('hidden', false).gte('created_at', new Date(Date.now() - 14*864e5).toISOString()).order('created_at', { ascending: false }).limit(200)
+  ]);
+  [p,l,f,e,w,s,n].forEach(r => { if (r.error) console.warn(r.error.message); });
+  S.perf = p.data || []; S.links = l.data || []; S.files = f.data || []; S.events = e.data || []; S.weeks = w.data || []; S.slots = s.data || []; S.notes = n.data || [];
+}
+async function loadPhotos(){
+  const need = S.coaches.filter(c => c.photo && !S.photos[c.id]); if (!need.length) return;
+  const r = await sb.storage.from('cc-photos').createSignedUrls(need.map(c => c.photo), 6 * 3600);
+  (r.data || []).forEach((x, i) => { if (x.signedUrl) S.photos[need[i].id] = x.signedUrl; });
+}
+async function loadHist(){
+  const from = new Date(S.day + 'T00:00:00+09:00').toISOString(), to = new Date(addDay(S.day,1) + 'T00:00:00+09:00').toISOString();
+  const r = await sb.from('cc_history').select('*').gte('at', from).lt('at', to).order('at', { ascending: false }).limit(300);
+  S.hist = r.data || [];
+}
+let liveT;
+function live(){
+  const again = () => { clearTimeout(liveT); liveT = setTimeout(loadAll, 500); };
+  const ch = sb.channel('cc-live');
+  ['cc_items','cc_coaches','cc_members','cc_contacts','cc_briefs','cc_perf','cc_links','cc_files','cc_events','cc_crm_weeks','cc_crm_slots','cc_notes','cc_money'].forEach(t => ch.on('postgres_changes', { event: '*', schema: 'public', table: t }, again));
+  ch.subscribe();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (S.day !== kstToday() && S._autoDay) S.day = kstToday(); again(); } });
+  setInterval(() => { renderPill(); renderNotes(); }, 60e3);
+}
+
+/* ---------- 그리기 ---------- */
+function renderAll(){
+  renderOwners(); renderMoney(); renderHome(); renderToday(); renderCRM(); renderPerfAll(); renderFiles(); renderLinks(); if (S.me?.role === 'admin') renderTeam();
+  renderDrawer(); renderPill(); renderNotes(); if (S.cp) renderCoach();
+}
+function renderOwners(){ $('#ownerList').innerHTML = team().map(n => `<option value="${esc(n)}">`).join(''); }
+function visCoaches(){ return S.coaches.filter(c => !c.hidden); }
+function watchCount(){ return visCoaches().filter(c => topSig(c) === 'r' || topSig(c) === 'y').length; }
+function openToday(){ const t = kstToday(); return S.open.filter(i => i.day <= t); }
+function waits(){ return S.open.filter(i => i.status === 'wait').sort((a,b) => String(a.wait_until||'9').localeCompare(String(b.wait_until||'9'))); }
+function upcoming(days){ const t = kstToday(), e = addDay(t, days); return S.events.filter(x => !x.hidden && x.day >= t && x.day <= e).sort((a,b) => (a.day + (a.time||'99')).localeCompare(b.day + (b.time||'99'))); }
+function coachLine(c){
+  const s = sigLine(c); if (s) return esc(s.t);
+  const e = evOf(c); if (e && diffDays(e.day) <= 14) return `${md(e.day)} ${esc(e.title.replace(c.name, '').trim())}`;
+  if (c.next_contact) return `${md(c.next_contact)} 다음 연락`;
+  return esc(c.profile?.live || c.kind || '');
+}
+
+/* 한눈에 */
+function renderHome(){
+  const t = kstToday(), td = new Date(t + 'T00:00:00Z');
+  const left = openToday(), wl = waits(), wc = watchCount();
+  const soon = upcoming(2).filter(e => e.kind !== 'holiday');
+  const head = soon[0];
+  let h2;
+  if (head) { const c = coachOf(head.coach); const when = `${dday(head.day) === '오늘' ? '오늘' : dday(head.day) === '내일' ? '내일' : dLabel(head.day)}${head.time ? ' ' + head.time : ''}`; h2 = `${when} <em>${esc(head.title)}</em>${dday(head.day) === '내일' ? ', 오늘 준비를 끝내야 해요.' : dday(head.day) === '오늘' ? '이 있어요.' : '이 다가와요.'}`; }
+  else h2 = left.length ? `남은 일 <em>${left.length}건</em>, 급한 것부터 볼게요.` : '오늘은 급한 일이 없어요.';
+  const b = S.brief;
+  $('#hero').innerHTML = `<div class="hd">오늘 먼저<span class="sp"></span><small>${b ? 'AI 정리 ' + hm(b.updated_at) : `${td.getUTCMonth()+1}월 ${td.getUTCDate()}일 ${WD[td.getUTCDay()]}요일`}</small></div><h2>${h2}</h2>${b?.text ? `<div class="t2 small" style="line-height:1.6">${esc(b.text).slice(0, 160)}</div>` : ''}<div class="meta"><span class="chip dk">남은 일 ${left.length}</span><span class="chip dk">답 기다림 ${wl.length}</span><span class="chip dk">지켜볼 코치 ${wc}명</span>${crmTodayChip()}</div>`;
+  /* 이번 주 */
+  const days = [...Array(7)].map((_, i) => addDay(t, i));
+  const hol = holidays();
+  $('#week').innerHTML = `<div class="hd">이번 주<span class="sp"></span><small>${md(days[0])} ~ ${md(days[6])}</small></div><div class="wk">${days.map((d, i) => { const ev = S.events.filter(e => !e.hidden && e.day === d).sort((a,b) => (a.time||'99').localeCompare(b.time||'99')); const its = S.open.filter(x => x.wait_until === d); const all = [...ev.map(e => ({ e })), ...its.map(x => ({ x }))]; return `<div class="d ${hol.has(d) ? 'hol' : ''} ${wdOf(d) === 0 ? 'sun' : ''}"><b>${+d.slice(8)}</b><i>${WD[wdOf(d)]}${hol.has(d) ? '·휴일' : ''}</i>${all.slice(0, 2).map(o => o.e ? `<button class="ev ${i === 0 ? 'today' : ''} ${o.e.kind === 'holiday' ? 'hol' : ''} ${/미정/.test(o.e.title) ? 'warn' : ''}" data-ev="${o.e.id}">${o.e.coach ? avOf(o.e.coach, 's') : ''}${o.e.time ? `<b style="font-size:11px">${esc(o.e.time)}</b>` : ''}${esc(o.e.title.replace(coachName(o.e.coach), '').trim() || o.e.title)}</button>` : `<button class="ev" data-i="${o.x.id}">${avOf(o.x.coach, 's')}${esc(o.x.title).slice(0, 18)}</button>`).join('')}${all.length > 2 ? `<div class="more">+${all.length - 2}</div>` : ''}</div>`; }).join('')}</div>`;
+  /* 기다리는 답 */
+  $('#waitc').innerHTML = `<div class="hd">기다리는 답<span class="sp"></span><small>${wl.length}건</small></div>${wl.length ? wl.slice(0, 5).map(i => `<button class="row" data-i="${i.id}">${avOf(i.coach, 's')}<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(i.title)}</span><span class="w">${esc(i.wait_who || '')}${i.wait_until ? ' · ' + md(i.wait_until) : ''}</span></button>`).join('') : '<div class="t2 small" style="padding:10px 0">기다리는 답이 없어요</div>'}`;
+  /* 코치 줄 */
+  const cs = visCoaches().slice().sort((a,b) => ({ r: 0, y: 1 }[topSig(a)] ?? 2) - ({ r: 0, y: 1 }[topSig(b)] ?? 2) || (a.sort||0) - (b.sort||0));
+  $('#strip').innerHTML = cs.map(c => { const s = topSig(c); const fc = filesOf(c.id).length; return `<button class="cc ${s === 'r' ? 'red' : s === 'y' ? 'watch' : ''}" data-c="${esc(c.id)}"><span class="fc">파일 ${fc}</span>${av(c)}<span class="nm"><i class="dot ${s}"></i>${esc(c.name)}</span><span class="ln">${coachLine(c)}</span></button>`; }).join('') + `<button class="cc" id="addCoach" style="justify-content:center;color:var(--t3)"><span style="font-size:22px">＋</span><span class="ln">코치 추가</span></button>`;
+  renderHomeList(); renderHomeDetail(); renderNextMeet();
+}
+function crmTodayChip(){ const ws = curCrmWeek(); const w = S.weeks.find(x => x.week_start === ws); const dd = w?.deliver_day || deliverDayOf(ws); if (w?.delivered_at) return ''; if (dd === kstToday()) { const n = S.slots.filter(s => s.week_start === ws && s.kind !== 'rest' && s.status !== 'final').length; return `<span class="chip" style="background:#fbbf24;color:#3b2a05">오늘 CRM 전달 · ${n}칸 남음</span>`; } return ''; }
+function groupedItems(list){
+  const t = kstToday();
+  const g = { now: [], today: [], soon: [] };
+  list.forEach(i => { if (i.level === 'r' || (i.wait_until && i.wait_until <= addDay(t, 1))) g.now.push(i); else if (i.level === 'y' || i.day <= t) g.today.push(i); else g.soon.push(i); });
+  return g;
+}
+function itemRow(i, sel){
+  const due = i.wait_until ? (diffDays(i.wait_until) <= 0 ? `<span class="wh red">${dday(i.wait_until)}</span>` : `<span class="wh">${md(i.wait_until)}까지</span>`) : i.status === 'wait' ? '<span class="wh">답 대기</span>' : i.day < kstToday() ? `<span class="wh">${md(i.day)}부터</span>` : '';
+  const kind = i.coach ? '<span class="chip acc">코치</span>' : i.owner === myName() ? '<span class="chip blue">내 일</span>' : '';
+  return `<div class="it ${sel ? 'sel' : ''} ${i.status === 'done' ? 'done' : ''}" data-sel="${i.id}"><button class="ck" data-done="${i.id}" title="끝" aria-label="끝으로 표시"></button>${avOf(i.coach, 's')}<span class="tt">${esc(i.title)}</span>${kind}${due}</div>`;
+}
+function renderHomeList(){
+  $$('#htabs button').forEach(b => b.classList.toggle('on', b.dataset.t === S.htab));
+  const box = $('#hlist');
+  if (S.htab === 'todo') {
+    const list = openToday().sort((a,b) => (LV_ORDER[a.level]??1) - (LV_ORDER[b.level]??1));
+    if (!S.hsel || !list.find(i => i.id === S.hsel)) S.hsel = list[0]?.id || null;
+    const g = groupedItems(list);
+    box.innerHTML = list.length ? [['now','지금'],['today','오늘 안에'],['soon','곧']].filter(([k]) => g[k].length).map(([k,l]) => `<div class="grp-l">${l}</div>` + g[k].slice(0, 8).map(i => itemRow(i, i.id === S.hsel)).join('')).join('') : '<div class="empty">남은 일이 없어요</div>';
+  } else if (S.htab === 'contact') {
+    box.innerHTML = S.contacts.slice(0, 10).map(x => `<div class="it" data-c="${esc(x.coach)}">${avOf(x.coach, 's')}<span class="tt"><b>${esc(coachName(x.coach))}</b> · ${esc(x.summary)}</span><span class="wh">${md(x.day)} ${esc(x.kind)}</span></div>`).join('') || '<div class="empty">아직 연락 기록이 없어요</div>';
+  } else {
+    box.innerHTML = `<div class="log" style="max-height:none;padding:4px 10px">${histLines().slice(0, 30).join('<br>') || '<span class="t3">오늘 기록이 아직 없어요</span>'}</div>`;
+  }
+}
+function renderHomeDetail(){
+  const i = S.open.find(x => x.id === S.hsel) || S.items.find(x => x.id === S.hsel);
+  $('#hdetail').innerHTML = i ? itemDetail(i) : '<div class="empty" style="margin:auto">왼쪽에서 일을 고르면 여기에 내용과 관련 기록이 떠요</div>';
+}
+function itemDetail(i){
+  const c = coachOf(i.coach);
+  const cons = c ? S.contacts.filter(x => x.coach === c.id).slice(0, 2) : [];
+  const fs = c ? filesOf(c.id).slice(0, 0) : [];
+  const draft = c && i.status === 'wait' ? `<div class="mini" style="white-space:pre-wrap">${esc(draftText(c, 'ask', i.title.replace(c.name, '').replace(/님/, '').trim()))}</div>` : '';
+  return `<div style="display:flex;gap:12px;align-items:center">${c ? av(c, 'm') : av('me', 'm')}<div><h3>${esc(i.title)}</h3><div class="t2 small">${c ? esc(c.name) + (c.kind === '사내 코치' ? '님' : ' 코치님') + ' · ' : ''}${STS[i.status]}${i.wait_until ? ' · ' + dLabel(i.wait_until) + ' ' + dday(i.wait_until) : ''}${i.owner ? ' · 담당 ' + esc(i.owner) : ' · 담당 없음'}</div></div></div>
+  ${i.detail ? `<div style="line-height:1.65;font-size:13.5px">${esc(i.detail)}</div>` : ''}${i.next_action ? `<div class="t2 small">다음: ${esc(i.next_action)}</div>` : ''}
+  <div style="display:flex;gap:6px;flex-wrap:wrap">${cons.map(x => `<span class="chip">${md(x.day)} ${esc(x.kind)} · ${esc(x.summary).slice(0, 26)}</span>`).join('')}${c ? `<span class="chip">파일 ${filesOf(c.id).length}</span>` : ''}</div>
+  ${draft}
+  <div class="acts"><button class="btn p" data-ia="done" data-id="${i.id}">완료 표시</button><button class="btn" data-ia="later" data-id="${i.id}">내일로 미루기</button>${i.status !== 'wait' ? `<button class="btn" data-ia="wait" data-id="${i.id}">답 기다림으로</button>` : `<button class="btn" data-ia="copy" data-id="${i.id}">문구 복사</button>`}<button class="btn ghost" data-ia="edit" data-id="${i.id}">고치기</button>${c ? `<button class="btn ghost" data-c="${esc(c.id)}">코치 페이지</button>` : ''}</div>`;
+}
+function renderNextMeet(){
+  const e = upcoming(21).find(x => x.coach && (x.kind === 'meet' || x.kind === 'special'));
+  if (!e) { $('#nextMeet').innerHTML = '<div class="hd">다음 미팅 묶음</div><div class="t3 small" style="padding:8px 0">3주 안에 잡힌 코치 미팅이 없어요</div>'; return; }
+  const c = coachOf(e.coach); const cons = S.contacts.filter(x => x.coach === e.coach).slice(0, 2); const open = S.open.filter(x => x.coach === e.coach);
+  const fs = filesOf(e.coach).filter(f => f.kind === '5_기타' || f.kind === '3_원래').slice(0, 2);
+  $('#nextMeet').innerHTML = `<div class="hd">다음 미팅 묶음</div><div style="display:flex;gap:10px;align-items:center;margin:10px 0 8px">${c ? av(c, 'm') : ''}<div><b>${dLabel(e.day)}${e.time ? ' ' + esc(e.time) : ''}</b><div class="t2 small">${esc(e.title)}</div></div></div><div class="mini">· 지난 연락: ${cons.length ? cons.map(x => `${md(x.day)} ${esc(x.summary).slice(0, 30)}`).join(' / ') : '없음'}<br>· 걸린 일 ${open.length}건${open.filter(x => x.status === 'wait').length ? ` · 답 ${open.filter(x => x.status === 'wait').length}건` : ''}<br>· 자료: ${fs.map(f => esc(f.name).slice(0, 22)).join(', ') || '없음'}</div><button class="rowlink" style="margin-top:10px" data-c="${esc(e.coach)}" data-ct="sum">코치 페이지 열기 <span>→</span></button>`;
+}
+function histLines(){
+  return S.hist.map(h => { const n = h.new || {}, o = h.old || {};
+    const nm = { cc_coaches: `코치 ${n.name||''}`, cc_contacts: `연락 기록 ${coachName(n.coach)}`, cc_perf: `성과 ${coachName(n.coach)} ${n.what||''}`, cc_crm_slots: `CRM ${md(n.day)} ${n.title||''}`, cc_crm_weeks: `CRM 주 ${md(n.week_start)}`, cc_links: `링크 ${n.label||''}`, cc_events: `일정 ${n.title||''}`, cc_files: `자료 ${n.name||''}`, cc_items: n.title || '' }[h.tbl] || h.tbl;
+    let act = h.action === 'INSERT' ? '추가' : '';
+    if (!act) { const ch = []; if (o.status !== n.status) ch.push(STS[n.status] || SST[n.status]?.[0] || n.status || '상태'); if (o.owner !== n.owner) ch.push(n.owner ? `담당 ${n.owner}` : '담당 비움'); if (o.hidden !== n.hidden) ch.push(n.hidden ? '숨김' : '다시 보임'); act = ch.join(', ') || '고침'; }
+    return `${hm(h.at)} <b>${esc(h.by_name||'')}</b> · ${esc(nm)} · ${esc(act)}`; });
+}
+
+/* 메시지 초안 */
+function draftText(c, k, fill){
+  const t = tagOf(c), f = (fill || '').trim(), today = kstToday();
+  const liveLine = (c.profile?.live || '').split('·')[0].trim();
+  if (k === 'hello') return `${t} 안녕하세요!\n요즘 코칭 진행하시면서 불편하신 점이나 저희가 도와드릴 일이 있을지 여쭤보려고 연락드렸습니다.${f ? '\n' + f : ''}\n말씀 주시면 바로 챙기겠습니다.\n\n감사합니다!`;
+  if (k === 'live') return `${t} 안녕하세요!\n${liveLine ? liveLine + ' ' : '이번 '}라이브 입장 링크 공유드립니다.\n${f || '(줌 링크 붙여 넣기)'}\n\n시작 10분 전에 입장 부탁드립니다.\n\n감사합니다!`;
+  if (k === 'done') return `${t} 안녕하세요!\n말씀 주신 ${f || '(요청 내용)'} 반영해 두었습니다.\n확인해 보시고 다르게 보이는 부분이 있으면 말씀 부탁드립니다.\n\n감사합니다!`;
+  if (k === 'ask') return `${t} 안녕하세요!\n${f || '(무슨 일정)'} 확인 부탁드립니다.\n가능하신 날짜와 시간을 알려 주시면 일정에 바로 반영하겠습니다.\n\n감사합니다!`;
+  if (k === 'thanks') return `${t} 안녕하세요!\n수강생분이 남겨 주신 이야기가 있어 공유드립니다.\n"${f || '(후기 한 줄)'}"\n${callOf(c)} 코칭 덕분이라는 말씀이라 바로 전해 드리고 싶었습니다.\n\n감사합니다!`;
+  if (k === 'perf') return `${t} 안녕하세요!\n지난번 제출 이후 새로 생긴 수익 자료나 수강생분의 성과(수익창출 승인, 첫 수익, 협찬 등)가 있으면 캡처만 올려 주시면 됩니다.\n수강생분 성과는 공개 동의 여부도 함께 적어 주세요.\n\n감사합니다!`;
+  return '';
+}
+const TPL = [['hello','안부·도울 일 묻기','덧붙일 말 (비워도 돼요)'],['ask','일정·답 여쭤보기','무슨 일정 (예: 12/23(수) 월미팅 시간)'],['live','라이브 링크 리마인드','줌 링크'],['done','요청 반영 알림','반영한 내용'],['thanks','수강생 후기 전달','후기 한 줄'],['perf','성과 자료 부탁','']];
+
+/* 막대·서랍 */
+function setMode(m, quiet){
+  document.body.classList.remove('m-full','m-drawer','m-pill'); document.body.classList.add('m-' + m); S.mode = m; localStorage.setItem('cc-mode', m);
+  if (!quiet) { renderDrawer(); renderPill(); }
+  if (m === 'drawer') setTimeout(() => $('#qaddIn')?.focus(), 80);
+}
+function renderPill(){
+  if (!S.me) return;
+  const t = kstToday(); const left = openToday(); const done = S.items.filter(i => i.day === t && i.status === 'done').length;
+  const p = left.length + done ? Math.round(done / (left.length + done) * 100) : 100;
+  $('#pillRing').style.setProperty('--p', p + '%'); $('#pillN').textContent = left.length;
+  const now = new Date(Date.now() + 9*3600e3).toISOString().slice(11,16);
+  const nx = upcoming(7).filter(e => e.kind !== 'holiday' && !(e.day === t && e.time && e.time < now))[0];
+  $('#pillTxt').innerHTML = nx ? `<em>${dday(nx.day) === '오늘' ? (nx.time || '오늘') : dday(nx.day) === '내일' ? '내일' + (nx.time ? ' ' + nx.time : '') : dLabel(nx.day)}</em> ${esc(nx.title)}` : left.length ? `남은 일 ${left.length}건` : '오늘 할 일 끝';
+  const w = waits().length; $('#pillW').textContent = '답 ' + w; $('#pillW').classList.toggle('hide', !w);
+  $('#peek').innerHTML = `<div class="hd">지금 볼 것<span class="sp"></span><small>누르면 펼쳐져요</small></div><div style="margin-top:6px">${left.sort((a,b) => (LV_ORDER[a.level]??1) - (LV_ORDER[b.level]??1)).slice(0, 4).map(i => itemRow(i)).join('') || '<div class="empty">남은 일이 없어요</div>'}</div>${upcoming(3).length ? `<div class="grp-l">다가오는 일정</div>${upcoming(3).slice(0, 3).map(e => `<div class="it">${avOf(e.coach, 's')}<span class="tt">${esc(e.title)}</span><span class="wh">${dLabel(e.day)} ${esc(e.time||'')}</span></div>`).join('')}` : ''}`;
+}
+function renderDrawer(){
+  if (!S.me) return;
+  const t = kstToday(), td = new Date(t + 'T00:00:00Z');
+  $('#dDate').textContent = `${td.getUTCMonth()+1}월 ${td.getUTCDate()}일 ${WD[td.getUTCDay()]}요일`;
+  const left = openToday();
+  $('#dStat').textContent = `남은 일 ${left.length} · 답 기다림 ${waits().length} · 지켜볼 코치 ${watchCount()}명`;
+  $('#dstrip').innerHTML = `<button class="cc me ${!S.dcoach ? 'sel' : ''}" data-dc="">${av('me')}<span class="nm">전체</span><span class="ln">내 일 + 코치</span></button>` + visCoaches().map(c => { const s = topSig(c); const n = S.open.filter(i => i.coach === c.id).length; return `<button class="cc ${S.dcoach === c.id ? 'sel' : s === 'r' ? 'red' : s === 'y' ? 'watch' : ''}" data-dc="${esc(c.id)}">${av(c)}<span class="nm">${esc(c.name)}</span><span class="ln">${n ? `걸린 일 ${n}` : esc((sigLine(c)?.t || '').slice(0, 10))}</span></button>`; }).join('');
+  $$('#dtabs button').forEach(b => b.classList.toggle('on', b.dataset.t === S.dtab));
+  const fc = x => !S.dcoach || x.coach === S.dcoach;
+  const list = left.filter(fc).sort((a,b) => (LV_ORDER[a.level]??1) - (LV_ORDER[b.level]??1));
+  const evs = upcoming(14).filter(fc);
+  $('#dtN').textContent = list.length; $('#deN').textContent = evs.length;
+  const box = $('#dlist');
+  if (S.dtab === 'todo') { if (!S.dsel || !list.find(i => i.id === S.dsel)) S.dsel = list[0]?.id || null; const g = groupedItems(list); box.innerHTML = list.length ? [['now','지금'],['today','오늘 안에'],['soon','곧']].filter(([k]) => g[k].length).map(([k,l]) => `<div class="grp-l">${l}</div>` + g[k].map(i => itemRow(i, i.id === S.dsel)).join('')).join('') : '<div class="empty">남은 일이 없어요</div>'; const i = list.find(x => x.id === S.dsel); $('#ddetail').innerHTML = i ? itemDetail(i) : '<div class="empty" style="margin:auto">일을 고르면 내용이 떠요</div>'; }
+  else if (S.dtab === 'ev') { box.innerHTML = evs.map(e => `<div class="it" data-ev="${e.id}">${avOf(e.coach, 's')}<span class="tt">${esc(e.title)}</span><span class="wh">${dLabel(e.day)} ${esc(e.time||'')}</span></div>`).join('') || '<div class="empty">2주 안에 일정이 없어요</div>'; $('#ddetail').innerHTML = `<div class="hd">일정 넣기</div><div class="t2 small">아래 한 줄 칸에 "쇼츠타이거 12/23 19시 월미팅"처럼 적으면 일정으로 들어가요.</div><button class="btn" id="dEvAdd">자세히 넣기</button>`; }
+  else if (S.dtab === 'contact') { const cs = S.contacts.filter(fc).slice(0, 14); box.innerHTML = cs.map(x => `<div class="it" data-c="${esc(x.coach)}">${avOf(x.coach, 's')}<span class="tt">${esc(x.summary)}</span><span class="wh">${md(x.day)} ${esc(x.kind)}</span></div>`).join('') || '<div class="empty">기록이 없어요</div>'; $('#ddetail').innerHTML = S.dcoach ? `<div class="hd">${esc(coachName(S.dcoach))} 연락 남기기</div><form id="dcAdd" style="display:flex;flex-direction:column;gap:8px"><select class="inp" name="kind">${KINDS.map(k => `<option>${k}</option>`).join('')}</select><input class="inp" name="summary" placeholder="무슨 이야기를 했는지 한 줄"><button class="btn p">남기기</button></form>` : '<div class="empty" style="margin:auto">위에서 코치를 고르면 연락을 바로 남길 수 있어요</div>'; }
+  else { const fs = S.dcoach ? filesOf(S.dcoach) : S.files.filter(f => !f.hidden); const g = {}; fs.forEach(f => (g[f.kind] ||= []).push(f)); box.innerHTML = Object.keys(g).length ? FKINDS.filter(k => g[k]).map(k => `<div class="grp-l">${FKL[k]} ${g[k].length}</div>` + g[k].slice(0, 6).map(f => `<div class="it"><span class="tt"><a href="${esc(f.url)}" target="_blank" rel="noopener" style="text-decoration:none">${esc(f.name)}</a></span>${S.dcoach ? '' : `<span class="wh">${esc(coachName(f.coach))}</span>`}</div>`).join('')).join('') : '<div class="empty">자료가 없어요</div>'; $('#ddetail').innerHTML = `<div class="drop" id="drop2"><b>파일을 여기에 놓기</b>코치·종류를 찾아 드라이브 폴더를 열어 드려요</div><button class="rowlink" data-go="files">코치 자료함 열기 <span>→</span></button>`; bindDrop($('#drop2')); }
+}
+
+/* 한 줄 넣기 */
+function parseLine(txt){
+  const t = kstToday(); const out = { txt: txt.trim() };
+  const names = visCoaches().map(c => [c, [c.name, c.name.replace(/\s/g,''), c.id]]);
+  for (const [c, ks] of names) if (ks.some(k => k && txt.replace(/\s/g,'').includes(k.replace(/\s/g,'')))) { out.coach = c; break; }
+  let m;
+  if (/오늘/.test(txt)) out.day = t; else if (/모레/.test(txt)) out.day = addDay(t, 2); else if (/내일/.test(txt)) out.day = addDay(t, 1);
+  if ((m = txt.match(/(\d{1,2})\s*[\/월]\s*(\d{1,2})\s*일?/))) { const mo = +m[1], d = +m[2]; let y = +t.slice(0,4); if (mo < +t.slice(5,7) - 6) y++; out.day = `${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`; }
+  if ((m = txt.match(/(\d{1,2}):(\d{2})/))) out.time = `${m[1].padStart(2,'0')}:${m[2]}`;
+  else if ((m = txt.match(/(오후|저녁)?\s*(\d{1,2})\s*시\s*(반|(\d{1,2})\s*분)?/))) { let h = +m[2]; if (m[1] && h < 12) h += 12; out.time = `${String(h).padStart(2,'0')}:${m[3] === '반' ? '30' : String(m[4] || '00').padStart(2,'0')}`; }
+  if (out.coach && /답\s*(받음|옴|왔|받았)/.test(txt)) { out.kind = 'answer'; out.target = S.open.find(i => i.coach === out.coach.id && i.status === 'wait'); return out; }
+  if (out.day && (out.time || /미팅|라이브|대면|특강|OT|촬영|공개|회의/.test(txt))) out.kind = 'event'; else out.kind = 'item';
+  return out;
+}
+function hintOf(p){
+  if (!p.txt) return '';
+  if (p.kind === 'answer') return p.target ? `→ "${p.target.title}" 답 받음으로 끝 처리해요` : `→ ${p.coach.name} 기다리는 답이 없어서 할 일로 넣어요`;
+  if (p.kind === 'event') return `→ 일정 · ${dLabel(p.day)}${p.time ? ' ' + p.time : ''}${p.coach ? ' · ' + p.coach.name : ''}`;
+  return `→ 할 일 · ${p.day ? dLabel(p.day) : '오늘'}${p.time ? ' ' + p.time : ''}${p.coach ? ' · ' + p.coach.name : ''}`;
+}
+async function addLine(txt){
+  const p = parseLine(txt); if (!p.txt) return;
+  if (p.kind === 'answer' && p.target) { await upd(p.target.id, { status: 'done', next_action: (p.target.next_action ? p.target.next_action + ' / ' : '') + '답 받음' }, '답 받음으로 끝냈어요'); return; }
+  if (p.kind === 'event') { const r = await sb.from('cc_events').insert({ day: p.day, time: p.time || null, title: p.txt, coach: p.coach?.id || null, kind: /라이브/.test(p.txt) ? 'live' : /특강|공개/.test(p.txt) ? 'special' : 'meet', source: '직접 넣음' }); if (r.error) return toast('넣기 실패: ' + r.error.message); toast('일정에 넣었어요'); return loadAll(); }
+  const r = await sb.from('cc_items').insert({ day: p.day && p.day > kstToday() ? p.day : kstToday(), title: p.txt, coach: p.coach?.id || null, detail: p.time ? `${p.time}까지` : null, level: 'y', status: 'todo', source: 'manual', owner: myName() });
+  if (r.error) return toast('넣기 실패: ' + r.error.message); toast('할 일에 넣었어요'); loadAll();
+}
+
+/* ---------- 오늘 할 일 ---------- */
+function sortItems(a, b){ const d = (a.status === 'done') - (b.status === 'done'); if (d) return d; const l = (LV_ORDER[a.level] ?? 1) - (LV_ORDER[b.level] ?? 1); if (l) return l; return (a.sort||0) - (b.sort||0) || String(a.created_at).localeCompare(String(b.created_at)); }
+function matches(it, f){ if (f === 'me') return it.owner === myName() && it.status !== 'done'; if (f === 'wait') return it.status === 'wait'; if (f === 'none') return !it.owner && it.status !== 'done'; if (f === 'done') return it.status === 'done'; return true; }
+function renderToday(){
+  $('#dayTitle').textContent = (S.day === kstToday() ? '오늘 · ' : '') + dLabel(S.day);
+  const vis = S.items.filter(i => !i.hidden || S.showHiddenItems); const lv = vis.filter(i => i.status !== 'done' && !i.hidden);
+  const c = { r: 0, y: 0, g: 0 }; lv.forEach(i => c[i.level] = (c[i.level]||0) + 1); const doneN = vis.filter(i => i.status === 'done').length;
+  $('#sum').innerHTML = `<div><i class="dot r"></i><b class="num">${c.r}</b><span class="t2 small">바로</span></div><div><i class="dot y"></i><b class="num">${c.y}</b><span class="t2 small">오늘 안에</span></div><div><i class="dot g"></i><b class="num">${c.g}</b><span class="t2 small">괜찮음</span></div><div><b class="num">${doneN}</b><span class="t2 small">끝</span></div>`;
+  const ai = S.items.filter(i => i.source === 'ai' && i.day === S.day);
+  $('#aiLine').textContent = ai.length ? `AI 아침 정리 ${hm(ai.map(i => i.created_at).sort()[0])} · ${ai.length}건` : (S.day === kstToday() ? '평일 09:30에 AI가 먼저 채워요' : '');
+  const fl = [['all','전체', vis.length],['me','내 것', vis.filter(i => matches(i,'me')).length],['wait','기다림', vis.filter(i => matches(i,'wait')).length],['none','담당 없음', vis.filter(i => matches(i,'none')).length],['done','끝', doneN]];
+  $('#chips').innerHTML = fl.map(([k,n,v]) => `<button class="${S.filter===k?'on':''}" data-f="${k}">${n} <span class="num">${v}</span></button>`).join('') + `<span class="sp"></span><button class="${S.showHiddenItems?'on':''}" id="hidToggle">숨긴 것 보기</button>`;
+  const rows = vis.filter(i => matches(i, S.filter)).sort(sortItems); const me = myName();
+  let html = rows.map(it => {
+    const old = it.day < S.day ? `<span class="tag old">${md(it.day)}부터</span>` : '';
+    const own = it.owner ? `<span class="tag ${it.owner===me?'me':''}">${esc(it.owner)}</span>` : `<span class="tag no">담당 없음</span>`;
+    const co = it.coach ? `<span class="tag">${esc(coachName(it.coach))}</span>` : '';
+    const parts = [`<b>${STS[it.status]||it.status}</b>`]; if (it.status === 'wait' && (it.wait_who || it.wait_until)) parts.push(`${esc(it.wait_who||'')}${it.wait_until ? ' · ' + dLabel(it.wait_until) + '까지' : ''}`); if (it.detail) parts.push(esc(it.detail));
+    const stu = (it.students||[]).length ? `<div class="stu">${it.students.map(s => `<a target="_blank" rel="noopener" href="${s.member_id ? 'https://admin.muaclass.co.kr/members/' + encodeURIComponent(s.member_id) : 'https://admin.muaclass.co.kr/members?q=' + encodeURIComponent(s.name||'')}">${esc(s.name||s.member_id)} 연락 →</a>`).join('')}</div>` : '';
+    const acts = [];
+    if (it.hidden) acts.push(`<button class="btn sm" data-a="unhide" data-id="${it.id}">다시 보이기</button>`);
+    else { if (!it.owner && it.status !== 'done') acts.push(`<button class="btn sm p" data-a="mine" data-id="${it.id}">내가 할게</button>`); if (it.status === 'todo') acts.push(`<button class="btn sm" data-a="doing" data-id="${it.id}">시작</button>`); if (it.status !== 'done') acts.push(`<button class="btn sm ${it.owner===me?'p':''}" data-a="done" data-id="${it.id}">끝</button>`); else acts.push(`<button class="btn sm" data-a="todo" data-id="${it.id}">되돌리기</button>`); acts.push(`<button class="btn sm" data-a="edit" data-id="${it.id}">고치기</button>`); }
+    return `<div class="row ${it.status==='done'?'done':''}" ${it.hidden?'style="opacity:.5"':''}><button class="dot ${it.level}" data-a="lv" data-id="${it.id}" title="급한 정도 바꾸기" aria-label="급한 정도 바꾸기"></button><div class="grow"><span class="ttl">${esc(it.title)}</span> ${co} ${own} ${old}<div class="st">${parts.join(' · ')}</div>${it.next_action ? `<div class="st">다음: ${esc(it.next_action)}</div>` : ''}${stu}<div class="st t3">${it.updated_by ? esc(it.updated_by) + ' · ' + mdhm(it.updated_at) : ''}</div></div><div class="acts">${acts.join('')}</div></div>`;
+  }).join('');
+  if (!rows.length) html = `<div class="empty">${S.items.length ? '이 조건에 맞는 일이 없어요' : '아직 할 일이 없어요. 평일 09:30에 AI가 먼저 채워요.'}</div>`;
+  html += `<form class="addline" id="quickAdd"><input class="inp" name="t" placeholder="할 일 바로 넣기" maxlength="200"><button class="btn p">넣기</button><button class="btn" type="button" id="addFull">자세히</button></form>`;
+  $('#list').innerHTML = html; renderHand(); $('#logBox').innerHTML = histLines().join('<br>') || '<span class="t3">아직 기록이 없어요</span>';
+}
+function renderHand(){
+  const me = myName(); const mine = S.items.filter(i => i.owner === me && i.status !== 'done' && !i.hidden); const others = team().filter(n => n !== me);
+  $('#handHint').textContent = mine.length ? `${me}님 담당 ${mine.length}건 · 받을 사람을 고르면 담당이 바뀌어요` : `${me}님 담당으로 남은 일이 없어요`;
+  $('#handOpen').classList.toggle('hide', !mine.length);
+  $('#handList').innerHTML = mine.map(i => `<div class="hr"><div style="flex:1">${esc(i.title)}</div><select data-id="${i.id}"><option value="">그대로</option>${others.map(n => `<option>${esc(n)}</option>`).join('')}</select></div>`).join('');
+}
+
+/* ---------- CRM 한 주판 ---------- */
+function curCrmWeek(){ let ws = weekStart(kstToday()); for (let i = 0; i < 3; i++) { const w = S.weeks.find(x => x.week_start === ws); const dd = w?.deliver_day || deliverDayOf(ws); if (dd >= kstToday() && !w?.delivered_at) return ws; if (dd >= kstToday()) return ws; ws = addDay(ws, 7); } return ws; }
+function slotsOf(ws){ return S.slots.filter(s => s.week_start === ws && !s.hidden).sort((a,b) => a.day.localeCompare(b.day) || (a.sort||0) - (b.sort||0)); }
+function wkState(ws){
+  const w = S.weeks.find(x => x.week_start === ws); const dd = w?.deliver_day || deliverDayOf(ws); const sl = slotsOf(ws).filter(s => s.kind !== 'rest');
+  if (w?.delivered_at) return { cls: 'ok', txt: `전달 완료 · ${mdhm(w.delivered_at)} ${esc(w.delivered_by||'')}`, dd };
+  if (!sl.length) return { cls: '', txt: `편성 전 · 전달 ${dLabel(dd)}`, dd };
+  const fin = sl.filter(s => s.status === 'final').length;
+  if (fin === sl.length) return { cls: 'blue', txt: `모두 최종 완성 · 전달 ${dLabel(dd)}`, dd };
+  return { cls: '', txt: `${w?.status === 'make' ? '제작 중' : '편성 중'} ${fin}/${sl.length} · 전달 ${dLabel(dd)}`, dd };
+}
+function renderCRM(){
+  if (!S.week) S.week = curCrmWeek();
+  const ws = S.week, w = S.weeks.find(x => x.week_start === ws), st = wkState(ws), t = kstToday();
+  $('#wLabel').textContent = `${md(ws)} – ${md(addDay(ws, 6))}`;
+  const ws2 = $('#wState'); ws2.className = 'stpill ' + st.cls; ws2.innerHTML = st.txt;
+  $('#wSales').innerHTML = `<option value="">고르기 ▾</option>` + visCoaches().map(c => `<option value="${esc(c.id)}" ${w?.sales_coach === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+  const sl = slotsOf(ws);
+  $('#wConfirm').classList.toggle('hide', !!w?.delivered_at || w?.status === 'make');
+  $('#wHint').textContent = w?.note || (sl.length ? '칸을 누르면 문구·코치·담당·점검을 고쳐요' : '"지난주 복사"로 칸 구성을 가져오거나 날짜 칸의 + 로 넣어요');
+  const hol = holidays(); const me = myName();
+  $('#cols').innerHTML = [...Array(7)].map((_, i) => { const d = addDay(ws, i); const ss = sl.filter(s => s.day === d); const hev = S.events.find(e => e.day === d && e.kind === 'holiday');
+    return `<div class="col ${d === t ? 'today' : ''}"><div class="dh"><b>${+d.slice(8)}</b>${WD[wdOf(d)]}${hev ? ` · <span class="hol">${esc(hev.title.replace(/\(.*\)/,'').trim())}</span>` : ''}</div>${ss.map(s => slotCard(s, me)).join('')}${!ss.length && hev ? `<div class="slot special" style="cursor:default"><span class="k">${esc(hev.title.replace(/\(.*\)/,'').trim())} · 특별편?</span><div class="ft"><button type="button" class="btn sm" data-addslot="${d}" data-k="special">✨ 특별편 넣기</button><button type="button" class="btn sm ghost" data-addslot="${d}" data-k="coachnote">보통 칸</button><button type="button" class="btn sm ghost" data-addslot="${d}" data-k="rest">쉬기</button></div></div>` : ''}<button class="addslot" data-addslot="${d}">+ 넣기</button></div>`; }).join('');
+  /* 오른쪽 */
+  const evs = upcoming(28).filter(e => e.coach || e.kind === 'holiday' || e.kind === 'special' || e.kind === 'etc');
+  $('#upEv').innerHTML = evs.slice(0, 7).map(e => { const has = S.slots.some(s => !s.hidden && s.day === e.day && s.kind !== 'rest'); const btn = e.kind === 'holiday' ? (has ? '<span class="chip green">넣음 ✓</span>' : `<button class="btn sm p" data-evcrm="${e.id}" data-k="special">특별편 넣기</button>`) : /미정|논의/.test(e.title) ? '<span class="chip">미정</span>' : ((e.coach ? S.slots.some(s => !s.hidden && s.day === e.day && (s.coaches||[]).includes(e.coach)) : has) ? '<span class="chip green">넣음 ✓</span>' : `<button class="btn sm p" data-evcrm="${e.id}">CRM 넣기</button>`); return `<div class="srow"><span class="dd">${md(e.day)}</span><span class="g">${esc(e.title)}<small>${e.time ? esc(e.time) + ' · ' : ''}${esc(e.source || '')}</small></span>${btn}</div>`; }).join('') || '<div class="t3 small">4주 안 일정이 없어요</div>';
+  const ln = visCoaches().map(c => ({ c, ...lastNote(c) })).sort((a,b) => String(a.last||'0').localeCompare(String(b.last||'0')));
+  $('#oldNote').innerHTML = ln.map(x => `<div class="srow" style="cursor:pointer" data-c="${esc(x.c.id)}" data-ct="crm">${av(x.c, 's')}<span class="g">${esc(x.c.name)}${x.plan ? `<small>${md(x.plan)} 예정</small>` : ''}</span><span class="t2 small">${x.last ? md(x.last) : '기록 없음'}</span></div>`).join('');
+  const bad = S.links.filter(l => ['bad','warn','missing'].includes(l.state));
+  $('#linkState').innerHTML = (bad.length ? bad.slice(0, 6).map(l => `<div class="srow"><span class="sdot ${l.state}"></span><span class="g">${esc(l.label)}<small>${esc(l.state_note || '')}</small></span></div>`).join('') : '<div class="t2 small">문제 있는 링크가 없어요</div>') + `<div class="t3 cap" style="margin-top:6px">정상 ${S.links.filter(l => l.state === 'ok').length}개 · 마지막 확인 ${S.links.map(l => l.checked_at).filter(Boolean).sort().pop() ? md(S.links.map(l => l.checked_at).filter(Boolean).sort().pop()) : '-'}</div>`;
+  /* 아래 흐름 */
+  const dd = st.dd; const planD = addDay(ws, -7), makeD = addDay(ws, -6), revD = addDay(ws, -5);
+  const fl = [[planD, '편성', '앱 알림: "다음 주 편성해 주세요" → 팀 모두'], [makeD, '제작', '앱 알림: 칸 담당에게 "맡으셨어요"'], [revD, '점검', '앱 알림: 담당 뺀 팀원에게 점검 요청'], [dd, '전달', `앱 알림: "오늘 전달, N칸 남음"${dd !== addDay(ws, -3) ? ' · 휴일이라 하루 당김' : ''}`], [addDay(dd, 1), dd !== addDay(ws, -3) ? '휴일' : '여유', '수강생 CRM은 편성대로 나가요']];
+  $('#flow').innerHTML = fl.map(([d, l, x]) => `<div class="${d === t ? 'now' : ''} ${l === '전달' && dd !== addDay(ws, -3) ? 'hot' : ''}"><b>${WD[wdOf(d)]} ${md(d)} · ${l}</b>${esc(x)}</div>`).join('');
+  const nb = S.slots.filter(s => !s.hidden && s.status !== 'final' && s.kind !== 'rest' && s.day >= t && (s.owner === me || needsMyReview(s))).length;
+  $('#crmBadge').textContent = nb; $('#crmBadge').classList.toggle('hide', !nb);
+}
+function needsMyReview(s){ const me = myName(); return !!s.owner && s.owner !== me && (s.body || '').trim() && s.status !== 'final' && !(s.reviews||{})[me]; }
+function slotCard(s, me){
+  const cs = (s.coaches||[]).map(id => `<span>${avOf(id, 's')}${esc(coachName(id))}</span>`).join('');
+  const issues = (s.kind === 'coachnote' || s.kind === 'whosnext') ? (s.coaches||[]).flatMap(id => readyIssues(id).map(x => `${coachName(id)} ${x}`)) : [];
+  const linkMiss = s.kind === 'coachnote' && (s.coaches||[]).length && !s.link && !/https?:\/\//.test(s.body || '');
+  const st = SST[s.status]; const rv = Object.entries(s.reviews||{});
+  return `<button class="slot ${s.kind} ${s.owner === me && s.status !== 'final' ? 'mine' : ''}" data-slot="${s.id}"><span class="k">${esc(SK[s.kind] || s.kind)}</span>${s.title && s.title !== SK[s.kind] ? `<span class="tl">${esc(s.title.replace(/^코치 노트 - /,''))}</span>` : ''}${cs ? `<span class="cs">${cs}</span>` : (s.kind === 'coachnote' ? '<span class="t2">코치 고르기</span>' : '')}${issues.length ? `<span class="warn">⚠ 준비 안 됨: ${esc(issues.join(' · '))}<br>→ 새 코치 세팅 열기</span>` : ''}${linkMiss ? '<span class="warn">FAQ 링크 비어 있음</span>' : ''}${s.kind === 'rest' ? '' : `<span class="ft">${st ? `<span class="chip ${st[1]}">${st[0]}</span>` : '<span class="chip">상태 고르기</span>'}<span class="chip">${s.owner ? esc(s.owner) : '담당 없음'}</span>${s.photos ? `<span class="chip">사진 ${s.photos}</span>` : ''}${rv.length ? `<span class="chip">점검 ${rv.filter(([,v]) => v.v === 'ok').length}/${team().filter(n => n !== s.owner).length}</span>` : ''}</span>`}${s.origin ? `<span class="origin">${esc(s.origin)}</span>` : ''}</button>`;
+}
+async function ensureWeek(ws){ if (S.weeks.find(x => x.week_start === ws)) return; const r = await sb.from('cc_crm_weeks').insert({ id: ws, week_start: ws, deliver_day: deliverDayOf(ws), status: 'plan' }); if (r.error && !/duplicate/.test(r.error.message)) toast('주 만들기 실패: ' + r.error.message); }
+async function copyLastWeek(){
+  const ws = S.week, prev = addDay(ws, -7); const src = slotsOf(prev);
+  if (!src.length) return toast('지난주 칸이 없어요');
+  if (slotsOf(ws).length && !confirm('이번 주에 이미 칸이 있어요. 지난주 칸을 더 넣을까요?')) return;
+  await ensureWeek(ws);
+  const rows = src.map((s, i) => ({ week_start: ws, day: addDay(s.day, 7), kind: s.kind === 'special' || s.kind === 'whosnext' ? 'coachnote' : s.kind, title: s.kind === 'special' || s.kind === 'whosnext' ? '코치 노트' : (SK[s.kind] || s.title), coaches: [], owner: s.owner, status: s.kind === 'rest' ? null : 'todo', origin: '지난주에서 복사 · 코치는 새로 골라요', sort: i }));
+  const r = await sb.from('cc_crm_slots').insert(rows); if (r.error) return toast('복사 실패: ' + r.error.message);
+  toast(`${rows.length}칸을 가져왔어요. 코치를 골라 주세요`); loadAll();
+}
+function openSlot(s, preset){
+  const d = s ? JSON.parse(JSON.stringify(s)) : { week_start: S.week, day: preset?.day || S.week, kind: preset?.kind || 'coachnote', coaches: preset?.coaches || [], status: 'todo', reviews: {}, photos: 0, title: preset?.title || '' };
+  S.editSlot = d; const f = $('#fSlot');
+  $('#dSlotTitle').textContent = s ? `${dLabel(d.day)} CRM 칸` : 'CRM 칸 넣기';
+  f.day.value = d.day; f.title.value = d.title || ''; f.owner.value = d.owner || ''; f.body.value = d.body || ''; f.link.value = d.link || ''; f.photos.value = d.photos || 0; $('#slotFix').value = '';
+  segs($('#segKind'), Object.entries(SK), d.kind, k => { S.editSlot.kind = k; if (!f.title.value || Object.values(SK).includes(f.title.value)) f.title.value = SK[k]; drawSlotCoaches(); });
+  segs($('#segSlotSt'), Object.entries(SST).map(([k,v]) => [k, v[0]]), d.status, k => S.editSlot.status = k);
+  drawSlotCoaches(); drawReview();
+  $('#slotMeta').textContent = s ? `${s.created_by ? '넣은 사람 ' + s.created_by : ''}${s.updated_by ? ' · 마지막 고친 사람 ' + s.updated_by + ' ' + mdhm(s.updated_at) : ''}` : '';
+  $('#slotHide').classList.toggle('hide', !s);
+  $('#dSlot').showModal();
+}
+function drawSlotCoaches(){
+  const d = S.editSlot; const list = visCoaches().map(c => ({ c, ...lastNote(c) })).sort((a,b) => String(a.last||'0').localeCompare(String(b.last||'0')));
+  $('#slotCoaches').innerHTML = list.map(x => `<button type="button" class="${(d.coaches||[]).includes(x.c.id) ? 'on' : ''}" data-sc="${esc(x.c.id)}">${av(x.c, 's')}${esc(x.c.name)} <small>${x.last ? md(x.last) : '-'}</small></button>`).join('') + ((d.coaches||[]).filter(id => !coachOf(id)).map(id => `<button type="button" class="on" data-sc="${esc(id)}">${esc(id)}</button>`).join(''));
+  const iss = (d.kind === 'coachnote' || d.kind === 'whosnext') ? (d.coaches||[]).flatMap(id => readyIssues(id).map(x => ({ id, x }))) : [];
+  $('#slotWarn').innerHTML = iss.length ? `<div class="mini" style="background:var(--red-soft);color:#991b1b">⚠ 준비 안 됨: ${iss.map(o => esc(coachName(o.id) + ' ' + o.x)).join(' · ')} <button type="button" class="btn sm" data-setup="${esc(iss[0].id)}">새 코치 세팅 열기</button></div>` : '';
+  const lk = S.links.filter(l => !l.hidden && l.url && (!l.coach || (d.coaches||[]).includes(l.coach)));
+  $('#slotLinkPick').innerHTML = `<option value="">-</option>` + lk.map(l => `<option value="${esc(l.url)}">${esc(l.label)}${l.state !== 'ok' ? ' (' + LST[l.state] + ')' : ''}</option>`).join('');
+}
+function drawReview(){
+  const d = S.editSlot; const rv = d.reviews || {}; const me = myName();
+  $('#slotReview').innerHTML = team().filter(n => n !== d.owner).map(n => { const r = rv[n]; return `<span class="chip ${r?.v === 'ok' ? 'green' : r?.v === 'fix' ? 'red' : ''}" title="${esc(r?.t || '')}">${esc(n)} ${r?.v === 'ok' ? '수정 없음' : r?.v === 'fix' ? '수정 필요' + (r.t ? ': ' + esc(r.t).slice(0, 30) : '') : '점검 전'}</span>`; }).join('') + (d.owner !== me ? ` <button type="button" class="btn sm" data-rv="ok">내 점검: 수정 없음</button><button type="button" class="btn sm" data-rv="fix">수정 필요</button>` : ' <span class="t3 cap">내가 만든 칸이라 점검은 다른 팀원이 해요</span>');
+}
+$('#slotCoaches').addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (!b) return; const d = S.editSlot; const id = b.dataset.sc; d.coaches = (d.coaches||[]).includes(id) ? d.coaches.filter(x => x !== id) : [...(d.coaches||[]), id]; const f = $('#fSlot'); if (d.kind === 'coachnote' && !f.link.value && d.coaches.length === 1) { const l = faqOf(d.coaches[0]); if (l?.url) f.link.value = l.url; } if (d.kind === 'coachnote' && d.coaches.length === 1 && (!f.title.value || f.title.value === '코치 노트')) f.title.value = '코치 노트 - ' + coachName(d.coaches[0]); drawSlotCoaches(); });
+$('#slotWarn').addEventListener('click', e => { const b = e.target.closest('[data-setup]'); if (b) { $('#dSlot').close(); openCoachPage(b.dataset.setup, 'info'); } });
+$('#slotLinkPick').onchange = e => { if (e.target.value) $('#fSlot').link.value = e.target.value; };
+$('#slotReview').addEventListener('click', e => { const b = e.target.closest('[data-rv]'); if (!b) return; const d = S.editSlot; const me = myName(); d.reviews = { ...(d.reviews||{}) }; const t = $('#slotFix').value.trim(); if (b.dataset.rv === 'fix' && !t) return toast('수정할 곳을 한 줄 적어 주세요'); d.reviews[me] = { v: b.dataset.rv, t, at: kstToday() }; if (b.dataset.rv === 'fix') { d.status = 'fix'; } else { const others = team().filter(n => n !== d.owner); if (others.every(n => d.reviews[n]?.v === 'ok')) d.status = 'final'; } segs($('#segSlotSt'), Object.entries(SST).map(([k,v]) => [k, v[0]]), d.status, k => S.editSlot.status = k); drawReview(); toast('저장을 누르면 점검이 남아요'); });
+$('#fSlot').addEventListener('submit', async e => {
+  if (e.submitter?.value !== 'save') return; e.preventDefault();
+  const f = e.target, d = S.editSlot; const ws = weekStart(f.day.value);
+  const row = { week_start: ws, day: f.day.value, kind: d.kind, title: f.title.value.trim() || SK[d.kind], coaches: d.coaches || [], owner: f.owner.value.trim() || null, status: d.kind === 'rest' ? null : (d.status || 'todo'), body: f.body.value, link: f.link.value.trim() || null, photos: +f.photos.value || 0, reviews: d.reviews || {} };
+  await ensureWeek(ws);
+  const r = d.id ? await sb.from('cc_crm_slots').update(row).eq('id', d.id) : await sb.from('cc_crm_slots').insert({ ...row, sort: slotsOf(ws).length });
+  if (r.error) return toast('저장 실패: ' + r.error.message);
+  if (row.kind === 'coachnote' && row.status === 'final') for (const id of row.coaches) { const c = coachOf(id); if (c && (!c.profile?.last_note || c.profile.last_note < row.day) && row.day <= kstToday()) await sb.from('cc_coaches').update({ profile: { ...(c.profile||{}), last_note: row.day } }).eq('id', id); }
+  $('#dSlot').close(); toast('저장했어요'); loadAll();
+});
+$('#slotHide').onclick = async () => { const d = S.editSlot; if (!d?.id || !confirm('이 칸을 뺄까요? 지워지지 않고 기록에 남아요.')) return; const r = await sb.from('cc_crm_slots').update({ hidden: true }).eq('id', d.id); if (r.error) return toast('실패: ' + r.error.message); $('#dSlot').close(); toast('뺐어요'); loadAll(); };
+$('#slotCopy').onclick = async () => { const f = $('#fSlot'); const txt = f.body.value + (f.link.value && !f.body.value.includes(f.link.value) ? '\n' + f.link.value : ''); try { await navigator.clipboard.writeText(txt); toast('복사했어요'); } catch (_) { toast('복사가 막혔어요'); } };
+function deliverText(ws){
+  const sl = slotsOf(ws).filter(s => s.kind !== 'rest');
+  const cards = sl.filter(s => s.photos > 0), texts = sl.filter(s => !s.photos && (s.body||'').trim());
+  let t = `채령님, 다음 주(${md(ws)}~${md(addDay(ws, 6))}) 리즈 코치 노트 카드뉴스 파일 전달드립니다!\n\n`;
+  t += cards.map(s => `- ${dLabel(s.day)} ${s.title || SK[s.kind]} · ${s.photos}장`).join('\n');
+  if (texts.length) t += `\n\n문구만 있는 날\n` + texts.map(s => `- ${dLabel(s.day)} ${s.title || SK[s.kind]}`).join('\n');
+  t += `\n\n확인 부탁드려요!`;
+  return { t, cards, texts, sl };
+}
+$('#wDeliver').onclick = () => {
+  const ws = S.week; const { t, cards, texts, sl } = deliverText(ws); const notFin = sl.filter(s => s.status !== 'final');
+  $('#delHint').innerHTML = notFin.length ? `<span style="color:#b91c1c">아직 최종 완성이 아닌 칸이 ${notFin.length}개 있어요: ${notFin.map(s => dLabel(s.day)).join(', ')}</span>` : '모든 칸이 최종 완성이에요.';
+  $('#delTxt').value = t;
+  $('#delZip').innerHTML = `<b>파일 묶음 이름</b><br>${cards.map(s => `${md(s.day).replace('/', '')}(${WD[wdOf(s.day)]})_${esc((s.coaches||[]).map(coachName).join('·') || s.title || '')}_리즈코치노트.zip`).join('<br>') || '사진 있는 칸이 없어요'}${texts.length ? `<br><br><b>문구만 있는 날</b>은 슬랙 글 아래 댓글로 하나씩 붙여 주세요. 칸을 열고 "문구 복사"를 누르면 돼요.` : ''}<br><span class="t3 cap">카드 사진은 슬랙 캔버스에 있어요. 앱에는 장수만 적혀 있어요.</span>`;
+  $('#dDeliver').showModal();
+};
+$('#delClose').onclick = () => $('#dDeliver').close();
+$('#delCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#delTxt').value); toast('복사했어요. 채령님 DM에 붙여 넣으세요'); } catch (_) { $('#delTxt').select(); toast('복사가 막혔어요'); } };
+$('#delDone').onclick = async () => { const ws = S.week; await ensureWeek(ws); const r = await sb.from('cc_crm_weeks').update({ delivered_at: new Date().toISOString(), delivered_by: myName(), status: 'done' }).eq('week_start', ws); if (r.error) return toast('실패: ' + r.error.message); $('#dDeliver').close(); toast('전달 완료로 남겼어요'); loadAll(); };
+$('#wPrev').onclick = () => { S.week = addDay(S.week, -7); renderCRM(); };
+$('#wNext').onclick = () => { S.week = addDay(S.week, 7); renderCRM(); };
+$('#wCopy').onclick = copyLastWeek;
+$('#wConfirm').onclick = async () => { await ensureWeek(S.week); const r = await sb.from('cc_crm_weeks').update({ status: 'make' }).eq('week_start', S.week); if (r.error) return toast('실패: ' + r.error.message); toast('편성을 확정했어요. 칸 담당에게 앱 알림이 떠요'); loadAll(); };
+$('#wSales').onchange = async e => { await ensureWeek(S.week); const r = await sb.from('cc_crm_weeks').update({ sales_coach: e.target.value || null }).eq('week_start', S.week); if (r.error) return toast('실패: ' + r.error.message); toast('세일즈 코치를 정했어요'); loadAll(); };
+$('#p-crm').addEventListener('click', e => {
+  const s = e.target.closest('[data-slot]'); if (s) { const x = S.slots.find(v => v.id === s.dataset.slot); if (x) openSlot(x); return; }
+  const a = e.target.closest('[data-addslot]'); if (a) { const k = a.dataset.k; if (k === 'rest') { ensureWeek(weekStart(a.dataset.addslot)).then(() => sb.from('cc_crm_slots').insert({ week_start: weekStart(a.dataset.addslot), day: a.dataset.addslot, kind: 'rest', title: '쉬기', coaches: [] })).then(() => loadAll()); return; } openSlot(null, { day: a.dataset.addslot, kind: k || 'coachnote', title: k === 'special' ? '특별편' : '' }); return; }
+  const ec = e.target.closest('[data-evcrm]'); if (ec) { const ev = S.events.find(x => x.id === ec.dataset.evcrm); if (ev) { S.week = weekStart(ev.day); openSlot(null, { day: ev.day, kind: ec.dataset.k || (ev.kind === 'special' ? 'whosnext' : 'coachnote'), coaches: ev.coach ? [ev.coach] : [], title: ev.kind === 'holiday' ? ev.title.replace(/\(.*\)/,'').trim() + ' 특별편' : '' }); } return; }
+});
+$('#addEv').onclick = () => openEv(null);
+
+/* ---------- 성과 ---------- */
+function perfRows(list, withCoach){
+  if (!list.length) return '<div class="empty">조건에 맞는 성과가 없어요</div>';
+  return `<table class="ptable"><thead><tr>${withCoach ? '<th>코치</th>' : ''}<th>언제</th><th>누구</th><th>무엇</th><th>숫자 종류</th><th>공개 조건</th><th>확인 단계</th><th>사용한 곳</th></tr></thead><tbody>${list.map(p => { const pub = PUB[p.publish] || PUB.unknown; const stg = STAGE[p.stage]; const used = (p.used||[]); return `<tr class="click" data-perf="${p.id}">${withCoach ? `<td>${avOf(p.coach, 's')} ${esc(coachName(p.coach))}</td>` : ''}<td>${esc(p.when_txt || md(p.day))}</td><td>${p.who === 'student' ? `<span class="chip violet">수강생</span> ${esc(p.student || '')}` : '<span class="chip blue">코치 본인</span>'}</td><td>${esc(p.what)}${p.file_url ? ` <a href="${esc(p.file_url)}" target="_blank" rel="noopener" class="t3" onclick="event.stopPropagation()">캡처 ↗</a>` : ''}</td><td>${p.amount ? `<b>${esc(p.num_kind || '')}</b> ${esc(p.amount)}` : esc(p.num_kind || '—')}</td><td><span class="chip ${pub[1]}">${pub[0]}${p.publish === 'cond' && p.publish_cond ? ' · ' + esc(p.publish_cond).slice(0, 14) : ''}</span></td><td>${stg ? `<span class="chip ${stg[1]}">${stg[0]}</span>` : '<span class="chip">확인 필요</span>'}</td><td class="t2 small">${used.length ? used.map(u => esc(u)).join('<br>') : '아직 없음'}</td></tr>`; }).join('')}</tbody></table>`;
+}
+function perfFilter(list, f){ if (f === 'coach') return list.filter(p => p.who !== 'student'); if (f === 'student') return list.filter(p => p.who === 'student'); if (f === 'ok') return list.filter(p => p.publish === 'ok' && p.stage !== 'applied'); if (f === 'check') return list.filter(p => !p.stage || p.stage === 'applied' || p.stage === 'proof_wait' || p.publish === 'unknown'); if (f === 'unused') return list.filter(p => !(p.used||[]).length); return list; }
+const PF = [['all','전체'],['coach','코치 본인'],['student','수강생'],['ok','공개 가능만'],['check','확인 필요'],['unused','아직 안 쓴 것']];
+function perfHead(cid){
+  const fd = cid ? coachOf(cid)?.profile?.drive : null;
+  return `<div class="legend" style="margin:0 0 10px"><span style="background:var(--blue-soft);color:#1d4ed8">들어오는 길: 구글폼 · 슬랙 「코치 수익 캡처 올리기」 → 성과 칸 (수강생 성과·공개 동의 포함, AI 정리 때 옮겨요)</span>${fd?.subs ? `<span><a href="https://drive.google.com/drive/u/1/folders/${esc(fd.subs['1_수익'] || fd.root)}" target="_blank" rel="noopener">드라이브 1_수익 ↗</a> · <a href="https://drive.google.com/drive/u/1/folders/${esc(fd.subs['6_수강생 성과'] || fd.root)}" target="_blank" rel="noopener">6_수강생 성과 ↗</a></span>` : ''}<span style="background:var(--acc-soft);color:#92400e">팀이 직접: 단톡방 캡처는 "+ 성과 넣기"</span></div>`;
+}
+function perfLegend(){ return `<div class="legend"><span>공개 조건: 공개 가능 / 조건부 / 내부만 / 미확인</span><span>확인 단계: 신청 단계 / 달성 확인 / 증빙 확인</span><span>숫자 종류: 매출 / 순수익 / 예상 / 조회수 / 협찬</span><span>→ CRM 코치 노트 소재 · 상세페이지 증빙 · 채널톡 상담 사례</span><span style="background:var(--blue-soft);color:#1d4ed8">쓰면 "사용한 곳"에 날짜와 함께 적어요</span></div><div class="t3 cap" style="margin-top:8px">새 제출은 앱 안 알림으로만 알려 드려요(슬랙으로 따로 안 보냄). 신청 단계·공개 미확인 성과는 바깥 글에 쓰지 않아요.</div>`; }
+function renderPerfAll(){
+  const list = perfFilter(S.perf.filter(p => !S.pcoach || p.coach === S.pcoach), S.pfil);
+  $('#perfAll').innerHTML = perfHead() + `<div class="pills"><select class="inp" id="pcoachSel" style="width:auto;min-height:32px;padding:4px 10px"><option value="">코치 전체</option>${visCoaches().map(c => `<option value="${esc(c.id)}" ${S.pcoach === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>${PF.map(([k,l]) => `<button data-pf="${k}" class="${S.pfil === k ? 'on' : ''}">${l} <span class="num">${perfFilter(S.perf.filter(p => !S.pcoach || p.coach === S.pcoach), k).length}</span></button>`).join('')}</div>` + perfRows(list, true) + perfLegend();
+}
+function openPerf(p, presetCoach){
+  const d = p ? JSON.parse(JSON.stringify(p)) : { coach: presetCoach || S.pcoach || '', who: 'coach', publish: 'unknown', stage: null, used: [] };
+  S.editPerf = d; const f = $('#fPerf');
+  $('#dPerfTitle').textContent = p ? '성과 고치기' : '성과 넣기';
+  f.coach.innerHTML = `<option value="">코치 고르기</option>` + visCoaches().map(c => `<option value="${esc(c.id)}" ${c.id === d.coach ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+  ['student','what','when_txt','day','num_kind','amount','publish_cond','file_url','note'].forEach(k => f[k].value = d[k] || '');
+  f.used.value = (d.used||[]).join('\n');
+  segs($('#segWho'), [['coach','코치 본인'],['student','수강생']], d.who, k => { S.editPerf.who = k; $('#stuF').classList.toggle('hide', k !== 'student'); });
+  $('#stuF').classList.toggle('hide', d.who !== 'student');
+  segs($('#segPub'), Object.entries(PUB).map(([k,v]) => [k, v[0]]), d.publish, k => S.editPerf.publish = k);
+  segs($('#segStage'), Object.entries(STAGE).map(([k,v]) => [k, v[0]]), d.stage, k => S.editPerf.stage = k);
+  $('#perfMeta').textContent = p ? `${p.source === 'form' ? '구글폼' : p.source === 'slack' ? '슬랙' : p.source === 'ai' ? 'AI 정리' : '직접 넣음'} · ${p.updated_by ? '마지막 고친 사람 ' + p.updated_by + ' ' + mdhm(p.updated_at) : ''}` : '';
+  $('#perfHide').classList.toggle('hide', !p);
+  $('#dPerf').showModal();
+}
+$('#fPerf').addEventListener('submit', async e => {
+  if (e.submitter?.value !== 'save') return; e.preventDefault();
+  const f = e.target, d = S.editPerf; if (!f.coach.value) return toast('코치를 골라 주세요');
+  const row = { coach: f.coach.value, who: d.who, student: d.who === 'student' ? (f.student.value.trim() || null) : null, what: f.what.value.trim(), when_txt: f.when_txt.value.trim() || null, day: f.day.value || null, num_kind: f.num_kind.value || null, amount: f.amount.value.trim() || null, publish: d.publish || 'unknown', publish_cond: f.publish_cond.value.trim() || null, stage: d.stage || null, file_url: f.file_url.value.trim() || null, used: f.used.value.split('\n').map(x => x.trim()).filter(Boolean), note: f.note.value.trim() || null };
+  const r = d.id ? await sb.from('cc_perf').update(row).eq('id', d.id) : await sb.from('cc_perf').insert({ ...row, source: 'manual' });
+  if (r.error) return toast('저장 실패: ' + r.error.message);
+  $('#dPerf').close(); toast('저장했어요'); loadAll();
+});
+$('#perfHide').onclick = async () => { const d = S.editPerf; if (!d?.id || !confirm('이 성과를 숨길까요?')) return; const r = await sb.from('cc_perf').update({ hidden: true }).eq('id', d.id); if (r.error) return toast('실패: ' + r.error.message); $('#dPerf').close(); loadAll(); };
+$('#perfAdd').onclick = () => openPerf(null);
+$('#p-perf').addEventListener('click', e => { const b = e.target.closest('[data-pf]'); if (b) { S.pfil = b.dataset.pf; return renderPerfAll(); } const r = e.target.closest('[data-perf]'); if (r) { const p = S.perf.find(x => x.id === r.dataset.perf); if (p) openPerf(p); } });
+$('#p-perf').addEventListener('change', e => { if (e.target.id === 'pcoachSel') { S.pcoach = e.target.value; renderPerfAll(); } });
+
+/* ---------- 자료함 ---------- */
+function renderFiles(){
+  const cs = visCoaches();
+  $('#fgrid').innerHTML = `<div class="h">코치</div>${FKINDS.map(k => `<div class="h">${FKL[k]}</div>`).join('')}` + cs.map(c => `<button class="c" data-c="${esc(c.id)}" data-ct="files">${av(c, 's')}${esc(c.name)}</button>${FKINDS.map(k => { const n = filesOf(c.id, k).length; return `<button class="fcell ${n === 0 ? 'zero' : n >= 5 ? 'lot' : ''} ${S.fsel?.c === c.id && S.fsel?.k === k ? 'on' : ''}" data-fc="${esc(c.id)}" data-fk="${esc(k)}">${n}<small>${n ? '파일' : c.profile?.drive?.subs?.[k] ? '비어 있음' : '폴더 없음'}</small></button>`; }).join('')}`).join('');
+  const s = S.fsel;
+  if (!s) { $('#flist').innerHTML = `<div class="ph"><h3>칸을 누르면 파일 목록이 떠요</h3></div><div class="t3 small" style="padding:0 18px 14px">파일 수는 드라이브를 12/18에 읽은 기준이에요. 구글폼으로 들어온 캡처는 자동 정리 스크립트가 코치 폴더로 옮겨요.</div>`; return; }
+  const c = coachOf(s.c); const fs = filesOf(s.c, s.k); const fid = c?.profile?.drive?.subs?.[s.k];
+  $('#flist').innerHTML = `<div class="ph"><h3>${esc(c?.name || '')} · ${FKL[s.k]} ${fs.length}개</h3><span class="sp"></span>${fid ? `<a class="btn sm line" href="https://drive.google.com/drive/u/1/folders/${esc(fid)}" target="_blank" rel="noopener">폴더 열기 ↗</a>` : ''}</div>` + (fs.map(f => `<div class="fr"><span class="t3">${/\.(png|jpe?g|webp|gif)$/i.test(f.name) ? '🖼' : f.note === '폴더' ? '📁' : '📄'}</span><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a><span class="t3 cap">${f.source === 'drive' ? '드라이브' : esc(f.source)}</span></div>`).join('') || '<div class="empty">비어 있어요</div>');
+}
+$('#fgrid').addEventListener('click', e => { const b = e.target.closest('[data-fc]'); if (b) { S.fsel = { c: b.dataset.fc, k: b.dataset.fk }; renderFiles(); } });
+function guessFile(name){
+  const n = name.replace(/\s/g,''); const c = visCoaches().find(x => n.includes(x.name.replace(/\s/g,'')));
+  let k = /수익|정산|매출|입금|애드센스/.test(n) ? '1_수익' : /조회|영상|썸네일|쇼츠|릴스/.test(n) ? '2_영상' : /프로필|누끼|사진/.test(n) ? '4_프로필' : /수강생|후기|성과/.test(n) ? '6_수강생 성과' : /원래|예전|과거/.test(n) ? '3_원래' : '5_기타';
+  return { c, k };
+}
+function bindDrop(el){
+  if (!el) return;
+  el.ondragover = e => { e.preventDefault(); el.classList.add('on'); }; el.ondragleave = () => el.classList.remove('on');
+  el.ondrop = e => { e.preventDefault(); el.classList.remove('on'); const f = e.dataTransfer.files?.[0]; if (!f) return; const g = guessFile(f.name); const fid = g.c?.profile?.drive?.subs?.[g.k] || g.c?.profile?.drive?.root; el.innerHTML = g.c ? `<b>${esc(g.c.name)} · ${FKL[g.k]}</b>${esc(f.name)}<br><a class="btn sm p" style="margin-top:8px" target="_blank" rel="noopener" href="https://drive.google.com/drive/u/1/folders/${esc(fid || '1UguzWO6ZNIX48UKwp29B6I59ON1Bkd1V')}">그 폴더 열기 ↗</a><div class="t3 cap" style="margin-top:6px">열린 폴더에 파일을 끌어 놓으면 올라가요</div>` : `<b>코치를 못 찾았어요</b>파일 이름에 코치 이름을 넣거나 자료함에서 골라 주세요<br><button class="btn sm" data-go="files" style="margin-top:8px">자료함 열기</button>`; };
+}
+
+/* ---------- 링크 모음 ---------- */
+function renderLinks(){
+  const kinds = ['all', ...new Set(S.links.map(l => l.kind))];
+  $('#lchips').innerHTML = kinds.map(k => `<button data-lf="${esc(k)}" class="${S.lfil === k ? 'on' : ''}">${k === 'all' ? '전체' : esc(k)} <span class="num">${k === 'all' ? S.links.length : S.links.filter(l => l.kind === k).length}</span></button>`).join('') + `<span class="sp"></span><span class="t3 cap">●정상 ●확인 필요 ●문제 있음 ○없음</span>`;
+  const list = S.links.filter(l => S.lfil === 'all' || l.kind === S.lfil);
+  const groups = [['', '공통'], ...visCoaches().map(c => [c.id, c.name])];
+  $('#lbox').innerHTML = groups.map(([cid, nm]) => { const ls = list.filter(l => (l.coach || '') === cid); if (!ls.length) return ''; return `<div class="ph" style="padding-top:14px">${cid ? avOf(cid, 's') : ''}<h3>${esc(nm)}</h3></div>` + ls.map(l => `<div class="lrow"><span class="sdot ${l.state}" title="${LST[l.state]}"></span><span><b>${esc(l.label)}</b><br><span class="t3 cap">${esc(l.kind)}</span></span><span class="hm"><code>${esc(l.url || '주소 없음')}</code></span><span class="t2 small hm">${esc(l.dest || '')}${l.state_note ? `<br><span class="${l.state === 'bad' ? '' : 't3'}" style="${l.state === 'bad' ? 'color:#b91c1c' : ''}">${esc(l.state_note)}</span>` : ''}</span><span style="display:flex;gap:4px">${l.url ? `<button class="btn sm" data-lcopy="${l.id}">복사</button>` : ''}<button class="btn sm ghost" data-ledit="${l.id}">고치기</button></span></div>`).join(''); }).join('') || '<div class="empty">링크가 없어요</div>';
+  const nb = S.links.filter(l => l.state === 'bad').length; $('#linkBadge').textContent = nb; $('#linkBadge').classList.toggle('hide', !nb);
+}
+async function copyTxt(t, msg){ try { await navigator.clipboard.writeText(t); toast(msg || '복사했어요'); } catch (_) { toast('복사가 막혔어요'); } }
+$('#p-links').addEventListener('click', e => { const f = e.target.closest('[data-lf]'); if (f) { S.lfil = f.dataset.lf; return renderLinks(); } const c = e.target.closest('[data-lcopy]'); if (c) { const l = S.links.find(x => x.id === c.dataset.lcopy); return copyTxt(l.url, '링크를 복사했어요'); } const ed = e.target.closest('[data-ledit]'); if (ed) openLink(S.links.find(x => x.id === ed.dataset.ledit)); });
+function openLink(l, presetCoach){
+  const d = l ? { ...l } : { coach: presetCoach || null, kind: 'FAQ', state: 'unknown' }; S.editLink = d; const f = $('#fLink');
+  $('#dLinkTitle').textContent = l ? '링크 고치기' : '링크 넣기';
+  f.coach.innerHTML = `<option value="">공통</option>` + visCoaches().map(c => `<option value="${esc(c.id)}" ${c.id === d.coach ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+  f.kind.value = d.kind; f.label.value = d.label || ''; f.url.value = d.url || ''; f.dest.value = d.dest || ''; f.state_note.value = d.state_note || '';
+  segs($('#segLState'), Object.entries(LST), d.state, k => S.editLink.state = k);
+  $('#linkHide').classList.toggle('hide', !l); $('#dLink').showModal();
+}
+$('#fLink').addEventListener('submit', async e => { if (e.submitter?.value !== 'save') return; e.preventDefault(); const f = e.target, d = S.editLink; const row = { coach: f.coach.value || null, kind: f.kind.value, label: f.label.value.trim(), url: f.url.value.trim(), dest: f.dest.value.trim() || null, state: d.state || 'unknown', state_note: f.state_note.value.trim() || null, checked_at: kstToday() }; const r = d.id ? await sb.from('cc_links').update(row).eq('id', d.id) : await sb.from('cc_links').insert({ ...row, sort: S.links.length }); if (r.error) return toast('저장 실패: ' + r.error.message); $('#dLink').close(); toast('저장했어요'); loadAll(); });
+$('#linkHide').onclick = async () => { const d = S.editLink; if (!d?.id || !confirm('이 링크를 뺄까요?')) return; await sb.from('cc_links').update({ hidden: true }).eq('id', d.id); $('#dLink').close(); loadAll(); };
+$('#linkAdd').onclick = () => openLink(null);
+
+/* ---------- 일정 ---------- */
+function openEv(ev, preset){
+  const d = ev ? { ...ev } : { day: preset?.day || kstToday(), kind: 'meet', coach: preset?.coach || null }; S.editEv = d; const f = $('#fEv');
+  $('#dEvTitle').textContent = ev ? '일정 고치기' : '일정 넣기';
+  f.coach.innerHTML = `<option value="">-</option>` + visCoaches().map(c => `<option value="${esc(c.id)}" ${c.id === d.coach ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
+  f.day.value = d.day; f.time.value = d.time || ''; f.title.value = d.title || ''; f.kind.value = d.kind; f.source.value = d.source || '';
+  $('#evHide').classList.toggle('hide', !ev); $('#dEv').showModal();
+}
+$('#fEv').addEventListener('submit', async e => { if (e.submitter?.value !== 'save') return; e.preventDefault(); const f = e.target, d = S.editEv; const row = { day: f.day.value, time: f.time.value.trim() || null, title: f.title.value.trim(), coach: f.coach.value || null, kind: f.kind.value, source: f.source.value.trim() || '직접 넣음' }; const r = d.id ? await sb.from('cc_events').update(row).eq('id', d.id) : await sb.from('cc_events').insert(row); if (r.error) return toast('저장 실패: ' + r.error.message); $('#dEv').close(); toast('저장했어요'); loadAll(); });
+$('#evHide').onclick = async () => { const d = S.editEv; if (!d?.id || !confirm('이 일정을 뺄까요?')) return; await sb.from('cc_events').update({ hidden: true }).eq('id', d.id); $('#dEv').close(); loadAll(); };
+
+/* ---------- 코치 페이지 ---------- */
+const CT = [['sum','요약'],['perf','성과'],['files','자료'],['links','링크'],['ev','일정'],['crm','CRM'],['contact','연락 기록'],['draft','메시지 초안'],['info','기본 정보·메모']];
+function openCoachPage(id, tab){ S.cp = id; S.ctab = tab || 'sum'; S.sigKey = null; S.tpl = 'hello'; S.tplFill = ''; S.cpf = 'all'; renderCoach(); const p = $('#cpage'); p.classList.add('on'); p.setAttribute('aria-hidden','false'); p.scrollTop = 0; document.body.style.overflow = 'hidden'; }
+function closeCoachPage(){ S.cp = null; const p = $('#cpage'); p.classList.remove('on'); p.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+function renderCoach(){
+  const c = coachOf(S.cp); if (!c) return closeCoachPage();
+  const p = c.profile || {}; const ln = lastNote(c); const e = evOf(c);
+  const subs = S.perf.filter(x => x.coach === c.id && (x.source === 'form' || x.source === 'slack' || x.source === 'ai')).sort((a,b) => String(b.day||'').localeCompare(String(a.day||'')))[0];
+  const cons = S.contacts.filter(x => x.coach === c.id);
+  $('#cleft').innerHTML = `${av(c, 'xl')}<h2>${esc(c.name)} ${c.kind === '사내 코치' ? '' : '코치'}</h2><div class="t2 small" style="text-align:center">${esc([c.kind, p.live].filter(Boolean).join(' · '))}</div>
+  <div class="box"><b>지난 성과 제출</b>${subs ? `${esc(subs.when_txt || md(subs.day))} · ${esc(subs.what).slice(0, 26)}` : '아직 없음'}</div>
+  <div class="box"><b>다음 일정</b>${e ? `${dLabel(e.day)} ${esc(e.time || '')} ${esc(e.title.replace(c.name, '').trim())}` : '잡힌 일정 없음'}</div>
+  <div class="box"><b>CRM</b>코치 노트 마지막 ${ln.last ? md(ln.last) : '기록 없음'}${ln.plan ? ` · ${md(ln.plan)} 예정` : ''}</div>
+  <div class="box"><b>마지막 연락</b>${cons[0] ? `${dLabel(cons[0].day)} (${agoTxt(cons[0].day)}) · ${esc(cons[0].kind)}` : '기록 없음'}${c.next_contact ? `<br>다음 연락 ${dLabel(c.next_contact)} · ${dday(c.next_contact)}` : ''}</div>
+  ${readyIssues(c.id).length ? `<div class="box" style="background:var(--red-soft);color:#991b1b"><b>준비 안 된 것</b>${readyIssues(c.id).join(' · ')}</div>` : ''}`;
+  $('#ctabs').innerHTML = CT.map(([k,l]) => `<button data-ctab="${k}" class="${S.ctab === k ? 'on' : ''}">${l}${k === 'perf' ? ` ${S.perf.filter(x => x.coach === c.id).length}` : k === 'files' ? ` ${filesOf(c.id).length}` : ''}</button>`).join('');
+  const B = $('#cbody'); const k = S.ctab;
+  if (k === 'sum') {
+    const open = S.open.filter(i => i.coach === c.id).sort((a,b) => (LV_ORDER[a.level]??1) - (LV_ORDER[b.level]??1));
+    const gauges = SIGS.map(([key,l]) => { const s = sigOf(c,key); return `<button class="gauge ${S.sigKey === key ? 'on' : ''}" data-s="sig" data-k="${key}"><span class="gl">${esc(l)}</span><span class="gv"><i class="dot ${s.v || ''}"></i>${s.v ? { r: '바로 챙기기', y: '지켜보기', g: '괜찮음' }[s.v] : '확인 전'}</span><span class="gt">${esc(s.t || '근거 없음')}</span></button>`; }).join('');
+    let sigedit = '';
+    if (S.sigKey) { const s = sigOf(c, S.sigKey), cur = S.sigTmp ?? (s.v || ''); sigedit = `<div class="mini" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"><div class="seg">${[['r','바로 챙기기'],['y','지켜보기'],['g','괜찮음'],['','확인 전']].map(([v,l]) => `<button type="button" data-s="sigv" data-v="${v}" class="${cur === v ? 'on' : ''}"><i style="background:${v ? COL[v] : '#cfd3da'}"></i>${l}</button>`).join('')}</div><input class="inp" id="sigT" maxlength="120" placeholder="근거 한 줄" value="${esc(s.t)}"><div style="display:flex;gap:8px;align-items:center"><span class="t3 cap">${s.by ? esc(s.by) + ' ' + esc(s.at) + ' 고침' : ''}</span><span class="sp"></span><button class="btn sm" data-s="sigx">닫기</button><button class="btn sm p" data-s="sigsave">저장</button></div></div>`; }
+    B.innerHTML = `<div class="sec" style="margin-top:0"><h4>신호<span class="sp"></span><span class="t3 cap">누르면 색과 근거를 고쳐요</span></h4><div class="gauges">${gauges}</div>${sigedit}</div>
+    <div class="sec"><h4>걸린 일·약속<span class="sp"></span><button class="btn sm ghost" data-s="additem">이 코치 할 일 넣기</button></h4>${open.length ? open.map(i => itemRow(i)).join('') : '<div class="empty">걸린 일이 없어요</div>'}</div>
+    <div class="sec"><h4>최근 성과<span class="sp"></span><button class="btn sm ghost" data-ctab="perf">모두 보기</button></h4>${perfRows(S.perf.filter(x => x.coach === c.id).slice(0, 3), false)}</div>`;
+  } else if (k === 'perf') {
+    const all = S.perf.filter(x => x.coach === c.id); const list = perfFilter(all, S.cpf || 'all');
+    B.innerHTML = perfHead(c.id) + `<div class="pills">${PF.map(([kk,l]) => `<button data-cpf="${kk}" class="${(S.cpf||'all') === kk ? 'on' : ''}">${l} <span class="num">${perfFilter(all, kk).length}</span></button>`).join('')}<span class="sp"></span><button class="btn p sm" data-s="addperf">+ 성과 넣기</button><button class="btn sm" data-s="askperf">성과 부탁 문구</button></div>` + perfRows(list, false) + perfLegend();
+  } else if (k === 'files') {
+    const dr = p.drive;
+    B.innerHTML = `<div class="pills">${dr?.root ? `<a class="btn sm line" target="_blank" rel="noopener" href="https://drive.google.com/drive/u/1/folders/${esc(dr.root)}">코치_${esc(c.name)} 폴더 ↗</a>` : '<span class="t3 small">드라이브 폴더가 아직 연결되지 않았어요</span>'}<span class="sp"></span><div class="drop" id="drop3" style="padding:8px 14px"><b style="display:inline">파일 놓기</b> · 종류를 찾아 폴더를 열어요</div></div>` + FKINDS.map(kk => { const fs = filesOf(c.id, kk); return `<div class="sec"><h4>${FKL[kk]} <span class="t3 cap">${fs.length}</span><span class="sp"></span>${dr?.subs?.[kk] ? `<a class="btn sm ghost" target="_blank" rel="noopener" href="https://drive.google.com/drive/u/1/folders/${esc(dr.subs[kk])}">폴더 ↗</a>` : ''}</h4><div class="flist" style="background:var(--fill);border-radius:14px">${fs.map(f => `<div class="fr" style="border-color:#e6e8ec"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.name)}</a></div>`).join('') || '<div class="t3 small" style="padding:10px 16px">비어 있어요</div>'}</div></div>`; }).join('');
+    bindDrop($('#drop3'));
+  } else if (k === 'links') {
+    const ls = S.links.filter(l => l.coach === c.id); const common = S.links.filter(l => !l.coach);
+    const row = l => `<div class="lrow"><span class="sdot ${l.state}"></span><span><b>${esc(l.label)}</b><br><span class="t3 cap">${esc(l.kind)} · ${LST[l.state]}</span></span><span class="hm"><code>${esc(l.url || '주소 없음')}</code></span><span class="t2 small hm">${esc(l.state_note || l.dest || '')}</span><span style="display:flex;gap:4px">${l.url ? `<button class="btn sm" data-lcopy2="${l.id}">복사</button>` : ''}<button class="btn sm ghost" data-ledit2="${l.id}">고치기</button></span></div>`;
+    B.innerHTML = `<div class="pills"><span class="t2 small">이 코치 링크 ${ls.length}개</span><span class="sp"></span><button class="btn p sm" data-s="addlink">+ 링크 넣기</button></div><div style="background:var(--fill);border-radius:16px;overflow:hidden">${ls.map(row).join('') || '<div class="empty">아직 링크가 없어요</div>'}</div><div class="sec"><h4>공통 링크</h4><div style="background:var(--fill);border-radius:16px;overflow:hidden">${common.map(row).join('')}</div></div>`;
+  } else if (k === 'ev') {
+    const evs = S.events.filter(x => x.coach === c.id).sort((a,b) => a.day.localeCompare(b.day));
+    B.innerHTML = `<div class="pills"><span class="t2 small">정규 라이브: ${esc(p.live || '-')}</span><span class="sp"></span><button class="btn p sm" data-s="addev">+ 일정 넣기</button></div>${evs.map(x => `<div class="it" data-ev="${x.id}"><span class="wh" style="width:70px">${dLabel(x.day)}</span><span class="tt">${esc(x.title)}</span><span class="wh">${esc(x.time || '')} · ${esc(x.source || '')}</span></div>`).join('') || '<div class="empty">잡힌 일정이 없어요</div>'}`;
+  } else if (k === 'crm') {
+    const sl = S.slots.filter(s => (s.coaches||[]).includes(c.id)).sort((a,b) => b.day.localeCompare(a.day));
+    B.innerHTML = `<div class="pills"><span class="t2 small">코치 노트 마지막 ${ln.last ? dLabel(ln.last) : '기록 없음'}${ln.plan ? ` · 다음 ${dLabel(ln.plan)}` : ''}${p.usp ? ` · 세일즈 한 줄: ${esc(p.usp)}` : ''}</span></div>${sl.map(s => `<div class="it" data-slot="${s.id}"><span class="wh" style="width:70px">${dLabel(s.day)}</span><span class="chip">${esc(SK[s.kind] || s.kind)}</span><span class="tt">${esc(s.title || '')}</span>${SST[s.status] ? `<span class="chip ${SST[s.status][1]}">${SST[s.status][0]}</span>` : ''}</div>`).join('') || '<div class="empty">앱에 들어온 CRM 칸이 아직 없어요</div>'}`;
+  } else if (k === 'contact') {
+    B.innerHTML = `${cons.slice(0, 40).map(x => `<div class="it"><span class="wh" style="width:70px">${dLabel(x.day)}</span><span class="chip">${esc(x.kind)}</span><span class="tt" style="white-space:normal">${esc(x.summary)}</span><span class="wh">${x.source === 'ai' ? 'AI 정리' : esc(x.created_by || '')}</span><button class="btn sm ghost" data-s="chide" data-id="${x.id}">숨기기</button></div>`).join('') || '<div class="empty">아직 연락 기록이 없어요</div>'}<form id="cAdd" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input class="inp" type="date" name="day" value="${kstToday()}" style="width:150px"><select class="inp" name="kind" style="width:96px">${KINDS.map(x => `<option>${x}</option>`).join('')}</select><input class="inp" name="summary" maxlength="300" placeholder="무슨 이야기를 했는지 한 줄" style="flex:1;min-width:200px"><button class="btn p">남기기</button></form>`;
+  } else if (k === 'draft') {
+    const tp = TPL.find(x => x[0] === S.tpl) || TPL[0];
+    B.innerHTML = `<div class="draft"><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="inp" id="tpl" style="width:auto">${TPL.map(([kk,l]) => `<option value="${kk}" ${kk === S.tpl ? 'selected' : ''}>${l}</option>`).join('')}</select>${tp[2] ? `<input class="inp" id="tplFill" placeholder="${esc(tp[2])}" value="${esc(S.tplFill || '')}" style="flex:1;min-width:200px">` : ''}</div><textarea class="inp" id="draftTxt">${esc(draftText(c, S.tpl, S.tplFill))}</textarea><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="t3 cap">복사만 돼요. 보내기는 직접 하고, 보냈으면 기록을 남겨 주세요</span><span class="sp"></span><button class="btn sm" data-s="logdraft">보냈어요, 기록 남기기</button><button class="btn sm p" data-s="copy">복사</button></div></div>`;
+  } else {
+    const links = String(p.links || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(.*?)\s*(https?:\/\/\S+)$/); return m ? `<a href="${esc(m[2])}" target="_blank" rel="noopener">${esc(m[1] || m[2])}</a>` : esc(l); }).join('<br>');
+    const iss = readyIssues(c.id);
+    B.innerHTML = `${iss.length ? `<div class="mini" style="background:var(--red-soft);color:#991b1b;margin-bottom:12px"><b>새 코치 세팅 · 아직 안 된 것</b><br>${iss.map(x => '· ' + esc(x)).join('<br>')}<br><span class="cap">FAQ는 링크 탭에서, 사진은 기본 정보 "사진" 또는 자료 탭 4_프로필에 넣어요</span></div>` : ''}<div class="sec" style="margin-top:0"><h4>기본 정보<span class="sp"></span><button class="btn sm ghost" data-s="editinfo">고치기</button></h4><dl class="kv"><dt>구분</dt><dd>${esc(c.kind || '-')}</dd><dt>정규 라이브</dt><dd>${esc(p.live || '-')}</dd><dt>줌 계정</dt><dd>${esc(p.zoom || '-')}</dd><dt>연락하는 곳</dt><dd>${esc(p.channel || '-')}</dd><dt>합류한 날</dt><dd>${p.joined ? dLabel(p.joined) : '-'}</dd><dt>주 담당</dt><dd>${esc(p.owner || '-')}</dd><dt>세일즈 한 줄</dt><dd>${esc(p.usp || '-')}</dd><dt>링크</dt><dd>${links || '-'}</dd></dl></div><div class="sec"><h4>메모<span class="sp"></span><span class="t3 cap">${c.updated_by ? '마지막 고친 사람 ' + esc(c.updated_by) + ' ' + mdhm(c.updated_at) : ''}</span></h4><textarea class="inp" id="noteTxt" maxlength="3000" placeholder="코치님 성향, 지난 약속, 조심할 점">${esc(c.note || '')}</textarea><div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn sm p" data-s="savenote">메모 저장</button></div></div>`;
+  }
+}
+$('#cpage').addEventListener('click', async e => {
+  if (e.target.id === 'cpage') return closeCoachPage();
+  const t = e.target.closest('[data-ctab]'); if (t) { S.ctab = t.dataset.ctab; S.sigKey = null; return renderCoach(); }
+  const pf = e.target.closest('[data-cpf]'); if (pf) { S.cpf = pf.dataset.cpf; return renderCoach(); }
+  const pr = e.target.closest('[data-perf]'); if (pr) { const p = S.perf.find(x => x.id === pr.dataset.perf); if (p) openPerf(p); return; }
+  const lc = e.target.closest('[data-lcopy2]'); if (lc) return copyTxt(S.links.find(x => x.id === lc.dataset.lcopy2).url, '링크를 복사했어요');
+  const le = e.target.closest('[data-ledit2]'); if (le) return openLink(S.links.find(x => x.id === le.dataset.ledit2));
+  const ev = e.target.closest('[data-ev]'); if (ev) return openEv(S.events.find(x => x.id === ev.dataset.ev));
+  const sl = e.target.closest('[data-slot]'); if (sl) return openSlot(S.slots.find(x => x.id === sl.dataset.slot));
+  const dn = e.target.closest('[data-done]'); if (dn) return upd(dn.dataset.done, { status: 'done' }, '끝으로 바꿨어요');
+  const it = e.target.closest('[data-sel]'); if (it) { const x = S.open.find(v => v.id === it.dataset.sel); if (x) openItem(x); return; }
+  const b = e.target.closest('[data-s]'); if (!b) return;
+  const c = coachOf(S.cp); if (!c) return; const a = b.dataset.s;
+  if (a === 'sig') { S.sigKey = S.sigKey === b.dataset.k ? null : b.dataset.k; S.sigTmp = null; return renderCoach(); }
+  if (a === 'sigv') { S.sigTmp = b.dataset.v; [...b.parentElement.children].forEach(x => x.classList.toggle('on', x === b)); return; }
+  if (a === 'sigx') { S.sigKey = null; return renderCoach(); }
+  if (a === 'sigsave') { const k = S.sigKey, old = sigOf(c, k), v = (S.sigTmp ?? (old.v || '')) || null, tx = $('#sigT').value.trim(); const signals = { ...(c.signals || {}) }; if (v || tx) signals[k] = { v, t: tx, by: myName(), at: kstToday() }; else delete signals[k]; const r = await sb.from('cc_coaches').update({ signals }).eq('id', c.id); if (r.error) return toast('저장 실패: ' + r.error.message); S.sigKey = null; toast('신호를 고쳤어요'); return loadAll(); }
+  if (a === 'additem') return openItem(null, c.id);
+  if (a === 'addperf') return openPerf(null, c.id);
+  if (a === 'askperf') { S.ctab = 'draft'; S.tpl = 'perf'; return renderCoach(); }
+  if (a === 'addlink') return openLink(null, c.id);
+  if (a === 'addev') return openEv(null, { coach: c.id });
+  if (a === 'chide') { if (!confirm('이 연락 기록을 숨길까요?')) return; await sb.from('cc_contacts').update({ hidden: true }).eq('id', b.dataset.id); return loadAll(); }
+  if (a === 'copy') return copyTxt($('#draftTxt').value);
+  if (a === 'logdraft') { const tl = TPL.find(x => x[0] === S.tpl)?.[1] || '메시지'; const r = await sb.from('cc_contacts').insert({ coach: c.id, day: kstToday(), kind: '슬랙', summary: `${tl}${S.tplFill ? ': ' + S.tplFill : ''}`, source: 'manual' }); if (r.error) return toast('실패: ' + r.error.message); toast('연락 기록에 남겼어요'); return loadAll(); }
+  if (a === 'editinfo') return openCoach(c);
+  if (a === 'savenote') { const r = await sb.from('cc_coaches').update({ note: $('#noteTxt').value.trim() || null }).eq('id', c.id); if (r.error) return toast('실패: ' + r.error.message); toast('메모를 저장했어요'); return loadAll(); }
+});
+$('#cpage').addEventListener('submit', async e => { if (e.target.id !== 'cAdd') return; e.preventDefault(); const f = e.target, sum = f.summary.value.trim(); if (!sum) return toast('한 줄을 적어 주세요'); const r = await sb.from('cc_contacts').insert({ coach: S.cp, day: f.day.value || kstToday(), kind: f.kind.value, summary: sum, source: 'manual' }); if (r.error) return toast('실패: ' + r.error.message); toast('연락 기록을 남겼어요'); loadAll(); });
+$('#cpage').addEventListener('change', e => { if (e.target.id === 'tpl') { S.tpl = e.target.value; S.tplFill = ''; renderCoach(); } });
+$('#cpage').addEventListener('input', e => { if (e.target.id === 'tplFill') { S.tplFill = e.target.value; $('#draftTxt').value = draftText(coachOf(S.cp), S.tpl, S.tplFill); } });
+$('#cpX').onclick = closeCoachPage;
+
+/* ---------- 알림 (앱 안에서만) ---------- */
+function readSet(){ try { return new Set(JSON.parse(localStorage.getItem('cc-read') || '[]')); } catch (_) { return new Set(); } }
+function buildNotes(){
+  const t = kstToday(), me = myName(), out = [], w = wdOf(t);
+  const ws = curCrmWeek(), st = wkState(ws), wk = S.weeks.find(x => x.week_start === ws);
+  const nextWs = addDay(weekStart(t), 7);
+  if (w === 1 && !slotsOf(nextWs).length) out.push({ id: `crm-plan-${t}`, ic: '🗓', t: '다음 주 CRM 편성해 주세요', b: `${md(nextWs)} 주 칸이 비어 있어요. "지난주 복사"로 시작할 수 있어요`, go: 'crm', wk: nextWs });
+  if (st.dd === t && !wk?.delivered_at) { const n = slotsOf(ws).filter(s => s.kind !== 'rest' && s.status !== 'final').length; out.push({ id: `crm-del-${ws}-${t}`, ic: '📦', t: '오늘 CRM 전달하는 날', b: n ? `아직 ${n}칸이 최종 완성 전이에요` : '모든 칸이 완성됐어요. "CRM 완성본 전달"을 눌러 주세요', go: 'crm', wk: ws, hot: true }); }
+  S.slots.filter(s => !s.hidden && s.day >= t && s.kind !== 'rest' && s.owner === me && s.status !== 'final').forEach(s => out.push({ id: `slot-own-${s.id}-${s.status}`, ic: '✏️', t: `맡으신 CRM 칸 · ${dLabel(s.day)}`, b: `${s.title || SK[s.kind]} · ${SST[s.status]?.[0] || '상태 고르기'}`, slot: s.id }));
+  S.slots.filter(s => !s.hidden && s.day >= t && needsMyReview(s)).forEach(s => out.push({ id: `slot-rv-${s.id}`, ic: '👀', t: `점검 요청 · ${dLabel(s.day)}`, b: `${s.title || SK[s.kind]} · 담당 ${s.owner || '없음'}`, slot: s.id }));
+  S.open.filter(i => i.status === 'wait' && i.wait_until && i.wait_until <= t).forEach(i => out.push({ id: `wait-${i.id}-${t}`, ic: '⏰', t: `답 기한 ${dday(i.wait_until)}`, b: i.title, item: i.id, hot: true }));
+  upcoming(1).filter(e => e.kind !== 'holiday').forEach(e => out.push({ id: `ev-${e.id}`, ic: '📍', t: `${dday(e.day)} ${e.time || ''} 일정`, b: e.title, ev: e.id }));
+  const seen = localStorage.getItem('cc-perf-seen') || new Date(Date.now() - 3*864e5).toISOString();
+  S.perf.filter(p => p.created_at > seen && p.created_by !== me).forEach(p => out.push({ id: `perf-${p.id}`, ic: '🏆', t: `새 성과 · ${coachName(p.coach)}`, b: `${p.who === 'student' ? '수강생 ' + (p.student || '') + ' · ' : ''}${p.what}${p.publish === 'unknown' ? ' · 공개 동의 확인 필요' : ''}`, perf: p.id }));
+  S.links.filter(l => l.state === 'bad').forEach(l => out.push({ id: `link-${l.id}-${l.state}`, ic: '🔗', t: '링크 문제', b: `${l.label} · ${l.state_note || ''}`, go: 'links' }));
+  S.notes.filter(n => !n.to_name || n.to_name === me).forEach(n => out.push({ id: 'n-' + n.id, ic: n.kind === 'perf' ? '🏆' : '💬', t: n.title, b: n.body || '', go: n.go, note: n }));
+  return out;
+}
+function renderNotes(){
+  if (!S.me) return;
+  const list = buildNotes(), rd = readSet(); const un = list.filter(n => !rd.has(n.id));
+  $('#bellN').textContent = un.length; $('#bellN').classList.toggle('hide', !un.length);
+  $('#npanel').innerHTML = `<div class="hd" style="padding:8px 10px">알림<span class="sp"></span><button class="btn sm ghost" id="nAll">모두 읽음</button><button class="btn sm ghost" id="nDesk">${localStorage.getItem('cc-desk') === '1' ? '바탕화면 알림 끄기' : '바탕화면 알림 켜기'}</button></div>${list.map(n => `<div class="nitem ${rd.has(n.id) ? '' : 'unread'}" data-n="${esc(n.id)}"><span class="ic">${n.ic}</span><span><b>${esc(n.t)}</b><div>${esc(n.b)}</div></span></div>`).join('') || '<div class="empty">새 알림이 없어요</div>'}<div class="t3 cap" style="padding:6px 10px">알림은 이 앱 안에서만 떠요. 슬랙으로 따로 보내지 않아요.</div>`;
+  S._notes = list;
+  if (localStorage.getItem('cc-desk') === '1' && 'Notification' in window && Notification.permission === 'granted') {
+    let fired; try { fired = new Set(JSON.parse(localStorage.getItem('cc-fired') || '[]')); } catch (_) { fired = new Set(); }
+    un.filter(n => !fired.has(n.id)).slice(0, 3).forEach(n => { try { new Notification('코치 케어 · ' + n.t, { body: n.b, tag: n.id }); } catch (_) {} fired.add(n.id); });
+    localStorage.setItem('cc-fired', JSON.stringify([...fired].slice(-300)));
+  }
+}
+function markRead(ids){ const rd = readSet(); ids.forEach(i => rd.add(i)); localStorage.setItem('cc-read', JSON.stringify([...rd].slice(-500))); }
+$('#bell').onclick = e => { e.stopPropagation(); $('#npanel').classList.toggle('on'); };
+$('#npanel').addEventListener('click', async e => {
+  e.stopPropagation();
+  if (e.target.id === 'nAll') { markRead((S._notes||[]).map(n => n.id)); localStorage.setItem('cc-perf-seen', new Date().toISOString()); return renderNotes(); }
+  if (e.target.id === 'nDesk') { if (localStorage.getItem('cc-desk') === '1') localStorage.setItem('cc-desk', '0'); else { if ('Notification' in window) { const p = await Notification.requestPermission(); if (p !== 'granted') return toast('브라우저에서 알림이 막혀 있어요'); } localStorage.setItem('cc-desk', '1'); toast('이 탭이 열려 있을 때 바탕화면에도 띄워요'); } return renderNotes(); }
+  const it = e.target.closest('[data-n]'); if (!it) return; const n = (S._notes||[]).find(x => x.id === it.dataset.n); if (!n) return;
+  markRead([n.id]); $('#npanel').classList.remove('on'); renderNotes();
+  if (n.slot) { const s = S.slots.find(x => x.id === n.slot); setMode('full'); showPage('crm'); S.week = s.week_start; renderCRM(); return openSlot(s); }
+  if (n.item) { const x = S.open.find(v => v.id === n.item); if (x) openItem(x); return; }
+  if (n.ev) return openEv(S.events.find(x => x.id === n.ev));
+  if (n.perf) { const p = S.perf.find(x => x.id === n.perf); if (p) { openCoachPage(p.coach, 'perf'); } return; }
+  if (n.wk) { setMode('full'); S.week = n.wk; showPage('crm'); renderCRM(); return; }
+  if (n.go) { setMode('full'); showPage(n.go); }
+});
+document.addEventListener('click', () => { $('#npanel').classList.remove('on'); $('#sres').classList.add('hide'); });
+
+/* ---------- 찾기 ---------- */
+$('#q').addEventListener('input', e => {
+  const v = e.target.value.trim().toLowerCase(); const box = $('#sres'); if (!v) return box.classList.add('hide');
+  const r = [];
+  visCoaches().filter(c => c.name.toLowerCase().includes(v)).forEach(c => r.push(`<button data-c="${esc(c.id)}">${av(c, 's')}<span><b>${esc(c.name)}</b> <span class="t3 cap">코치 페이지</span></span></button>`));
+  S.open.filter(i => i.title.toLowerCase().includes(v)).slice(0, 6).forEach(i => r.push(`<button data-i="${i.id}">${avOf(i.coach, 's')}<span>${esc(i.title)} <span class="t3 cap">할 일</span></span></button>`));
+  S.links.filter(l => (l.label + l.url).toLowerCase().includes(v)).slice(0, 5).forEach(l => r.push(`<button data-lq="${l.id}"><span class="sdot ${l.state}"></span><span>${esc(l.label)} <span class="t3 cap">링크 · 누르면 복사</span></span></button>`));
+  S.files.filter(f => f.name.toLowerCase().includes(v)).slice(0, 6).forEach(f => r.push(`<button data-fu="${esc(f.url)}">📄<span>${esc(f.name)} <span class="t3 cap">${esc(coachName(f.coach))} · ${esc(FKL[f.kind] || f.kind)}</span></span></button>`));
+  S.perf.filter(p => (p.what + (p.student||'')).toLowerCase().includes(v)).slice(0, 4).forEach(p => r.push(`<button data-perfq="${p.id}">🏆<span>${esc(p.what)} <span class="t3 cap">${esc(coachName(p.coach))} 성과</span></span></button>`));
+  box.innerHTML = r.join('') || '<div class="empty">찾는 게 없어요</div>'; box.classList.remove('hide');
+});
+$('#sres').addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button'); if (!b) return; $('#sres').classList.add('hide');
+  if (b.dataset.c) return openCoachPage(b.dataset.c); if (b.dataset.i) { const x = S.open.find(v => v.id === b.dataset.i); return x && openItem(x); } if (b.dataset.lq) return copyTxt(S.links.find(x => x.id === b.dataset.lq).url, '링크를 복사했어요'); if (b.dataset.fu) return window.open(b.dataset.fu, '_blank', 'noopener'); if (b.dataset.perfq) { const p = S.perf.find(x => x.id === b.dataset.perfq); return openCoachPage(p.coach, 'perf'); } });
+$('#q').addEventListener('click', e => e.stopPropagation());
+
+/* ---------- 팀원 ---------- */
+function renderTeam(){
+  const pend = S.members.filter(m => m.status === 'pending'); const b = $('#pendBadge'); b.textContent = pend.length; b.classList.toggle('hide', !pend.length);
+  $('#memList').innerHTML = [['pending','승인 기다림'],['active','사용 중'],['blocked','막힘']].map(([st, lab]) => { const ms = S.members.filter(m => m.status === st); if (!ms.length) return ''; return `<div class="grp-l" style="padding:12px 18px 0">${lab} ${ms.length}</div>` + ms.map(m => { const isMe = m.user_id === S.uid; let acts = ''; if (st === 'pending') acts = `<input class="inp" style="width:90px;min-height:28px;padding:4px 8px" value="${esc(shortName(m.name))}" data-nm="${m.user_id}"><button class="btn sm p" data-m="active" data-u="${m.user_id}">승인</button><button class="btn sm" data-m="blocked" data-u="${m.user_id}">막기</button>`; if (st === 'active') acts = `<button class="btn sm" data-m="rename" data-u="${m.user_id}">이름 바꾸기</button>${isMe ? '' : `<button class="btn sm" data-m="blocked" data-u="${m.user_id}">막기</button>`}`; if (st === 'blocked') acts = `<button class="btn sm" data-m="active" data-u="${m.user_id}">다시 허용</button>`; return `<div class="row">${m.avatar ? `<img src="${esc(m.avatar)}" alt="" style="width:34px;height:34px;border-radius:50%">` : ''}<div class="grow"><b>${esc(m.name)}</b> ${m.role === 'admin' ? '<span class="tag me">관리자</span>' : '<span class="tag">팀원</span>'}<div class="st">${esc(m.email||'')} · 요청 ${mdhm(m.requested_at)}</div></div><div class="acts">${acts}</div></div>`; }).join(''); }).join('') + `<div class="t3 cap" style="padding:10px 18px 14px">CRM 점검 팀원: ${team().map(esc).join(', ')} (승인된 팀원은 자동으로 들어가요)</div>`;
+  sb.from('cc_member_log').select('*').order('at',{ascending:false}).limit(30).then(r => { const A = { request: '처음 요청', admin_bootstrap: '처음 관리자' }; $('#memLog').innerHTML = (r.data||[]).map(l => `${mdhm(l.at)} <b>${esc(l.name||'')}</b> · ${esc(A[l.action] || String(l.action).replace('active','승인').replace('blocked','막기').replace('pending','대기'))} · ${esc(l.by_name||'')}`).join('<br>') || '<span class="t3">없음</span>'; });
+  sb.from('cc_access_log').select('*').order('at',{ascending:false}).limit(40).then(r => { const R = { active: '들어옴', pending: '승인 대기', blocked: '막힌 계정 시도' }; $('#accLog').innerHTML = (r.data||[]).map(l => `${mdhm(l.at)} <b>${esc(l.name||'')}</b> · ${esc(R[l.result] || l.result)}`).join('<br>') || '<span class="t3">없음</span>'; });
+}
+$('#memList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-m]'); if (!b) return; const u = b.dataset.u, m = S.members.find(x => x.user_id === u), act = b.dataset.m; let name = null, status = act;
+  if (act === 'rename') { name = prompt('도구 안에서 쓸 이름', shortName(m.name)); if (!name) return; status = m.status; }
+  if (act === 'active' && m.status === 'pending') name = document.querySelector(`[data-nm="${u}"]`)?.value.trim() || null;
+  if (act === 'blocked' && !confirm(`${m.name}님을 막을까요?`)) return;
+  const { error } = await sb.rpc('cc_set_member', { p_user: u, p_status: status, p_role: null, p_name: name }); if (error) return toast('실패: ' + error.message);
+  toast({ active: '승인했어요', blocked: '막았어요', rename: '이름을 바꿨어요' }[act]); await loadMembers(); renderAll();
+});
+
+/* ---------- 쓰기 공통 ---------- */
+async function upd(id, patch, msg){ const { error } = await sb.from('cc_items').update(patch).eq('id', id); if (error) return toast('저장 실패: ' + error.message); if (msg) toast(msg); await loadAll(); }
+function segs(el, opts, val, onPick){ el.innerHTML = opts.map(([k, l, color]) => `<button type="button" data-k="${k}" class="${val===k?'on':''}">${color ? `<i style="background:${color}"></i>` : ''}${l}</button>`).join(''); el.onclick = e => { const b = e.target.closest('button'); if (!b) return; [...el.children].forEach(x => x.classList.toggle('on', x === b)); onPick(b.dataset.k); }; }
+function openItem(it, presetCoach){
+  S.editing = it ? { ...it } : { day: S.day, level: 'y', status: 'todo', students: [], coach: presetCoach || null };
+  const f = $('#fItem'), d = S.editing; $('#dItemTitle').textContent = it ? '할 일 고치기' : '할 일 추가';
+  f.title.value = d.title || ''; f.detail.value = d.detail || ''; f.owner.value = d.owner || ''; f.wait_who.value = d.wait_who || ''; f.wait_until.value = d.wait_until || ''; f.next_action.value = d.next_action || ''; f.day.value = d.day || S.day;
+  f.students.value = (d.students || []).map(s => [s.name, s.member_id].filter(Boolean).join(' ')).join('\n');
+  f.coach.innerHTML = `<option value="">-</option>` + S.coaches.filter(c => !c.hidden || c.id === d.coach).map(c => `<option value="${esc(c.id)}" ${c.id===d.coach?'selected':''}>${esc(c.name)}</option>`).join('');
+  segs($('#segLevel'), [['r','바로',COL.r],['y','오늘 안에',COL.y],['g','괜찮음',COL.g]], d.level, k => S.editing.level = k);
+  segs($('#segStatus'), Object.entries(STS), d.status, k => S.editing.status = k);
+  $('#itemMeta').textContent = it ? `처음 넣은 사람 ${it.created_by || '-'} · 마지막 고친 사람 ${it.updated_by || '-'} ${it.updated_at ? mdhm(it.updated_at) : ''} · ${it.source === 'ai' ? 'AI 아침 정리' : '직접 넣음'}` : '';
+  $('#itemHide').classList.toggle('hide', !it); $('#itemHistBtn').classList.toggle('hide', !it); $('#itemHist').classList.add('hide');
+  $('#dItem').showModal();
+}
+$('#fItem').addEventListener('submit', async e => {
+  if (e.submitter?.value !== 'save') return; e.preventDefault(); const f = e.target, d = S.editing;
+  const students = f.students.value.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(.*?)[\s,]+(\d{2,})$/); return m ? { name: m[1].trim(), member_id: m[2] } : { name: l }; });
+  const row = { title: f.title.value.trim(), detail: f.detail.value.trim() || null, owner: f.owner.value.trim() || null, coach: f.coach.value || null, level: d.level, status: d.status, wait_who: f.wait_who.value.trim() || null, wait_until: f.wait_until.value || null, next_action: f.next_action.value.trim() || null, students, day: f.day.value };
+  const r = d.id ? await sb.from('cc_items').update(row).eq('id', d.id) : await sb.from('cc_items').insert({ ...row, source: 'manual' });
+  if (r.error) return toast('저장 실패: ' + r.error.message); $('#dItem').close(); toast('저장했어요'); await loadAll();
+});
+$('#itemHide').onclick = async () => { if (!S.editing?.id || !confirm('이 일을 숨길까요?')) return; $('#dItem').close(); await upd(S.editing.id, { hidden: true }, '숨겼어요'); };
+$('#itemHistBtn').onclick = async () => { const box = $('#itemHist'); const r = await sb.from('cc_history').select('*').eq('tbl','cc_items').eq('row_id', S.editing.id).order('at',{ascending:false}).limit(30); box.innerHTML = (r.data||[]).map(h => { const n = h.new||{}, o = h.old||{}; const ch = h.action === 'INSERT' ? ['추가'] : Object.keys(n).filter(k => !['updated_at','updated_by'].includes(k) && JSON.stringify(n[k]) !== JSON.stringify(o[k])).map(k => ({status:'상태',owner:'담당',level:'색',title:'제목',detail:'자세히',hidden:'숨김',day:'날짜',coach:'코치',next_action:'다음',wait_who:'기다림',wait_until:'기한',students:'수강생'}[k] || k)); return `${mdhm(h.at)} ${esc(h.by_name||'')} · ${esc(ch.join(', ') || '고침')}`; }).join('<br>') || '기록 없음'; box.classList.remove('hide'); };
+function openCoach(c){
+  S.editCoach = c ? JSON.parse(JSON.stringify(c)) : { signals: {}, sort: 50, profile: {} }; const f = $('#fCoach'), d = S.editCoach, p = d.profile || {};
+  $('#dCoachTitle').textContent = c ? `${c.name} 기본 정보` : '코치 추가 (새 코치 세팅)';
+  f.name.value = d.name || ''; f.kind.value = d.kind || ''; f.next_contact.value = d.next_contact || ''; f.sort.value = d.sort ?? 50;
+  f.live.value = p.live || ''; f.zoom.value = p.zoom || ''; f.channel.value = p.channel || ''; f.joined.value = p.joined || ''; f.owner.value = p.owner || ''; f.links.value = p.links || ''; f.last_note.value = p.last_note || ''; f.usp.value = p.usp || '';
+  $('#coachMeta').textContent = c?.updated_by ? `마지막 고친 사람 ${c.updated_by} ${mdhm(c.updated_at)}` : '';
+  $('#coachHide').classList.toggle('hide', !c); $('#coachHide').textContent = c?.hidden ? '다시 보이기' : '숨기기'; $('#dCoach').showModal();
+}
+$('#fCoach').addEventListener('submit', async e => {
+  if (e.submitter?.value !== 'save') return; e.preventDefault(); const f = e.target, d = S.editCoach;
+  const profile = { ...(d.profile || {}), live: f.live.value.trim(), zoom: f.zoom.value.trim(), channel: f.channel.value.trim(), joined: f.joined.value || '', owner: f.owner.value.trim(), links: f.links.value.trim(), last_note: f.last_note.value || '', usp: f.usp.value.trim() };
+  Object.keys(profile).forEach(k => { if (profile[k] === '') delete profile[k]; });
+  const row = { name: f.name.value.trim(), kind: f.kind.value || null, next_contact: f.next_contact.value || null, sort: +f.sort.value || 0, profile };
+  const r = d.id ? await sb.from('cc_coaches').update(row).eq('id', d.id) : await sb.from('cc_coaches').insert({ id: 'c' + Date.now().toString(36), signals: {}, ...row });
+  if (r.error) return toast('저장 실패: ' + r.error.message); $('#dCoach').close(); toast('저장했어요'); await loadAll();
+});
+$('#coachHide').onclick = async () => { const d = S.editCoach; if (!d?.id) return; if (!d.hidden && !confirm('이 코치를 숨길까요?')) return; const r = await sb.from('cc_coaches').update({ hidden: !d.hidden }).eq('id', d.id); if (r.error) return toast('실패: ' + r.error.message); $('#dCoach').close(); if (!d.hidden) closeCoachPage(); await loadAll(); };
+
+/* ---------- 화면 이동·바인딩 ---------- */
+function showPage(p){ S.page = p; $$('#nav button').forEach(t => t.classList.toggle('on', t.dataset.p === p)); $$('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + p)); try { history.replaceState(null, '', location.pathname + '#' + p); } catch (_) {} window.scrollTo(0, 0); }
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) showPage(b.dataset.p); });
+document.addEventListener('click', e => {
+  if (e.target.closest('dialog') || e.target.closest('#cpage') || e.target.closest('#npanel') || e.target.closest('#sres')) return;
+  const g = e.target.closest('[data-go]'); if (g) { setMode('full'); return showPage(g.dataset.go); }
+  if (e.target.closest('#addCoach')) return openCoach(null);
+  const dn = e.target.closest('[data-done]'); if (dn) { e.stopPropagation(); return upd(dn.dataset.done, { status: 'done' }, '끝으로 바꿨어요'); }
+  const ia = e.target.closest('[data-ia]'); if (ia) { const it = S.open.find(x => x.id === ia.dataset.id); if (!it) return; const a = ia.dataset.ia; if (a === 'done') return upd(it.id, { status: 'done' }, '끝으로 바꿨어요'); if (a === 'later') return upd(it.id, { day: addDay(kstToday(), 1), level: it.level === 'r' ? 'y' : it.level }, '내일로 미뤘어요'); if (a === 'wait') return openItem({ ...it, status: 'wait' }); if (a === 'edit') return openItem(it); if (a === 'copy') { const c = coachOf(it.coach); return copyTxt(draftText(c, 'ask', it.title.replace(c.name, '').replace(/님/, '').trim())); } }
+  const sel = e.target.closest('#hlist [data-sel]'); if (sel) { S.hsel = sel.dataset.sel; renderHomeList(); return renderHomeDetail(); }
+  const dsel = e.target.closest('#dlist [data-sel]'); if (dsel) { S.dsel = dsel.dataset.sel; return renderDrawer(); }
+  const ev = e.target.closest('[data-ev]'); if (ev && !e.target.closest('#cpage')) return openEv(S.events.find(x => x.id === ev.dataset.ev));
+  const ii = e.target.closest('[data-i]'); if (ii) { const x = S.open.find(v => v.id === ii.dataset.i); if (x) { if (S.mode === 'full' && S.page === 'home') { S.hsel = x.id; S.htab = 'todo'; renderHomeList(); renderHomeDetail(); } else openItem(x); } return; }
+  const c = e.target.closest('[data-c]'); if (c && c.dataset.c) return openCoachPage(c.dataset.c, c.dataset.ct);
+  const ht = e.target.closest('#htabs [data-t]'); if (ht) { S.htab = ht.dataset.t; return renderHomeList(); }
+  const dt = e.target.closest('#dtabs [data-t]'); if (dt) { S.dtab = dt.dataset.t; return renderDrawer(); }
+  const dc = e.target.closest('[data-dc]'); if (dc) { S.dcoach = dc.dataset.dc || null; return renderDrawer(); }
+  if (e.target.closest('#dEvAdd')) return openEv(null, { coach: S.dcoach });
+});
+$('#drawer').addEventListener('submit', async e => { if (e.target.id !== 'dcAdd') return; e.preventDefault(); const f = e.target; const sum = f.summary.value.trim(); if (!sum) return; const r = await sb.from('cc_contacts').insert({ coach: S.dcoach, day: kstToday(), kind: f.kind.value, summary: sum, source: 'manual' }); if (r.error) return toast('실패: ' + r.error.message); toast('남겼어요'); loadAll(); });
+$('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') setMode('pill'); });
+$('#list').addEventListener('click', async e => {
+  if (e.target.id === 'addFull') return openItem(null);
+  const b = e.target.closest('[data-a]'); if (!b) return; const id = b.dataset.id, it = S.items.find(i => i.id === id); if (!it) return; const a = b.dataset.a;
+  if (a === 'lv') return upd(id, { level: { r: 'y', y: 'g', g: 'r' }[it.level] || 'y' }); if (a === 'mine') return upd(id, { owner: myName() }, '담당을 맡았어요'); if (a === 'doing') return upd(id, { status: 'doing', owner: it.owner || myName() }); if (a === 'done') return upd(id, { status: 'done' }, '끝으로 바꿨어요'); if (a === 'todo') return upd(id, { status: 'todo' }); if (a === 'unhide') return upd(id, { hidden: false }); if (a === 'edit') return openItem(it);
+});
+$('#list').addEventListener('submit', async e => { if (e.target.id !== 'quickAdd') return; e.preventDefault(); const t = e.target.t.value.trim(); if (!t) return; const { error } = await sb.from('cc_items').insert({ day: S.day, title: t, level: 'y', status: 'todo', source: 'manual' }); if (error) return toast('넣기 실패: ' + error.message); toast('넣었어요'); await loadAll(); });
+$('#chips').addEventListener('click', async e => { if (e.target.closest('#hidToggle')) { S.showHiddenItems = !S.showHiddenItems; await loadItems(); return renderToday(); } const f = e.target.closest('[data-f]'); if (!f) return; S.filter = f.dataset.f; renderToday(); });
+$('#handOpen').onclick = () => { const on = $('#handList').classList.toggle('hide'); $('#handBtns').classList.toggle('hide', on); $('#handOpen').textContent = on ? '넘길 일 고르기' : '접기'; };
+$('#handGo').onclick = async () => { const sel = $$('#handList select').filter(s => s.value); if (!sel.length) return toast('받을 사람을 골라 주세요'); for (const s of sel) { const r = await sb.from('cc_items').update({ owner: s.value }).eq('id', s.dataset.id); if (r.error) return toast('실패: ' + r.error.message); } S._handed = sel.map(s => ({ to: s.value, it: S.items.find(i => i.id === s.dataset.id) })); toast(`${sel.length}건 넘겼어요`); await loadAll(); };
+$('#handCopy').onclick = async () => { let list = S._handed; if (!list?.length) list = $$('#handList select').filter(s => s.value).map(s => ({ to: s.value, it: S.items.find(i => i.id === s.dataset.id) })); if (!list.length) return toast('넘길 일을 먼저 골라 주세요'); const by = {}; list.forEach(x => (by[x.to] ||= []).push(x.it)); const txt = Object.entries(by).map(([to, its]) => `${to}님, 제가 자리 비우는 동안 아래 일 부탁드려요.\n` + its.map(i => `- ${i.title}${i.next_action ? ' (다음: ' + i.next_action + ')' : ''}`).join('\n')).join('\n\n') + `\n\n코치 케어 ${location.origin + location.pathname} 에서 상태 바꿔 주시면 돼요. 감사합니다!`; copyTxt(txt, '복사했어요. 슬랙에 붙여 넣으세요'); };
+$('#dPrev').onclick = async () => { S.day = addDay(S.day, -1); S._autoDay = false; await loadAll(); };
+$('#dNext').onclick = async () => { S.day = addDay(S.day, 1); S._autoDay = false; await loadAll(); };
+$('#dToday').onclick = async () => { S.day = kstToday(); S._autoDay = true; await loadAll(); };
+$('#logout').onclick = logout;
+$('#toDrawer').onclick = () => setMode('drawer');
+$('#dFull').onclick = () => setMode('full');
+$('#dFold').onclick = () => setMode('pill');
+let peekT;
+$('#pill').onmouseenter = () => { if (S.mode !== 'pill') return; clearTimeout(peekT); peekT = setTimeout(() => $('#peek').classList.add('on'), 350); };
+$('#pill').onmouseleave = () => { clearTimeout(peekT); peekT = setTimeout(() => { if (!$('#peek').matches(':hover')) $('#peek').classList.remove('on'); }, 500); };
+$('#peek').onmouseleave = () => $('#peek').classList.remove('on');
+$('#pill').onclick = () => { $('#peek').classList.remove('on'); setMode(S.mode === 'pill' ? 'drawer' : 'pill'); };
+$('#qaddIn').addEventListener('input', e => { $('#qhint').textContent = hintOf(parseLine(e.target.value)); });
+$('#qadd').addEventListener('submit', async e => { e.preventDefault(); const v = $('#qaddIn').value; $('#qaddIn').value = ''; $('#qhint').textContent = ''; await addLine(v); });
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.altKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); setMode(S.mode === 'full' ? 'drawer' : 'full'); }
+  if (e.ctrlKey && e.altKey && (e.key === 'j' || e.key === 'J')) { e.preventDefault(); if (S.mode !== 'drawer') setMode('drawer'); setTimeout(() => $('#qaddIn').focus(), 60); }
+  if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { if (S.cp) return closeCoachPage(); if ($('#npanel').classList.contains('on')) return $('#npanel').classList.remove('on'); if (S.mode === 'drawer') return setMode('pill'); }
+});
+bindDrop($('#drop'));
+S._autoDay = true;
+sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT' && S.me) { S.me = null; gateLogin(); } });
+boot();
+
+</script>
+</body></html>
