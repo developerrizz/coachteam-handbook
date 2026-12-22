@@ -339,6 +339,28 @@ dialog::backdrop{background:rgba(20,24,32,.28);backdrop-filter:blur(3px)}
 .mcard .note{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
 .msrc{margin:10px 6px 30px;line-height:1.7}
 @media (max-width:1100px){.mrow{grid-template-columns:150px 1fr 80px 80px}.mrow>.opt{display:none}.mcard{grid-template-columns:repeat(3,1fr)}.mhero{grid-template-columns:1fr}}
+
+.mhero{display:flex;gap:10px;flex-wrap:wrap;padding:14px;margin-bottom:12px}
+.mtb{flex:1 1 220px;background:var(--fill);border-radius:16px;padding:14px 16px}
+.mtb small{display:block;font-size:12.5px;color:var(--t2);font-weight:600}.mtb b{font-size:32px;font-weight:800;letter-spacing:-.04em}.mtb em{font-style:normal;font-size:12.5px;color:var(--t3);margin-left:5px}
+.mtb.red{background:var(--red-soft)}.mtb.red b{color:var(--red)}
+.mpb{height:7px;border-radius:99px;background:rgba(0,0,0,.08);margin:9px 0 10px;position:relative}.mpb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--blue)}.mpb u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.msub{font-size:12px;color:var(--t2);margin-top:8px;line-height:1.6}
+.mtgt{display:flex;gap:6px}.mtgt input{width:110px;border:1px solid var(--line);border-radius:10px;padding:4px 9px;background:var(--card)}
+.mlist{padding:14px}
+.mR{}.mtiles .R,.mleg .R,.mck .R{--c:#e5484d;--bg:#fff1f1}.mtiles .Y,.mleg .Y,.mck .Y{--c:#f59f00;--bg:#fff8e6}.mtiles .G,.mleg .G,.mck .G{--c:#12b76a;--bg:#ecfbf3}.mtiles .N,.mleg .N,.mck .N{--c:#adb5bd;--bg:#f6f7f9}
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.mtile{background:var(--bg);border-radius:16px;padding:14px;position:relative;cursor:pointer;border:2px solid transparent;transition:transform .15s,border-color .15s}
+.mtile:hover{transform:translateY(-2px)}.mtile.on{border-color:var(--c)}
+.mtile:before{content:'';position:absolute;right:14px;top:16px;width:11px;height:11px;border-radius:50%;background:var(--c)}
+.mtile .h{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}.mtile .h .av{width:42px;height:42px}
+.mtile .v{font-size:23px;font-weight:800;letter-spacing:-.03em;margin:10px 0 0}
+.mck{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.mck span{font-size:11.5px;font-weight:600;padding:2px 8px 2px 6px;border-radius:99px;background:#fff;color:#4e5968;display:inline-flex;align-items:center;gap:4px;border:1px solid #eef0f3}.mck span i{width:7px;height:7px;border-radius:50%;background:var(--c)}.mck span.R{color:#d33}
+.mleg{display:flex;gap:14px;font-size:12px;color:var(--t3);margin-top:12px;flex-wrap:wrap;align-items:center}.mleg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--c)}
+.mrule{font-size:12px;color:var(--t2);background:var(--fill);border-radius:12px;padding:10px 13px;margin-top:10px;line-height:1.65}.mrule b{color:var(--ink)}
+.mcard{margin-top:12px;background:var(--fill);border-radius:16px;padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mcard .mch{grid-column:1/-1;display:flex;gap:10px;align-items:center}.mcard .mch b{font-size:16px}
+.mcard .k{background:var(--card);border-radius:12px;padding:10px 12px}.mcard .k b{display:block;font-size:17px;letter-spacing:-.02em}.mcard .k span{font-size:11.5px;color:var(--t2)}
 </style></head><body class="m-full">
 <section id="gate" class="gate"><div class="card"><h1>코치 케어</h1><div class="t2 small">육성 코치팀 전용</div><div id="gateBody"><p>불러오는 중이에요</p></div></div></section>
 
@@ -373,10 +395,8 @@ dialog::backdrop{background:rgba(20,24,32,.28);backdrop-filter:blur(3px)}
   <!-- 코치 성과 (매출·목표·코치별) -->
   <section class="page on" id="p-money">
     <div class="card mhero" id="mhero"></div>
-    <div class="card mlist">
-      <div class="ph"><h3>코치별</h3><span class="t3 cap" id="mlistCap"></span><span class="sp"></span><span class="t3 cap">줄을 누르면 성적표가 열려요</span></div>
-      <div id="mrows"></div>
-    </div>
+    <span id="mlistCap" hidden></span>
+    <div class="card mlist" id="mrows"></div>
     <div class="t3 cap msrc" id="msrc"></div>
   </section>
   <section class="page" id="p-home">
@@ -694,69 +714,43 @@ function renderMoney(){
   const net = all.net || 0, up = all.upcoming || 0, tgt = all.target || null;
   const dim = new Date(Date.UTC(+m.slice(0,4), +m.slice(5,7), 0)).getUTCDate(), day = +kstToday().slice(8,10);
   const pace = day / dim, rate = tgt ? net / tgt : null, ahead = tgt ? net - tgt * pace : null;
-  const ringP = rate == null ? 0 : Math.min(100, Math.round(rate * 100)), upP = tgt ? Math.min(100 - ringP, Math.round(up / tgt * 100)) : 0;
-  const lowTarget = tgt && last.net && tgt <= last.net;
-  const facts = [];
-  if (tgt) facts.push(ahead >= 0 ? '<span class="chip mgood">오늘 선보다 ' + manW(ahead) + ' 앞섬</span>' : '<span class="chip mwarn">오늘 선보다 ' + manW(-ahead) + ' 뒤처짐</span>');
-  if (up) facts.push('<span class="chip">이번 달 남은 예정 결제 ' + manW(up) + ' → 다 들어오면 ' + manW(net + up) + (tgt ? ' (' + Math.round((net + up) / tgt * 100) + '%)' : '') + '</span>');
-  if (tgt) facts.push('<span class="chip">목표까지 남은 금액 ' + manW(Math.max(0, tgt - net)) + (tgt - net - up > 0 ? ' · 예정 결제 빼고 ' + manW(tgt - net - up) + ' 더 필요' : '') + '</span>');
-  if (last.net != null) facts.push('<span class="chip">지난달(' + +pm.slice(5) + '월) ' + manW(last.net) + '</span>');
-  if (lowTarget) facts.push('<span class="chip mwarn">목표가 지난달 순매출보다 낮아요</span>');
-  box.innerHTML = '<div class="mring" style="background:conic-gradient(var(--acc) 0 ' + ringP + '%,var(--acc-line) ' + ringP + '% ' + (ringP + upP) + '%,var(--fill) 0)"><div><b class="num">' + (rate == null ? '—' : Math.round(rate * 100) + '%') + '</b><span class="t2 cap">' + +m.slice(5) + '월 달성률</span></div></div>'
-   + '<div><div class="mtop"><h2 class="num">코칭 순매출 ' + manW(net) + ' <span>/ 목표 ' + (tgt ? manW(tgt) : '미정') + '</span></h2><span class="sp"></span>'
-   + '<span class="mtgt"><input id="mtgtIn" inputmode="numeric" placeholder="목표(만 원)" value="' + (tgt ? Math.round(tgt / 10000) : '') + '"><button class="btn sm" id="mtgtSave">목표 저장</button></span></div>'
-   + '<div class="mbar">' + (tgt ? '<i class="a" style="width:' + ringP + '%"></i><i class="u" style="left:' + ringP + '%;width:' + upP + '%"></i><b class="pace" style="left:' + Math.round(pace * 100) + '%"><span>오늘 선 ' + Math.round(pace * 100) + '%</span></b>' : '') + '</div>'
-   + '<div class="t2 small">' + +m.slice(5) + '/' + day + ' · 한 달의 ' + Math.round(pace * 100) + '% 지남 · 진한 칸 = 들어온 순매출, 빗금 = 이번 달 남은 예정 결제</div>'
-   + '<div class="mfacts">' + facts.join('') + '</div></div>';
-  const coaches = visCoaches();
-  const items = coaches.map(c => ({ c, r: row(m, c.id) || {}, p: row(pm, c.id) || {} }));
-  items.sort((a, b) => ((b.r.net || 0) + (b.r.upcoming || 0)) - ((a.r.net || 0) + (a.r.upcoming || 0)));
-  const maxV = Math.max(1, ...items.map(x => Math.max((x.r.net || 0) + (x.r.upcoming || 0), x.p.net || 0)));
-  $('#mlistCap').textContent = '예정 결제까지 합친 순서';
-  const head = '<div class="mrow mhead"><div>코치</div><div>' + +m.slice(5) + '월 순매출 <span class="t3">(회색 선 = 지난달)</span></div><div>수강생</div><div>연장</div><div class="opt">신규</div><div class="opt">라이브</div><div class="opt">과제 제출</div><div class="opt">상태</div></div>';
-  $('#mrows').innerHTML = head + items.map(({ c, r, p }) => {
-    const st = r.stats || {}, has = st.students != null;
-    const live = pctOf(st.live), hw = pctOf(st.hw), ext = st.ext && st.ext[1] ? st.ext : null;
+  const barP = rate == null ? 0 : Math.min(100, Math.round(rate * 100));
+  const lv = x => x == null ? 'N' : x < 50 ? 'R' : x < 80 ? 'Y' : 'G';
+  const items = visCoaches().map(c => {
+    const r = row(m, c.id) || {}, p = row(pm, c.id) || {}, st = r.stats || {};
     const v = r.net || 0, u = r.upcoming || 0;
-    const w = Math.max(0, v) / maxV * 100, wu = u / maxV * 100, lw = (p.net || 0) / maxV * 100;
-    const delta = p.net ? Math.round((v + u) / p.net * 100) : null;
-    const status = !has ? '<span class="mst">LMS 숫자 없음</span>' : delta == null ? '<span class="mst">지난달 없음</span>' : delta >= 100 ? '<span class="mst mgood">지난달 ' + delta + '%</span>' : '<span class="mst ' + (delta < 60 ? 'mwarn' : '') + '">지난달 ' + delta + '%</span>';
-    const tr = (st.trend || []), tm = Math.max(1, ...tr);
-    const spk = tr.length ? '<span class="spk">' + tr.map(n => '<i style="height:' + Math.max(8, n / tm * 100) + '%"></i>').join('') + '</span>' : '';
-    const cls = (x, lo) => x == null ? '' : x < lo ? 'lo' : '';
-    let html = '<div class="mrow' + (!has && !v && !p.net ? ' dim' : '') + '" data-mrow="' + c.id + '">'
-      + '<div class="mname">' + av(c) + esc(c.name) + '</div>'
-      + '<div><div class="cbar"><i style="width:' + w + '%"></i><i class="u" style="left:' + w + '%;width:' + wu + '%"></i>' + (p.net ? '<b class="last" style="left:' + lw + '%"></b>' : '') + '</div><div class="cval num"><b>' + manW(v) + '</b>' + (u ? ' + 예정 ' + manW(u) : '') + (p.net != null ? ' · 지난달 ' + manW(p.net) : '') + (r.refund ? ' · 환불 ' + manW(r.refund) : '') + '</div></div>'
-      + '<div class="num">' + (has ? spk + st.students + '명' : '—') + '</div>'
-      + '<div class="num ' + (ext && ext[0] / ext[1] < .8 ? 'lo' : '') + '">' + (ext ? ext[0] + '/' + ext[1] : '—') + '</div>'
-      + '<div class="num opt">' + (has ? st.neu : '—') + '</div>'
-      + '<div class="num opt ' + cls(live, 50) + '">' + (live == null ? '—' : live + '%') + '</div>'
-      + '<div class="num opt ' + cls(hw, 50) + '">' + (hw == null ? '—' : hw + '%') + (st.hw && st.hw.d ? ' <span class="t3 cap">' + st.hw.n + '/' + st.hw.d + '</span>' : '') + '</div>'
-      + '<div class="opt">' + status + '</div></div>';
-    if (S.mopen === c.id) {
-      const weak = [];
-      if (hw != null && hw < 50) weak.push('과제 제출 ' + hw + '%');
-      if (live != null && live < 50) weak.push('라이브 참석 ' + live + '%');
-      if (ext && ext[0] < ext[1]) weak.push('연장 안 한 ' + (ext[1] - ext[0]) + '명');
-      if (has && st.neu === 0) weak.push('이번 달 신규 0명');
-      const fb = pctOf(st.fb);
-      const k = (b, s, cl) => '<div class="k"><b class="num ' + (cl || '') + '">' + b + '</b><span>' + s + '</span></div>';
-      html += '<div class="mcard">'
-        + k(manW(v), '순매출 (판매 ' + manW(r.sale) + ' − 환불 ' + manW(r.refund) + ')')
-        + k(manW(u), '이번 달 남은 예정 결제')
-        + k(has ? tr.join(' → ') : '—', '수강생 ' + (tr.length ? '최근 ' + tr.length + '달' : ''))
-        + k(ext ? ext[0] + '/' + ext[1] : '—', '연장 (분모 함께)', ext && ext[0] / ext[1] < .8 ? 'lo' : '')
-        + k(live == null ? '—' : live + '%', '라이브 참석 ' + (st.live && st.live.d ? st.live.n + '/' + st.live.d + '번' : ''), cls(live, 50))
-        + k(fb == null ? '—' : fb + '%', '과제 피드백 ' + (st.fb && st.fb.d ? st.fb.n + '/' + st.fb.d : ''), cls(fb, 50))
-        + '<div class="note">' + (weak.length ? '<span class="chip mwarn">약한 곳: ' + weak.join(' · ') + '</span>' : has ? '<span class="chip mgood">50% 밑 지표 없음</span>' : '<span class="chip">LMS 코치별 목록에 없는 코치예요</span>')
-        + '<span class="sp"></span><button class="btn sm" data-mtodo="' + c.id + '" data-mweak="' + esc(weak.join(' · ')) + '">할 일로 넣기</button><button class="btn sm p" data-mcoach="' + c.id + '">코치 페이지 열기</button></div></div>';
-    }
-    return html;
-  }).join('');
-  const src = (row(m, '_all') || {}).source, at = (row(m, '_all') || {}).read_at;
-  $('#msrc').innerHTML = '매출: ' + esc(src || '아직 안 읽음') + (at ? ' (' + new Date(at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ')' : '')
-    + '<br>수업 숫자: LMS 코칭 운영 · 라이브·과제·피드백은 최근 30일 · 50% 밑은 빨강(LMS와 같은 기준) · 연장 80% 밑은 빨강'
-    + '<br>지금은 화면에서 읽어 넣는 방식이에요. 자동 연결은 개발팀 요청 뒤에 붙여요.';
+    const k = { c, r, p, st, v, u,
+      rv: p.net ? Math.round((v + u) / p.net * 100) : null,
+      lvv: pctOf(st.live), hw: pctOf(st.hw) };
+    const ls = [k.rv, k.lvv, k.hw].map(lv), red = ls.filter(x => x === 'R').length;
+    k.s = ls.every(x => x === 'N') ? 'N' : red >= 2 ? 'R' : red === 1 ? 'Y' : 'G';
+    return k;
+  });
+  const ord = { R: 0, Y: 1, G: 2, N: 3 };
+  items.sort((a, b) => ord[a.s] - ord[b.s] || b.v - a.v);
+  const cnt = s => items.filter(k => k.s === s).length;
+  const lowTarget = tgt && last.net && tgt <= last.net;
+  box.innerHTML = '<div class="mtb"><small>' + +m.slice(5) + '월 순매출</small><b class="num">' + manW(net) + '</b><em>/ ' + (tgt ? manW(tgt) : '목표 미정') + '</em>'
+    + '<div class="mpb"><i style="width:' + barP + '%"></i><u style="left:' + Math.round(pace * 100) + '%"></u></div>'
+    + '<div class="mtgt"><input id="mtgtIn" inputmode="numeric" placeholder="목표(만 원)" value="' + (tgt ? Math.round(tgt / 10000) : '') + '"><button class="btn sm" id="mtgtSave">목표 저장</button></div></div>'
+    + '<div class="mtb"><small>목표 달성</small><b class="num">' + (rate == null ? '—' : Math.round(rate * 100) + '%') + '</b><em>' + (ahead == null ? '' : ahead >= 0 ? '오늘 기준 앞서는 중' : '오늘 기준 ' + manW(-ahead) + ' 뒤처짐') + '</em>'
+    + '<div class="msub">' + (up ? '예정 결제 ' + manW(up) + ' 들어오면 ' + (tgt ? Math.round((net + up) / tgt * 100) + '%' : manW(net + up)) : '') + (last.net != null ? '<br>지난달 ' + manW(last.net) : '') + (lowTarget ? ' · <span class="lo">목표가 지난달보다 낮아요</span>' : '') + '</div></div>'
+    + '<div class="mtb red"><small>먼저 챙길 코치님</small><b class="num">' + cnt('R') + '분</b><em>살펴볼 분 ' + cnt('Y') + '</em><div class="msub">순항 중 ' + cnt('G') + ' · 숫자 없음 ' + cnt('N') + '</div></div>';
+  const chip = (t, x) => '<span class="' + lv(x) + '"><i></i>' + t + ' ' + (x == null ? '—' : x + '%') + '</span>';
+  $('#mlistCap').textContent = '';
+  $('#mrows').innerHTML = '<div class="mtiles">' + items.map(k => '<div class="mtile ' + k.s + (S.mopen === k.c.id ? ' on' : '') + '" data-mrow="' + k.c.id + '"><div class="h">' + av(k.c) + esc(k.c.name) + '</div><div class="v num">' + manW(k.v) + '</div><div class="mck">' + chip('매출', k.rv) + chip('라이브', k.lvv) + chip('과제', k.hw) + '</div></div>').join('') + '</div>'
+    + (() => { const k = items.find(x => x.c.id === S.mopen); if (!k) return ''; const st = k.st, tr = st.trend || [], ext = st.ext && st.ext[1] ? st.ext : null, fb = pctOf(st.fb);
+        const weak = []; if (k.rv != null && k.rv < 50) weak.push('매출 지난달의 ' + k.rv + '%'); if (k.lvv != null && k.lvv < 50) weak.push('라이브 참석 ' + k.lvv + '%'); if (k.hw != null && k.hw < 50) weak.push('과제 제출 ' + k.hw + '%'); if (k.r.refund) weak.push('환불 ' + manW(k.r.refund));
+        const kk = (b, s) => '<div class="k"><b class="num">' + b + '</b><span>' + s + '</span></div>';
+        return '<div class="mcard"><div class="mch">' + av(k.c) + '<b>' + esc(k.c.name) + '</b><span class="sp"></span><button class="btn sm" data-mtodo="' + k.c.id + '" data-mweak="' + esc(weak.join(' · ')) + '">할 일로 넣기</button><button class="btn sm p" data-mcoach="' + k.c.id + '">코치 페이지 열기</button></div>'
+          + kk(manW(k.v), '순매출 (판매 ' + manW(k.r.sale || 0) + ' − 환불 ' + manW(k.r.refund || 0) + ')') + kk(manW(k.u), '이번 달 남은 예정 결제') + kk(manW(k.p.net), '지난달 순매출')
+          + kk(tr.length ? tr.join(' → ') : '—', '수강생 (최근 ' + (tr.length || 0) + '달)') + kk(ext ? ext[0] + '/' + ext[1] : '—', '연장') + kk(st.neu != null ? st.neu + '명' : '—', '신규')
+          + kk(st.live && st.live.d ? st.live.n + '/' + st.live.d : '—', '라이브 참석 (번)') + kk(st.hw && st.hw.d ? st.hw.n + '/' + st.hw.d : '—', '과제 제출') + kk(fb == null ? '—' : fb + '%', '과제 피드백')
+          + '</div>'; })()
+    + '<div class="mleg"><span class="R"><i></i>먼저 챙기기</span><span class="Y"><i></i>살펴보기</span><span class="G"><i></i>순항 중</span><span class="N"><i></i>숫자 없음</span><span class="sp"></span><span>타일을 누르면 자세한 숫자가 열려요</span></div>'
+    + '<div class="mrule"><b>모든 코치님 같은 기준</b> · 매출(이번 달 순매출+예정 결제 ÷ 지난달) · 라이브 참석 · 과제 제출 세 가지를 똑같이 봐요. 각 칸은 80% 이상 초록, 50~79% 노랑, 50% 밑 빨강. 빨강 2개 이상 = 먼저 챙기기, 1개 = 살펴보기, 0개 = 순항 중.</div>';
+  const src = all.source, at = all.read_at;
+  $('#msrc').innerHTML = '매출: ' + esc(src || '아직 안 읽음') + (at ? ' (' + new Date(at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + ')' : '') + ' · 라이브·과제는 LMS 코칭 운영 최근 30일 · 자동 연결은 개발팀 요청 뒤에 붙여요.';
 }
 document.addEventListener('click', async e => {
   if (!e.target.closest('#p-money')) return;
